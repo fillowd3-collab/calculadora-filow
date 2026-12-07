@@ -60,6 +60,15 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;box-sha
 .fmap .in select{text-align:left}
 .ok{color:var(--co);font-weight:600;font-size:14px;margin:10px 0 0}
 @media(max-width:600px){.fmap{grid-template-columns:minmax(0,1fr)}}
+.tg{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;min-height:44px;margin:-4px 0 6px}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg i{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.tg i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.tg input:checked+i{background:var(--g)}
+.tg input:checked+i::after{transform:translateX(18px)}
+.tg input:focus-visible+i{outline:3px solid var(--co);outline-offset:2px}
+.tg small{font-weight:400;color:var(--mute);font-size:13px}
+.off{display:none!important}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
 .cards{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -132,16 +141,21 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
  <section class="card"><h2>Impressora e energia</h2>
   <div class="fs">
    <label>Impressora<div class="in"><select id="impSel"></select></div></label>
-   <label>Tarifa de energia<div class="in"><span class="pre">R$</span><input id="kwh" type="number" min="0" step="any"><span>/kWh</span></div></label>
-   <label>Taxa de falha<div class="in"><input id="falha" type="number" min="0" step="any"><span>%</span></div></label>
   </div>
   <div class="pinfo" id="pinfo"></div>
+  <div class="fs" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+   <div><label class="tg"><input type="checkbox" id="usarEne" checked><i></i>Cobrar energia <small id="usarEneS"></small></label><label id="eneBox">Tarifa de energia<div class="in"><span class="pre">R$</span><input id="kwh" type="number" min="0" step="any"><span>/kWh</span></div></label></div>
+   <div><label class="tg"><input type="checkbox" id="usarFal" checked><i></i>Reserva para falhas <small id="usarFalS"></small></label><label id="falBox">Taxa de falha<div class="in"><input id="falha" type="number" min="0" step="any"><span>%</span></div></label></div>
+  </div>
  </section>
  <section class="card"><h2>Mão de obra e extras</h2>
-  <div class="fs">
+  <label class="tg"><input type="checkbox" id="usarMo" checked><i></i>Cobrar mão de obra <small id="usarMoS"></small></label>
+  <div class="fs" id="moBox" style="margin-bottom:12px">
    <label>Modelagem / preparo (projeto)<div class="in"><input id="hmod" type="number" min="0" step="any"><span>h</span></div></label>
    <label>Acabamento (por peça)<div class="in"><input id="hpos" type="number" min="0" step="any"><span>h</span></div></label>
    <label>Valor da sua hora<div class="in"><span class="pre">R$</span><input id="vhora" type="number" min="0" step="any"><span>/h</span></div></label>
+  </div>
+  <div class="fs">
    <label>Extras por peça (tinta, ímã, embalagem)<div class="in"><span class="pre">R$</span><input id="extras" type="number" min="0" step="any"></div></label>
   </div>
  </section>
@@ -293,8 +307,9 @@ let projetos=store.get('calc3d_proj',[]);
 
 let editId=null;
 
-const S=['nome','qtd','horas','purga','kwh','falha','hmod','hpos','vhora','extras','margem','taxa','arred'];
-const DEF={nome:'',qtd:1,horas:6,purga:15,kwh:0.95,falha:10,hmod:0.5,hpos:0.5,vhora:25,extras:3,margem:100,taxa:5,arred:'90'};
+const S=['nome','qtd','horas','purga','kwh','falha','hmod','hpos','vhora','extras','margem','taxa','arred','usarEne','usarFal','usarMo'];
+const CB=['usarEne','usarFal','usarMo'];
+const DEF={nome:'',qtd:1,horas:6,purga:15,kwh:0.95,falha:10,hmod:0.5,hpos:0.5,vhora:25,extras:3,margem:100,taxa:5,arred:'90',usarEne:true,usarFal:true,usarMo:true};
 let cur={linhas:[{filId:fils[0]?.id||null,g:120}],impId:imps[0]?.id||null};
 
 const COL={mat:'#3d6bff',ene:'#f2a81d',maq:'#6b7385',fal:'#c9372c',mo:'#13a3a0',ext:'#9b51e0',luc:'#00e485'};
@@ -311,8 +326,8 @@ function migrar(o){o={...DEF,...o};
  if(!o.imp&&!o.impId)o.imp={nome:'Perfil antigo',valor:num(o.maq),vida:num(o.vida)||1,watts:num(o.watts),manut:num(o.manut),usadas:0};
  return o}
 
-function ler(){const o={};for(const k of S){const v=$(k).value;o[k]=(k==='nome'||k==='arred')?v:num(v)}o.qtd=Math.max(1,Math.round(o.qtd));o.linhas=cur.linhas.map(l=>({...l}));o.impId=cur.impId;o.imp=cur.imp;return o}
-function preencher(o){o=migrar(o);for(const k of S)$(k).value=o[k];cur={linhas:o.linhas.map(l=>({...l})),impId:o.impId||null,imp:o.imp||null};renderLinhas();renderImpSel()}
+function ler(){const o={};for(const k of S){if(CB.includes(k)){o[k]=$(k).checked;continue}const v=$(k).value;o[k]=(k==='nome'||k==='arred')?v:num(v)}o.qtd=Math.max(1,Math.round(o.qtd));o.linhas=cur.linhas.map(l=>({...l}));o.impId=cur.impId;o.imp=cur.imp;return o}
+function preencher(o){o=migrar(o);for(const k of S){if(CB.includes(k))$(k).checked=o[k]!==false;else $(k).value=o[k]}cur={linhas:o.linhas.map(l=>({...l})),impId:o.impId||null,imp:o.imp||null};renderLinhas();renderImpSel()}
 function arred(v,m){if(m==='90')return Math.ceil(v+0.10)-0.10;if(m==='1')return Math.ceil(v);if(m==='5')return Math.ceil(v/5)*5;return Math.round(v*100)/100}
 function getImp(o){return imps.find(i=>i.id===o.impId)||o.imp||{nome:'—',valor:0,vida:1,watts:0,manut:0,usadas:0}}
 function precoLinha(l){const f=fils.find(x=>x.id===l.filId);return f?pkg(f):(l.pkg||0)}
@@ -321,9 +336,9 @@ function calc(o){
  o=migrar(o);const q=o.qtd,h=o.horas,p=getImp(o);
  const g=o.linhas.reduce((s,l)=>s+num(l.g),0);
  const mat=o.linhas.reduce((s,l)=>s+num(l.g)/1000*precoLinha(l),0)*(1+o.purga/100)*q;
- const ene=p.watts/1000*h*o.kwh*q;
+ const ene=o.usarEne===false?0:p.watts/1000*h*o.kwh*q;
  const maq=((p.vida>0?p.valor/p.vida:0)+num(p.manut))*h*q;
- const prod=mat+ene+maq,fal=prod*o.falha/100,mo=(o.hmod+o.hpos*q)*o.vhora,ext=o.extras*q;
+ const prod=mat+ene+maq,fal=o.usarFal===false?0:prod*o.falha/100,mo=o.usarMo===false?0:(o.hmod+o.hpos*q)*o.vhora,ext=o.extras*q;
  const custo=prod+fal+mo+ext,taxa=Math.min(o.taxa,90)/100;
  const precoUn=arred(custo*(1+o.margem/100)/(1-taxa)/q,o.arred),lote=precoUn*q;
  const lucro=lote*(1-taxa)-custo;
@@ -352,7 +367,9 @@ function render(){
  $('preco').textContent=brl(r.precoUn);
  $('lote').textContent=`${brl(r.lote)} (${r.q} un.)`;
  $('custoUn').textContent=brl(r.custo/r.q);
- const rows=[['mat',`Filamento (${n1(r.g*r.q*(1+o.purga/100))} g)`,r.mat],['ene','Energia',r.ene],['maq','Desgaste e manutenção',r.maq],['fal','Reserva para falhas',r.fal],['mo','Mão de obra',r.mo],['ext','Extras',r.ext]];
+ const rows=[['mat',`Filamento (${n1(r.g*r.q*(1+o.purga/100))} g)`,r.mat],['ene','Energia',r.ene],['maq','Desgaste e manutenção',r.maq],['fal','Reserva para falhas',r.fal],['mo','Mão de obra',r.mo],['ext','Extras',r.ext]].filter(([k])=>!(k==='ene'&&!o.usarEne||k==='fal'&&!o.usarFal||k==='mo'&&!o.usarMo));
+ $('eneBox').classList.toggle('off',!o.usarEne);$('falBox').classList.toggle('off',!o.usarFal);$('moBox').classList.toggle('off',!o.usarMo);
+ $('usarEneS').textContent=o.usarEne?'':'(desligado)';$('usarFalS').textContent=o.usarFal?'':'(desligado)';$('usarMoS').textContent=o.usarMo?'':'(desligado)';
  const tot=r.lote||1;
  $('bar').innerHTML=[...rows,['luc','',Math.max(r.lucro,0)]].map(([k,,v])=>`<div style="width:${Math.max(0,v/tot*100)}%;background-color:${COL[k]}"></div>`).join('')+`<div style="flex:1;background-color:var(--line)"></div>`;
  $('tab').innerHTML=rows.map(([k,n,v])=>`<tr><td><span class="dot" style="background:${COL[k]}"></span>${n}</td><td class="num">${brl(v)}</td></tr>`).join('')
@@ -362,7 +379,7 @@ function render(){
  $('lucro').textContent=brl(r.lucro/r.q);
  $('mreal').textContent=r.lote>0?Math.round(r.lucro/r.lote*100)+'%':'0%';
  $('ch').textContent=r.horas>0?brl(r.lucro/r.horas)+'/h':'—';
- $('warn').textContent=o.linhas.some(l=>num(l.g)>0&&!(precoLinha(l)>0))?'Há filamento sem preço: informe o valor na aba Filamentos para o custo sair certo.':!(p.valor>0)?'A impressora escolhida está sem o valor de compra: o desgaste da máquina não está sendo cobrado. Preencha na aba Impressoras.':rest<=0&&p.vida>0?'Esta impressora já passou da vida útil estimada. Considere o custo de troca de peças.':o.margem<30?'Margem abaixo de 30%: confira se cobre aluguel, atendimento e imprevistos.':o.vhora===0?'Você não está cobrando sua hora de trabalho.':'';
+ $('warn').textContent=o.linhas.some(l=>num(l.g)>0&&!(precoLinha(l)>0))?'Há filamento sem preço: informe o valor na aba Filamentos para o custo sair certo.':!(p.valor>0)?'A impressora escolhida está sem o valor de compra: o desgaste da máquina não está sendo cobrado. Preencha na aba Impressoras.':rest<=0&&p.vida>0?'Esta impressora já passou da vida útil estimada. Considere o custo de troca de peças.':o.margem<30?'Margem abaixo de 30%: confira se cobre aluguel, atendimento e imprevistos.':o.usarMo&&o.vhora===0?'Você não está cobrando sua hora de trabalho.':'';
  const s={};for(const k of S)s[k]=o[k];s.linhas=o.linhas;s.impId=o.impId;store.set('calc3d_atual',s);
  return {o,r};
 }
@@ -459,7 +476,7 @@ $('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.a==='del'){if(b.dataset.c){projetos=projetos.filter(x=>x.id!==p.id);if(editId===p.id)editId=null;store.set('calc3d_proj',projetos);renderLista()}else{b.dataset.c='1';b.textContent='Confirmar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Excluir'}},3000)}}
 });
 $('busca').addEventListener('input',renderLista);
-for(const k of S)$(k).addEventListener('input',render);
+for(const k of S){$(k).addEventListener('input',render);$(k).addEventListener('change',render)}
 
 /* ---- abas ---- */
 const VIEWS=['calculadora','filamentos','impressoras'];
