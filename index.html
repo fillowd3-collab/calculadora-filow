@@ -10,9 +10,9 @@
 /* VOICE: oficina prática, direta, números grandes e confiáveis
    IDEA: a etiqueta de orçamento colada no carretel ao lado da impressora
    PICTURE: o preço sugerido enorme, com a barra de camadas do custo (como camadas impressas)
-   COLOUR and TYPE: papel branco, grafite, azul-cobalto do filamento, rosa-choque para o preço; Archivo
+   COLOUR and TYPE: cores da Filow Lab: grafite #1e1e1e, verde neon #00e485 e branco; Archivo
    LAYOUT: abas Calculadora / Filamentos / Impressoras; entradas à esquerda, etiqueta à direita; empilha no celular */
-:root{color-scheme:light dark;--bg:light-dark(#f5f4f0,#101217);--card:light-dark(#fff,#191c23);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5d6270,#9aa0ad);--line:light-dark(#e1dfd8,#2b2f39);--co:light-dark(#2443c9,#7d95ff);--pk:light-dark(#d4105a,#ff5c94);--fld:light-dark(#f7f6f2,#12151b)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f3,#121212);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1e1e1e,#eef0ee);--mute:light-dark(#5e635f,#a3a8a4);--line:light-dark(#dfe2df,#2e302e);--g:#00e485;--co:light-dark(#00804a,#00e485);--pk:light-dark(#00804a,#00e485);--warn:light-dark(#c4362b,#ff8a7a);--fld:light-dark(#f6f7f6,#171717)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -28,15 +28,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 </head>
 <body>
 <style>
-header.band{background:var(--co);color:#fff;padding-block:clamp(22px,3vw,34px) 0}
+header.band{background:#1e1e1e;color:#fff;border-bottom:4px solid var(--g);padding-block:clamp(22px,3vw,34px) 0}
+header .logo{display:block;height:clamp(40px,5vw,54px);width:auto;margin-bottom:16px;color:#fff}
 header h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
 header p{margin:8px 0 0;max-width:64ch;opacity:.9}
 header .sync{margin:10px 0 0;font-size:13px;opacity:.85;max-width:none}
 nav{display:flex;gap:4px;margin-top:20px;overflow-x:auto}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px 12px 0 0;opacity:.85}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;box-shadow:inset 0 3px 0 var(--g)}
 </style>
 <header class="band"><div class="wrap">
+<svg class="logo" viewBox="330 195 1300 330" role="img" aria-label="Filow Lab"><g><g><g><path fill="currentColor" d="M1218.42,296.34l-45.5,14.27c15.95,25.96,20.58,54.36,13.78,84.05-6.33,27.52-22.82,63.61-47.29,58.34-18.71-4.02-22.62-33.99-18.59-56.33l16.99-93.87-49.55.11-14.61,75.52c-3.63,18.78-10.24,36.4-19.91,52.6-9.6,16.07-27.49,28.18-39.45,20.18-11.81-7.91-10.96-27.15-7.88-43.86l14.33-77.32c1.25-6.8-1.29-17.34-5.37-21.87-6.29-6.91-16-5.3-23.82-5.9-11-.83-16.7,2.08-23.49,9.85-13.97,16-30.13,29.22-51.7,36.92-10.41-23.42-29.18-40.18-54.1-46.52-36.67-9.3-78.17-.78-103.45,27.7-21.46,24.18-31.24,55.45-28.86,88.42-13.73,20.53-42.17,47.4-58.87,32.19-4.81-4.39-6.17-15.05-4.83-22.47l41.34-229.54h-49.73l-39.19,216.26c-13.53,19.58-39.68,48.33-58.59,37.94-5.74-3.15-8-12.39-6.78-19.19l19.47-108.77c2.45-13.71-10.18-22.52-21.85-22.52l-138.96.05c2.17-14.54,5.06-29.16,12.03-42.59,14.18-27.29,43.28-29,71.36-14.91l13.59-36.9c-15.63-10.87-33.14-13.02-51.49-13.41-37.29-.79-68.84,20.48-82.22,54.92-6.59,16.97-10.54,33.39-13.32,52.72l-38.62.14-7.35,42.22,38.04.56-28.37,153.78c-6.24,33.8-7.29,74.99,24.81,89.18,26.03,11.51,56.03,4.14,75.29-16.9,26.99-29.5,38.78-78.8,35.63-118.48-4.51-41.06-21.14-76.6-52.37-107.19l110.9-.41-16.02,88.97.39,23.38c4.05,18.75,16.95,33.87,36.19,37.51,32.6,6.18,57.25-5.37,80.81-28.62,6.13,12.49,14.84,21.94,27.26,26.33,27.88,9.85,57.39,1.74,79.1-17.71l15.1-15.63c15.7,24.95,42.34,36.46,70.52,37.5,66.1,2.4,108.97-47.66,109.58-111.29,16.4-5.92,28.81-13.09,42.84-22.31l-5.94,33.27c-8.07,33.76-4.7,78.52,25.96,93.74,23.4,11.59,52.26,7.24,71.66-9.44,9.89-8.49,16.74-17.57,24.21-29.14,6.71,30.41,30.25,46.69,59.86,45.11,81.41-4.33,120.31-134.73,77.02-200.65ZM401.26,540.45c-5.96,9.9-19.37,15.42-27.01,6.52-6.48-7.56-3.26-19.12-2.68-28.77l24.33-131.56c31.82,40.86,31.26,110.75,5.36,153.81ZM852.12,441.67c-17.39,17.64-45.21,17.81-60.84.51-20.67-22.85-13.74-75.38,18.06-95.15,18.29-11.37,50.87-7.12,59.4,19.88,8.02,25.39,2.82,55.06-16.62,74.76Z"/></g><polygon fill="#00e485" points="582.04 275.44 532.79 275.44 541.1 230.57 590.35 230.57 582.04 275.44"/><polygon fill="#00e485" points="1293.71 496.83 1244.46 496.83 1252.77 451.96 1302.02 451.96 1293.71 496.83"/></g><g><path fill="currentColor" d="M1408.76,485.35v11.47h-68.81v-75.75h12.98v64.28h55.83Z"/><path fill="currentColor" d="M1484.34,478.54h-48.59l-9.63,18.28h-14.07l41.01-75.75h14.29l40.9,75.75h-14.17l-9.74-18.28ZM1478.6,467.5l-18.5-35.05-18.5,35.05h37Z"/><path fill="currentColor" d="M1604.06,476.05c0,13.63-11.14,20.78-29,20.78h-54.32v-75.75h51.18c16.67,0,27.81,6.82,27.81,19.26,0,8.66-5.31,16.45-16.45,17.21,11.8.76,20.78,6.17,20.78,18.5ZM1533.52,453h36.36c10.17,0,16.99-2.27,16.99-10.61s-6.82-10.49-16.99-10.49h-36.36v21.1ZM1590.75,474.75c0-8.54-6.81-11.25-18.18-11.25h-39.06v22.51h39.06c11.37,0,18.18-2.71,18.18-11.26Z"/></g></g></svg>
 <h1>Quanto cobrar por essa peça?</h1>
 <p>Cadastre seus filamentos e impressoras uma vez (escolha sua impressora no catálogo de modelos e informe quanto pagou). Depois, em cada projeto, escolha o que vai usar e veja o custo real e o preço sugerido.</p>
 <p class="sync" id="sync"></p>
@@ -62,7 +64,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .x{padding:0;width:44px;font-size:20px;line-height:1}
 .pinfo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
 .pinfo b{color:var(--ink)}
-.ticket{position:sticky;top:16px;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--co)}
+.ticket{position:sticky;top:16px;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--g)}
 .ticket .lbl{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .big{font-size:clamp(44px,6.5vw,72px);font-weight:800;line-height:1;color:var(--pk);margin:6px 0 4px}
 .sub{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
@@ -80,8 +82,9 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
 .kpi b{display:block;font-size:20px}
 .kpi small{font-size:13px;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.warn{font-size:13px;color:var(--pk);margin:8px 0 0;min-height:1em}
+.pri{background:var(--g);color:#1e1e1e;border-color:var(--g)}
+.pri:hover{filter:brightness(.94)}
+.warn{font-size:13px;color:var(--warn);margin:8px 0 0;min-height:1em}
 [hidden]{display:none!important}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ticket{position:static;order:-1}}
 @media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr) 100px 44px}}
@@ -175,8 +178,8 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
 .mgr .card h2{font-size:18px}
 .sw{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);vertical-align:-3px;margin-right:8px}
 .life{height:10px;border-radius:6px;background:var(--fld);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.life i{display:block;height:100%;background:var(--co)}
-.life.bad i{background:var(--pk)}
+.life i{display:block;height:100%;background:var(--g)}
+.life.bad i{background:var(--warn)}
 .tw{overflow-x:auto}
 .tw table{min-width:560px}
 .acts2{display:flex;gap:6px;justify-content:flex-end}
@@ -189,7 +192,7 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
    <label>Nome / marca<div class="in"><input id="fNome" class="t" type="text" required placeholder="Ex.: Voolt3D PLA Preto"></div></label>
    <div class="fs">
     <label>Tipo<div class="in"><select id="fTipo"><option>PLA</option><option>PLA Silk</option><option>PLA Matte</option><option>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option><option>Resina</option><option>Outro</option></select></div></label>
-    <label>Cor<div class="in"><input id="fCor" type="color" value="#2443c9" style="min-height:42px;padding:4px 8px"></div></label>
+    <label>Cor<div class="in"><input id="fCor" type="color" value="#00e485" style="min-height:42px;padding:4px 8px"></div></label>
    </div>
    <div class="fs">
     <label>Preço pago no carretel<div class="in"><span class="pre">R$</span><input id="fPreco" type="number" min="0" step="any" required></div></label>
@@ -271,7 +274,7 @@ const S=['nome','qtd','horas','purga','kwh','falha','hmod','hpos','vhora','extra
 const DEF={nome:'',qtd:1,horas:6,purga:15,kwh:0.95,falha:10,hmod:0.5,hpos:0.5,vhora:25,extras:3,margem:100,taxa:5,arred:'90'};
 let cur={linhas:[{filId:fils[0]?.id||null,g:120}],impId:imps[0]?.id||null};
 
-const COL={mat:'#2443c9',ene:'#f2a81d',maq:'#6b7385',fal:'#c9372c',mo:'#13a3a0',ext:'#9b51e0',luc:'#d4105a'};
+const COL={mat:'#3d6bff',ene:'#f2a81d',maq:'#6b7385',fal:'#c9372c',mo:'#13a3a0',ext:'#9b51e0',luc:'#00e485'};
 const TIPOS=['PLA','PLA Silk','PLA Matte','PETG','ABS','ASA','TPU','Resina','Outro'];
 let padrao=(!novoCad&&store.get('calc3d_padrao',null))||{...CAD0.padrao};
 if(novoCad){store.set('calc3d_fil',fils);store.set('calc3d_imp',imps);store.set('calc3d_padrao',padrao);store.set('calc3d_cad_v',CAD0.versao)}
@@ -358,7 +361,7 @@ $('fTipo').addEventListener('change',fPrev);
 function renderFils(){
  $('fLista').innerHTML=fils.length?`<div class="tw card" style="padding:8px 16px"><table><thead><tr><th>Filamento</th><th>Tipo</th><th class="r">Carretel</th><th class="r">Pago/kg</th><th class="r">Cálculo/kg</th><th></th></tr></thead><tbody>${fils.map(f=>`<tr><td><span class="sw" style="background:${esc(f.cor)}"></span>${esc(f.nome)}</td><td>${esc(f.tipo)}</td><td class="r num">${brl(f.preco)} · ${n1(f.peso)} g</td><td class="r num">${brl(pago(f))}</td><td class="r num"><b>${brl(pkg(f))}</b></td><td><div class="acts2"><button data-fe="${esc(f.id)}">Editar</button><button data-fd="${esc(f.id)}">Excluir</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhum filamento cadastrado. Adicione o primeiro ao lado.</div>';
 }
-function fReset(){fEdit=null;$('fForm').reset();$('fPeso').value=1000;$('fCor').value='#2443c9';$('fTit').textContent='Novo filamento';$('fBtn').textContent='Adicionar filamento';$('fCancel').hidden=true;fPrev()}
+function fReset(){fEdit=null;$('fForm').reset();$('fPeso').value=1000;$('fCor').value='#00e485';$('fTit').textContent='Novo filamento';$('fBtn').textContent='Adicionar filamento';$('fCancel').hidden=true;fPrev()}
 $('fForm').addEventListener('submit',e=>{e.preventDefault();
  const f={id:fEdit||uid(),nome:$('fNome').value.trim()||'Filamento',tipo:$('fTipo').value,cor:$('fCor').value,preco:num($('fPreco').value),peso:num($('fPeso').value)||1000};
  const i=fils.findIndex(x=>x.id===f.id);if(i>=0)fils[i]=f;else fils.push(f);
