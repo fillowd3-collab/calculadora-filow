@@ -69,6 +69,9 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;box-sha
 .tg input:focus-visible+i{outline:3px solid var(--co);outline-offset:2px}
 .tg small{font-weight:400;color:var(--mute);font-size:13px}
 .off{display:none!important}
+.hm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#moBox{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.hm .in input{padding-inline:10px 6px}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
 .cards{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -151,8 +154,8 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
  <section class="card"><h2>Mão de obra e extras</h2>
   <label class="tg"><input type="checkbox" id="usarMo" checked><i></i>Cobrar mão de obra <small id="usarMoS"></small></label>
   <div class="fs" id="moBox" style="margin-bottom:12px">
-   <label>Modelagem / preparo (projeto)<div class="in"><input id="hmod" type="number" min="0" step="any"><span>h</span></div></label>
-   <label>Acabamento (por peça)<div class="in"><input id="hpos" type="number" min="0" step="any"><span>h</span></div></label>
+   <label>Modelagem / preparo (projeto)<div class="hm"><div class="in"><input id="hmodH" type="number" min="0" step="1" inputmode="numeric" aria-label="Modelagem / preparo (projeto): horas"><span>h</span></div><div class="in"><input id="hmodM" type="number" min="0" max="59" step="1" inputmode="numeric" aria-label="Modelagem / preparo (projeto): minutos"><span>min</span></div></div><input id="hmod" type="hidden"></label>
+   <label>Acabamento (por peça)<div class="hm"><div class="in"><input id="hposH" type="number" min="0" step="1" inputmode="numeric" aria-label="Acabamento (por peça): horas"><span>h</span></div><div class="in"><input id="hposM" type="number" min="0" max="59" step="1" inputmode="numeric" aria-label="Acabamento (por peça): minutos"><span>min</span></div></div><input id="hpos" type="hidden"></label>
    <label>Valor da sua hora<div class="in"><span class="pre">R$</span><input id="vhora" type="number" min="0" step="any"><span>/h</span></div></label>
   </div>
   <div class="fs">
@@ -327,7 +330,7 @@ function migrar(o){o={...DEF,...o};
  return o}
 
 function ler(){const o={};for(const k of S){if(CB.includes(k)){o[k]=$(k).checked;continue}const v=$(k).value;o[k]=(k==='nome'||k==='arred')?v:num(v)}o.qtd=Math.max(1,Math.round(o.qtd));o.linhas=cur.linhas.map(l=>({...l}));o.impId=cur.impId;o.imp=cur.imp;return o}
-function preencher(o){o=migrar(o);for(const k of S){if(CB.includes(k))$(k).checked=o[k]!==false;else $(k).value=o[k]}cur={linhas:o.linhas.map(l=>({...l})),impId:o.impId||null,imp:o.imp||null};renderLinhas();renderImpSel()}
+function preencher(o){o=migrar(o);for(const k of S){if(CB.includes(k))$(k).checked=o[k]!==false;else $(k).value=o[k]}cur={linhas:o.linhas.map(l=>({...l})),impId:o.impId||null,imp:o.imp||null};renderLinhas();renderImpSel();if(typeof syncHM==='function')syncHM()}
 function arred(v,m){if(m==='90')return Math.ceil(v+0.10)-0.10;if(m==='1')return Math.ceil(v);if(m==='5')return Math.ceil(v/5)*5;return Math.round(v*100)/100}
 function getImp(o){return imps.find(i=>i.id===o.impId)||o.imp||{nome:'—',valor:0,vida:1,watts:0,manut:0,usadas:0}}
 function precoLinha(l){const f=fils.find(x=>x.id===l.filId);return f?pkg(f):(l.pkg||0)}
@@ -605,6 +608,11 @@ $('advRes').addEventListener('click',e=>{
  if(innerWidth<860)document.querySelector('.ticket').scrollIntoView({behavior:'smooth'});
 });
 }
+
+/* horas e minutos da mão de obra */
+function syncHM(){for(const id of ['hmod','hpos']){const v=num($(id).value),h=Math.floor(v),m=Math.round((v-h)*60);$(id+'H').value=m===60?h+1:h;$(id+'M').value=m===60?0:m}}
+for(const id of ['hmod','hpos'])for(const p of ['H','M'])$(id+p).addEventListener('input',()=>{const h=Math.max(0,num($(id+'H').value)),m=Math.max(0,num($(id+'M').value));$(id).value=Math.round((h+m/60)*10000)/10000;render()});
+syncHM();
 window.addEventListener('hashchange',rota);
 
 $('sync').textContent='Seus dados ficam salvos neste navegador, neste aparelho.';
