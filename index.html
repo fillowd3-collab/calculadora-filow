@@ -46,6 +46,20 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;box-sha
 </div></header>
 
 <style>
+.subtabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+.subtabs button{flex:1;border:0;background:none;color:var(--mute)}
+.subtabs button[aria-selected=true]{background:var(--g);color:#1e1e1e}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:28px 16px;cursor:pointer;background:var(--fld);color:var(--ink);font-size:16px}
+.drop.on,.drop:hover{border-color:var(--g)}
+.drop span{font-size:13px;color:var(--mute);max-width:52ch}
+.drop svg{width:40px;height:40px;color:var(--co)}
+.res{margin-top:14px}
+.res .big2{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 12px;font-size:15px}
+.res .big2 b{font-size:22px;display:block}
+.fmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fmap .in select{text-align:left}
+.ok{color:var(--co);font-weight:600;font-size:14px;margin:10px 0 0}
+@media(max-width:600px){.fmap{grid-template-columns:minmax(0,1fr)}}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
 .cards{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -91,6 +105,15 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
 </style>
 <main id="v-calculadora" class="band"><div class="wrap grid">
 <div class="cards">
+ <div class="subtabs" role="tablist" aria-label="Modo da calculadora"><button type="button" role="tab" data-m="manual" aria-selected="true">Manual</button><button type="button" role="tab" data-m="avancado" aria-selected="false">Avançado: arquivo fatiado</button></div>
+ <section class="card" id="advCard" hidden><h2>Importar projeto fatiado</h2>
+  <label class="drop" id="drop"><input type="file" id="arq" accept=".3mf,.gcode,.gco,.g" hidden>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+   <b>Arraste o arquivo aqui ou toque para escolher</b>
+   <span>Funciona com .gcode.3mf e .3mf já fatiados (Bambu Studio, OrcaSlicer, Creality Print, Flashforge Orca, Snapmaker Orca) e com .gcode (PrusaSlicer, Cura, Orca e outros).</span>
+  </label>
+  <div class="res" id="advRes"></div>
+ </section>
  <section class="card"><h2>Projeto</h2>
   <div class="fs">
    <label>Nome do projeto<div class="in"><input id="nome" class="t" type="text" placeholder="Ex.: Suporte de headset"></div></label>
@@ -463,6 +486,108 @@ $('catalogo').addEventListener('click',e=>{const b=e.target.closest('.model');if
  $('iTit').textContent='Nova impressora: '+b.dataset.n;iPrev();
  $('iForm').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('iValor').focus({preventScroll:true}),350)});
 
+
+/* ---- modo avançado: leitura de arquivo fatiado ---- */
+{
+const modo=m=>{document.querySelectorAll('.subtabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===m)));$('advCard').hidden=m!=='avancado';store.set('calc3d_modo',m)};
+document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)modo(b.dataset.m)});
+modo(store.get('calc3d_modo','manual'));
+const u16=(d,o)=>d.getUint16(o,true),u32=(d,o)=>d.getUint32(o,true);
+async function inflar(bytes){const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function lerZip(file,quer){
+ const buf=await file.arrayBuffer(),d=new DataView(buf),out={};let e=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--){if(u32(d,i)===0x06054b50){e=i;break}}
+ if(e<0)throw new Error('zip');
+ let p=u32(d,e+16);const n=u16(d,e+10),td=new TextDecoder();
+ for(let k=0;k<n;k++){
+  if(u32(d,p)!==0x02014b50)break;
+  const met=u16(d,p+10),cs=u32(d,p+20),nl=u16(d,p+28),xl=u16(d,p+30),cl=u16(d,p+32),lo=u32(d,p+42);
+  const nome=td.decode(new Uint8Array(buf,p+46,nl));p+=46+nl+xl+cl;
+  if(!quer(nome)||cs===0xFFFFFFFF)continue;
+  const ini=lo+30+u16(d,lo+26)+u16(d,lo+28),raw=new Uint8Array(buf,ini,cs);
+  out[nome]=met===8?await inflar(raw):met===0?raw:null;
+ }
+ return out;
+}
+const segs=t=>{t=String(t||'');let s=0,ok=false;for(const [r,m] of [[/(\d+)\s*d/,86400],[/(\d+)\s*h/,3600],[/(\d+)\s*m(?!m)/,60],[/(\d+)\s*s/,1]]){const x=t.match(r);if(x){s+=+x[1]*m;ok=true}}return ok?s:0};
+const lista=v=>String(v||'').split(/[;,]/).map(x=>x.trim()).filter(Boolean);
+function porSlice(xml){
+ const doc=new DOMParser().parseFromString(xml,'text/xml');const placas=[];
+ doc.querySelectorAll('plate').forEach((pl,i)=>{
+  const meta=k=>pl.querySelector(`metadata[key="${k}"]`)?.getAttribute('value');
+  const fil=[...pl.querySelectorAll('filament')].map(f=>({tipo:f.getAttribute('type')||'PLA',cor:f.getAttribute('color')||'#888888',g:parseFloat(f.getAttribute('used_g'))||0})).filter(f=>f.g>0);
+  const seg=parseFloat(meta('prediction'))||0,g=parseFloat(meta('weight'))||fil.reduce((s,f)=>s+f.g,0);
+  if(seg||g)placas.push({nome:'Placa '+(meta('index')||i+1),seg,g,fil});
+ });
+ return placas;
+}
+function porGcode(t){
+ const pega=r=>{const m=t.match(r);return m?m[1].trim():''};
+ let seg=segs(pega(/total estimated time:\s*([^;\n]+)/i))||segs(pega(/estimated printing time[^=:\n]*[=:]\s*([^\n;]+)/i));
+ if(!seg){const c=pega(/^;TIME:(\d+)/m);if(c)seg=+c}
+ let gs=lista(pega(/filament used \[g\]\s*[=:]\s*([^\n]+)/i)).map(parseFloat).filter(x=>x>=0);
+ if(!gs.length){const tw=parseFloat(pega(/total filament weight \[g\]\s*[=:]\s*([\d.]+)/i));if(tw)gs=[tw]}
+ let estimado=false;
+ if(!gs.length){const m=lista(pega(/^;Filament used:\s*([^\n]+)/m)).map(x=>parseFloat(x));if(m.length){gs=m.map(x=>x*2.98);estimado=true}}
+ const tipos=lista(pega(/^;\s*filament_type\s*=\s*([^\n]+)/m)),cores=lista(pega(/^;\s*(?:filament_colour|extruder_colour)\s*=\s*([^\n]+)/m));
+ const fil=gs.map((g,i)=>({tipo:tipos[i]||tipos[0]||'PLA',cor:cores[i]||'#888888',g})).filter(f=>f.g>0);
+ return seg||fil.length?[{nome:'Arquivo',seg,g:fil.reduce((s,f)=>s+f.g,0),fil,estimado}]:[];
+}
+async function lerTexto(file){const T=600000;if(file.size<=2*T)return file.text();return (await file.slice(0,T).text())+'\n'+(await file.slice(file.size-T).text())}
+let lido=null;
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+function casar(tipo){const t=norm(tipo);return (fils.find(f=>norm(f.tipo)===t)||fils.find(f=>t.includes(norm(f.tipo))&&norm(f.tipo))||fils.find(f=>t.includes(norm(f.tipo).slice(0,3)))||fils[0]||{}).id||''}
+const corOk=c=>/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c)?c.slice(0,7):'#888888';
+const hm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h} h ${m} min`:`${m} min`};
+function soma(placas){const fil=[];placas.forEach(p=>p.fil.forEach(f=>{const x=fil.find(y=>norm(y.tipo)===norm(f.tipo)&&y.cor.toLowerCase()===f.cor.toLowerCase());if(x)x.g+=f.g;else fil.push({...f})}));return {seg:placas.reduce((s,p)=>s+p.seg,0),g:placas.reduce((s,p)=>s+p.g,0),fil}}
+function mostrar(){
+ const r=$('advRes');if(!lido)return;const P=lido.placas;
+ const sel=$('advPlaca')?.value??'all';const v=sel==='all'?soma(P):soma([P[+sel]]);
+ r.innerHTML=`<p class="hint" style="margin:0 0 6px">Arquivo: <b>${esc(lido.nome)}</b></p>
+ ${P.length>1?`<label style="margin-bottom:10px">Placa<div class="in"><select id="advPlaca"><option value="all">Todas as ${P.length} placas (somar)</option>${P.map((p,i)=>`<option value="${i}"${sel===String(i)?' selected':''}>${esc(p.nome)} · ${hm(p.seg)} · ${n1(p.g)} g</option>`).join('')}</select></div></label>`:''}
+ <div class="big2"><span>Tempo de impressão<b class="num">${v.seg?hm(v.seg):'não informado'}</b></span><span>Filamento total<b class="num">${n1(v.g)} g</b></span><span>Cores / filamentos<b class="num">${v.fil.length}</b></span></div>
+ ${v.fil.map((f,i)=>`<div class="fmap"><div><span class="sw" style="background:${corOk(f.cor)}"></span>${esc(f.tipo)} · <b class="num">${n1(f.g)} g</b></div><div class="in"><select data-fi="${i}" aria-label="Filamento cadastrado para ${esc(f.tipo)}">${fils.map(x=>`<option value="${esc(x.id)}"${x.id===(f.map||casar(f.tipo))?' selected':''}>${esc(x.nome)} · ${brl(pkg(x))}/kg</option>`).join('')}</select></div></div>`).join('')}
+ ${P.some(p=>p.estimado)?'<p class="warn">O Cura informa o filamento em metros; convertemos para gramas considerando 1,75 mm e densidade do PLA. Confira o peso.</p>':''}
+ ${v.seg?'':'<p class="warn">O arquivo não trouxe o tempo de impressão. Preencha o tempo manualmente.</p>'}
+ <div class="acts"><button class="pri" type="button" id="advUsar">Usar no cálculo</button><button type="button" id="advLimpar">Trocar arquivo</button></div><p class="ok" id="advOk"></p>`;
+ lido.vista=v;
+}
+async function abrir(file){
+ const r=$('advRes');r.innerHTML='<p class="hint">Lendo o arquivo…</p>';
+ try{
+  let placas=[];const nm=file.name.toLowerCase();
+  if(nm.endsWith('.3mf')){
+   if(typeof DecompressionStream==='undefined')throw new Error('Este navegador não consegue abrir .3mf. Use o Chrome ou o Edge atualizados, ou exporte em .gcode.');
+   const z=await lerZip(file,n=>/slice_info\.config$/i.test(n)||/plate_\d+\.gcode$/i.test(n));
+   const si=Object.keys(z).find(n=>/slice_info\.config$/i.test(n));
+   if(si&&z[si])placas=porSlice(new TextDecoder().decode(z[si]));
+   if(!placas.length){for(const n of Object.keys(z).filter(n=>/\.gcode$/i.test(n)).sort()){if(z[n])placas.push(...porGcode(new TextDecoder().decode(z[n])).map((p,i)=>({...p,nome:n.replace(/^.*\//,'').replace(/\.gcode$/i,'')})))}}
+   if(!placas.length)throw new Error('Este .3mf ainda não foi fatiado. No fatiador, clique em Fatiar e depois em Exportar arquivo fatiado (.gcode.3mf).');
+  }else{
+   placas=porGcode(await lerTexto(file));
+   if(!placas.length)throw new Error('Não encontramos tempo nem peso de filamento neste G-code. Verifique se ele foi gerado por um fatiador com os comentários ativados.');
+  }
+  lido={nome:file.name,placas};mostrar();
+ }catch(err){r.innerHTML=`<p class="warn">${esc(err&&err.message&&err.message!=='zip'?err.message:'Não foi possível ler este arquivo. Envie um .gcode.3mf, .3mf fatiado ou .gcode.')}</p>`;lido=null}
+}
+const drop=$('drop');
+$('arq').addEventListener('change',e=>{const f=e.target.files[0];if(f)abrir(f);e.target.value=''});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)abrir(f)});
+$('advRes').addEventListener('change',e=>{if(e.target.id==='advPlaca')mostrar();else if(e.target.dataset.fi!==undefined&&lido?.vista){lido.vista.fil[+e.target.dataset.fi].map=e.target.value}});
+$('advRes').addEventListener('click',e=>{
+ if(e.target.id==='advLimpar'){lido=null;$('advRes').innerHTML='';$('arq').click();return}
+ if(e.target.id!=='advUsar'||!lido?.vista)return;const v=lido.vista;
+ $('nome').value=lido.nome.replace(/\.(gcode\.3mf|3mf|gcode|gco|g)$/i,'').replace(/[_]+/g,' ');
+ if(v.seg)$('horas').value=Math.round(v.seg/36)/100;
+ $('qtd').value=1;$('purga').value=0;
+ cur.linhas=v.fil.length?v.fil.map(f=>({filId:f.map||casar(f.tipo),g:Math.round(f.g*10)/10})):[{filId:fils[0]?.id||null,g:Math.round(v.g*10)/10}];
+ renderLinhas();render();
+ $('advOk').textContent='Pronto: tempo e filamentos aplicados. A purga ficou em 0% porque o peso do fatiador já inclui torre e trocas de cor.';
+ if(innerWidth<860)document.querySelector('.ticket').scrollIntoView({behavior:'smooth'});
+});
+}
 window.addEventListener('hashchange',rota);
 
 $('sync').textContent='Seus dados ficam salvos neste navegador, neste aparelho.';
