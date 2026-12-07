@@ -112,7 +112,18 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
 .pri:hover{filter:brightness(.94)}
 .warn{font-size:13px;color:var(--warn);margin:8px 0 0;min-height:1em}
 [hidden]{display:none!important}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ticket{position:static;order:-1}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ticket{position:static}}
+.mbar{display:none}
+@media(max-width:860px){
+ .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:12px;justify-content:space-between;background:#1e1e1e;color:#fff;border:2px solid var(--g);border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,opacity .25s}
+ .mbar small{display:block;font-size:13px;opacity:.75}
+ .mbar b{font-size:24px;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .mbar button{background:var(--g);color:#1e1e1e;border:0}
+ .mbar.esc{transform:translateY(140%);opacity:0;pointer-events:none}
+ #v-calculadora{padding-bottom:110px}
+}
+@media(max-width:600px){nav{gap:2px}nav a{padding:12px 12px;font-size:15px}header p{font-size:15px}}
+
 @media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr) 100px 44px}}
 </style>
 <main id="v-calculadora" class="band"><div class="wrap grid">
@@ -210,6 +221,7 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
  <div class="list" id="lista"></div>
  <p class="note">Tudo fica guardado neste navegador, neste aparelho. Use “Copiar orçamento” para mandar o resumo por WhatsApp.</p>
 </section>
+<div class="mbar" id="mbar"><div><small>Preço sugerido por peça</small><b id="mPreco">R$ 0,00</b></div><button type="button" id="mVer">Ver detalhes</button></div>
 </main>
 
 <style>
@@ -367,7 +379,7 @@ function render(){
  const rest=p.vida-num(p.usadas);
  $('pinfo').innerHTML=`<span>Consumo <b class="num">${n1(p.watts)} W</b></span><span>Desgaste <b class="num">${brl(p.vida>0?p.valor/p.vida:0)}/h</b></span><span>Manutenção <b class="num">${brl(p.manut)}/h</b></span><span>Vida restante <b class="num">${n1(Math.max(rest,0))} h</b></span>`;
  $('tNome').textContent=o.nome?`Preço sugerido por peça · ${o.nome}`:'Preço sugerido por peça';
- $('preco').textContent=brl(r.precoUn);
+ $('preco').textContent=brl(r.precoUn);$('mPreco').textContent=brl(r.precoUn);
  $('lote').textContent=`${brl(r.lote)} (${r.q} un.)`;
  $('custoUn').textContent=brl(r.custo/r.q);
  const rows=[['mat',`Filamento (${n1(r.g*r.q*(1+o.purga/100))} g)`,r.mat],['ene','Energia',r.ene],['maq','Desgaste e manutenção',r.maq],['fal','Reserva para falhas',r.fal],['mo','Mão de obra',r.mo],['ext','Extras',r.ext]].filter(([k])=>!(k==='ene'&&!o.usarEne||k==='fal'&&!o.usarFal||k==='mo'&&!o.usarMo));
@@ -629,6 +641,8 @@ $('advRes').addEventListener('click',e=>{
 function syncHM(){for(const id of ['hmod','hpos']){const v=num($(id).value),h=Math.floor(v),m=Math.round((v-h)*60);$(id+'H').value=m===60?h+1:h;$(id+'M').value=m===60?0:m}}
 for(const id of ['hmod','hpos'])for(const p of ['H','M'])$(id+p).addEventListener('input',()=>{const h=Math.max(0,num($(id+'H').value)),m=Math.max(0,num($(id+'M').value));$(id).value=Math.round((h+m/60)*10000)/10000;render()});
 syncHM();
+$('mVer').addEventListener('click',()=>document.querySelector('.ticket').scrollIntoView({behavior:'smooth',block:'start'}));
+try{const tk=document.querySelector('.ticket');const io=new IntersectionObserver(es=>{for(const e of es)$('mbar').classList.toggle('esc',e.isIntersecting)},{threshold:.25});io.observe(tk)}catch(e){}
 window.addEventListener('hashchange',rota);
 
 $('sync').textContent='Seus dados ficam salvos neste navegador, neste aparelho.';
