@@ -555,6 +555,16 @@ function porGcode(t){
 }
 async function lerTexto(file){const T=600000;if(file.size<=2*T)return file.text();return (await file.slice(0,T).text())+'\n'+(await file.slice(file.size-T).text())}
 let lido=null;
+const COD={'C11':'Bambu Lab P1P','C12':'Bambu Lab P1S','BL-P001':'Bambu Lab X1 Carbon','BL-P002':'Bambu Lab X1','N1':'Bambu Lab A1 mini','N2S':'Bambu Lab A1'};
+function impGcode(t){const m=k=>((t.match(new RegExp('^;\\s*'+k+'\\s*[=:]\\s*(.+)$','m'))||[])[1]||'').trim();
+ const pm=m('printer_model'),ps=m('printer_settings_id').replace(/\s*\d+(\.\d+)?\s*nozzle.*$/i,'');
+ return (pm&&ps&&ps.length>pm.length&&ps.toLowerCase().includes(pm.toLowerCase())?ps:pm||ps||m('MACHINE_NAME')).replace(/^"|"$/g,'')}
+function casarImp(mod){const t=String(mod).toLowerCase().replace(/[^a-z0-9]/g,'');if(!t)return '';
+ const base=n=>String(n).toLowerCase().split(/\s[–-]\s/)[0].replace(/[^a-z0-9]/g,'');
+ let i=imps.find(x=>base(x.nome)===t)||imps.find(x=>base(x.nome).includes(t)||t.includes(base(x.nome)));
+ if(!i){const tok=String(mod).toLowerCase().split(/\s+/).map(w=>w.replace(/[^a-z0-9]/g,'')).filter(w=>w.length>=3&&!['lab','bambu','creality','flashforge','anycubic','elegoo','qidi','original','prusa','snapmaker','printer'].includes(w));
+  i=imps.find(x=>tok.length&&tok.every(w=>base(x.nome).includes(w)))}
+ return i?i.id:''}
 const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 function casar(tipo){const t=norm(tipo);return (fils.find(f=>norm(f.tipo)===t)||fils.find(f=>t.includes(norm(f.tipo))&&norm(f.tipo))||fils.find(f=>t.includes(norm(f.tipo).slice(0,3)))||fils[0]||{}).id||''}
 const corOk=c=>/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c)?c.slice(0,7):'#888888';
@@ -565,6 +575,7 @@ function mostrar(){
  const sel=$('advPlaca')?.value??'all';const v=sel==='all'?soma(P):soma([P[+sel]]);
  r.innerHTML=`<p class="hint" style="margin:0 0 6px">Arquivo: <b>${esc(lido.nome)}</b></p>
  ${P.length>1?`<label style="margin-bottom:10px">Placa<div class="in"><select id="advPlaca"><option value="all">Todas as ${P.length} placas (somar)</option>${P.map((p,i)=>`<option value="${i}"${sel===String(i)?' selected':''}>${esc(p.nome)} · ${hm(p.seg)} · ${n1(p.g)} g</option>`).join('')}</select></div></label>`:''}
+ <div class="fmap" style="border-top:1px solid var(--line);margin-bottom:8px"><div>Impressora no arquivo:<br><b>${lido.imp?esc(lido.imp):'não identificada'}</b>${lido.imp&&!lido.impId?'<br><small style="color:var(--warn)">Não está cadastrada: escolha outra ou cadastre na aba Impressoras.</small>':''}</div><div class="in"><select id="advImp" aria-label="Impressora para o cálculo">${lido.impId?'':'<option value="">Manter a impressora atual</option>'}${imps.map(x=>`<option value="${esc(x.id)}"${x.id===lido.impId?' selected':''}>${esc(x.nome)}</option>`).join('')}</select></div></div>
  <div class="big2"><span>Tempo de impressão<b class="num">${v.seg?hm(v.seg):'não informado'}</b></span><span>Filamento total<b class="num">${n1(v.g)} g</b></span><span>Cores / filamentos<b class="num">${v.fil.length}</b></span></div>
  ${v.fil.map((f,i)=>`<div class="fmap"><div><span class="sw" style="background:${corOk(f.cor)}"></span>${esc(f.tipo)} · <b class="num">${n1(f.g)} g</b></div><div class="in"><select data-fi="${i}" aria-label="Filamento cadastrado para ${esc(f.tipo)}">${fils.map(x=>`<option value="${esc(x.id)}"${x.id===(f.map||casar(f.tipo))?' selected':''}>${esc(x.nome)} · ${brl(pkg(x))}/kg</option>`).join('')}</select></div></div>`).join('')}
  ${P.some(p=>p.estimado)?'<p class="warn">O Cura informa o filamento em metros; convertemos para gramas considerando 1,75 mm e densidade do PLA. Confira o peso.</p>':''}
@@ -575,19 +586,23 @@ function mostrar(){
 async function abrir(file){
  const r=$('advRes');r.innerHTML='<p class="hint">Lendo o arquivo…</p>';
  try{
-  let placas=[];const nm=file.name.toLowerCase();
+  let placas=[],impArq='';const nm=file.name.toLowerCase();
   if(nm.endsWith('.3mf')){
    if(typeof DecompressionStream==='undefined')throw new Error('Este navegador não consegue abrir .3mf. Use o Chrome ou o Edge atualizados, ou exporte em .gcode.');
-   const z=await lerZip(file,n=>/slice_info\.config$/i.test(n)||/plate_\d+\.gcode$/i.test(n));
+   const z=await lerZip(file,n=>/slice_info\.config$/i.test(n)||/project_settings\.config$/i.test(n)||/plate_\d+\.gcode$/i.test(n));
    const si=Object.keys(z).find(n=>/slice_info\.config$/i.test(n));
    if(si&&z[si])placas=porSlice(new TextDecoder().decode(z[si]));
    if(!placas.length){for(const n of Object.keys(z).filter(n=>/\.gcode$/i.test(n)).sort()){if(z[n])placas.push(...porGcode(new TextDecoder().decode(z[n])).map((p,i)=>({...p,nome:n.replace(/^.*\//,'').replace(/\.gcode$/i,'')})))}}
+   const ps=Object.keys(z).find(n=>/project_settings\.config$/i.test(n));
+   if(ps&&z[ps]){try{const j=JSON.parse(new TextDecoder().decode(z[ps]));impArq=String(j.printer_model||'').trim()||String(j.printer_settings_id||'').replace(/\s*\d+(\.\d+)?\s*nozzle.*$/i,'').trim()}catch(e){}}
+   if(!impArq&&si&&z[si]){const c=(new TextDecoder().decode(z[si]).match(/key="printer_model_id"\s+value="([^"]+)"/)||[])[1];impArq=COD[c]||''}
+   if(!impArq){const g=Object.keys(z).find(n=>/\.gcode$/i.test(n));if(g&&z[g])impArq=impGcode(new TextDecoder().decode(z[g].subarray(0,300000)))}
    if(!placas.length)throw new Error('Este .3mf ainda não foi fatiado. No fatiador, clique em Fatiar e depois em Exportar arquivo fatiado (.gcode.3mf).');
   }else{
-   placas=porGcode(await lerTexto(file));
+   const txt=await lerTexto(file);placas=porGcode(txt);impArq=impGcode(txt);
    if(!placas.length)throw new Error('Não encontramos tempo nem peso de filamento neste G-code. Verifique se ele foi gerado por um fatiador com os comentários ativados.');
   }
-  lido={nome:file.name,placas};mostrar();
+  lido={nome:file.name,placas,imp:impArq,impId:casarImp(impArq)};mostrar();
  }catch(err){r.innerHTML=`<p class="warn">${esc(err&&err.message&&err.message!=='zip'?err.message:'Não foi possível ler este arquivo. Envie um .gcode.3mf, .3mf fatiado ou .gcode.')}</p>`;lido=null}
 }
 const drop=$('drop');
@@ -595,7 +610,7 @@ $('arq').addEventListener('change',e=>{const f=e.target.files[0];if(f)abrir(f);e
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)abrir(f)});
-$('advRes').addEventListener('change',e=>{if(e.target.id==='advPlaca')mostrar();else if(e.target.dataset.fi!==undefined&&lido?.vista){lido.vista.fil[+e.target.dataset.fi].map=e.target.value}});
+$('advRes').addEventListener('change',e=>{if(e.target.id==='advImp'){lido.impId=e.target.value;return}if(e.target.id==='advPlaca')mostrar();else if(e.target.dataset.fi!==undefined&&lido?.vista){lido.vista.fil[+e.target.dataset.fi].map=e.target.value}});
 $('advRes').addEventListener('click',e=>{
  if(e.target.id==='advLimpar'){lido=null;$('advRes').innerHTML='';$('arq').click();return}
  if(e.target.id!=='advUsar'||!lido?.vista)return;const v=lido.vista;
@@ -603,8 +618,9 @@ $('advRes').addEventListener('click',e=>{
  if(v.seg)$('horas').value=Math.round(v.seg/36)/100;
  $('qtd').value=1;$('purga').value=0;
  cur.linhas=v.fil.length?v.fil.map(f=>({filId:f.map||casar(f.tipo),g:Math.round(f.g*10)/10})):[{filId:fils[0]?.id||null,g:Math.round(v.g*10)/10}];
- renderLinhas();render();
- $('advOk').textContent='Pronto: tempo e filamentos aplicados. A purga ficou em 0% porque o peso do fatiador já inclui torre e trocas de cor.';
+ if(lido.impId&&imps.some(x=>x.id===lido.impId)){cur.impId=lido.impId;cur.imp=null}
+ renderLinhas();renderImpSel();render();
+ $('advOk').textContent='Pronto: impressora, tempo e filamentos aplicados. A purga ficou em 0% porque o peso do fatiador já inclui torre e trocas de cor.';
  if(innerWidth<860)document.querySelector('.ticket').scrollIntoView({behavior:'smooth'});
 });
 }
