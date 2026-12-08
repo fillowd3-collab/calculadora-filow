@@ -39,7 +39,7 @@
 .lado-conta button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border-radius:10px;font:600 14px Archivo,system-ui,sans-serif;cursor:pointer}
 .lado-conta .sair{background:none;border:0;color:#9ba19d;padding:0 2px}
 .lado-conta .sair:hover{color:#fff}
-.lado-conta .sair svg{width:18px;height:18px}
+.lado-conta svg{width:18px;height:18px;flex:none}
 .lado-conta .entrar{justify-content:center;background:#00e485;color:#0f1011;border:0}
 .lado-links{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}
 .lado-links a{color:#9ba19d;text-decoration:none}.lado-links a:hover{color:#fff}
