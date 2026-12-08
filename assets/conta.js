@@ -64,7 +64,7 @@ async function novoNonce(){nonceBruto=hex(crypto.getRandomValues(new Uint8Array(
 async function gsiIniciar(){
  if(gsiPronto||!window.google||!google.accounts||!google.accounts.id)return;
  try{
-  google.accounts.id.initialize({client_id:G_CLIENT,nonce:await novoNonce(),use_fedcm_for_button:true,itp_support:true,
+  google.accounts.id.initialize({client_id:G_CLIENT,nonce:await novoNonce(),ux_mode:"popup",itp_support:true,
    callback:async resp=>{if(!sb)return;msg('Entrando com Google…');
     const {error}=await sb.auth.signInWithIdToken({provider:'google',token:resp.credential,nonce:nonceBruto});
     if(error){msg(traduz(error),'er');gsiPronto=false;gsiIniciar();return}
