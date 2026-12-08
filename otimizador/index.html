@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otimizador de projetos 3MF · Ferramentas Filow</title>
+<meta name="description" content="Ajuste as configurações de impressão de um projeto 3MF do Bambu Studio ou OrcaSlicer e baixe o projeto otimizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/conta.css">
+<style>
+/* VOICE: bancada da oficina, direta, passo a passo
+   IDEA: a ficha de ajuste que acompanha a peça até a impressora
+   PICTURE: trilho de 4 passos numerados; atalhos como cartões de peça; resumo do que muda
+   COLOUR and TYPE: grafite Filow, verde neon #00e485 para escolhas; Archivo
+   LAYOUT: coluna central larga; passos empilhados; botão de baixar fixo no fim */
+:root{color-scheme:dark;--bg:#0f1011;--card:#16181a;--ink:#eef0ee;--mute:#9ba19d;--line:#2a2d2f;--g:#00e485;--fld:#101214;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#1e1e1e;border-bottom:3px solid var(--g);padding:16px 0 26px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.voltar{display:inline-flex;align-items:center;min-height:40px;color:#fff;opacity:.8;text-decoration:none;font-size:15px;font-weight:600}
+.voltar:hover{opacity:1;color:var(--g)}
+.logo{height:clamp(34px,4vw,44px);width:auto;color:#fff;display:block;margin-bottom:14px}
+header h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+header h1 em{font-style:normal;color:var(--g)}
+header p{margin:10px 0 0;max-width:64ch;color:#d3d6d4}
+</style>
+<header><div class="wrap">
+ <div class="topo"><a class="voltar" href="../">← Todas as ferramentas</a><div class="conta" id="contaBox"></div></div>
+ <svg class="logo" viewBox="330 195 920 330" role="img" aria-label="Filow"><g><g><g><path fill="currentColor" d="M1218.42,296.34l-45.5,14.27c15.95,25.96,20.58,54.36,13.78,84.05-6.33,27.52-22.82,63.61-47.29,58.34-18.71-4.02-22.62-33.99-18.59-56.33l16.99-93.87-49.55.11-14.61,75.52c-3.63,18.78-10.24,36.4-19.91,52.6-9.6,16.07-27.49,28.18-39.45,20.18-11.81-7.91-10.96-27.15-7.88-43.86l14.33-77.32c1.25-6.8-1.29-17.34-5.37-21.87-6.29-6.91-16-5.3-23.82-5.9-11-.83-16.7,2.08-23.49,9.85-13.97,16-30.13,29.22-51.7,36.92-10.41-23.42-29.18-40.18-54.1-46.52-36.67-9.3-78.17-.78-103.45,27.7-21.46,24.18-31.24,55.45-28.86,88.42-13.73,20.53-42.17,47.4-58.87,32.19-4.81-4.39-6.17-15.05-4.83-22.47l41.34-229.54h-49.73l-39.19,216.26c-13.53,19.58-39.68,48.33-58.59,37.94-5.74-3.15-8-12.39-6.78-19.19l19.47-108.77c2.45-13.71-10.18-22.52-21.85-22.52l-138.96.05c2.17-14.54,5.06-29.16,12.03-42.59,14.18-27.29,43.28-29,71.36-14.91l13.59-36.9c-15.63-10.87-33.14-13.02-51.49-13.41-37.29-.79-68.84,20.48-82.22,54.92-6.59,16.97-10.54,33.39-13.32,52.72l-38.62.14-7.35,42.22,38.04.56-28.37,153.78c-6.24,33.8-7.29,74.99,24.81,89.18,26.03,11.51,56.03,4.14,75.29-16.9,26.99-29.5,38.78-78.8,35.63-118.48-4.51-41.06-21.14-76.6-52.37-107.19l110.9-.41-16.02,88.97.39,23.38c4.05,18.75,16.95,33.87,36.19,37.51,32.6,6.18,57.25-5.37,80.81-28.62,6.13,12.49,14.84,21.94,27.26,26.33,27.88,9.85,57.39,1.74,79.1-17.71l15.1-15.63c15.7,24.95,42.34,36.46,70.52,37.5,66.1,2.4,108.97-47.66,109.58-111.29,16.4-5.92,28.81-13.09,42.84-22.31l-5.94,33.27c-8.07,33.76-4.7,78.52,25.96,93.74,23.4,11.59,52.26,7.24,71.66-9.44,9.89-8.49,16.74-17.57,24.21-29.14,6.71,30.41,30.25,46.69,59.86,45.11,81.41-4.33,120.31-134.73,77.02-200.65ZM401.26,540.45c-5.96,9.9-19.37,15.42-27.01,6.52-6.48-7.56-3.26-19.12-2.68-28.77l24.33-131.56c31.82,40.86,31.26,110.75,5.36,153.81ZM852.12,441.67c-17.39,17.64-45.21,17.81-60.84.51-20.67-22.85-13.74-75.38,18.06-95.15,18.29-11.37,50.87-7.12,59.4,19.88,8.02,25.39,2.82,55.06-16.62,74.76Z"/></g><polygon fill="#00e485" points="582.04 275.44 532.79 275.44 541.1 230.57 590.35 230.57 582.04 275.44"/></g><g></g></g></svg>
+ <h1>Otimizador de <em>projetos 3MF</em></h1>
+ <p>Envie o projeto do Bambu Studio ou do OrcaSlicer, escolha o tipo de peça ou ajuste item por item, e baixe o projeto pronto para fatiar de novo.</p>
+</div></header>
+
+<style>
+main{padding:26px 0 60px}
+.passo{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;margin-bottom:26px}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#0f1011;font-weight:800}
+.passo.off .num{background:#2a2d2f;color:var(--mute)}
+.passo h2{font-size:20px;font-weight:800;margin:4px 0 10px}
+.passo h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed #33383a;border-radius:14px;padding:34px 16px;cursor:pointer;background:var(--fld)}
+.drop.on,.drop:hover{border-color:var(--g)}
+.drop svg{width:42px;height:42px;color:var(--g)}
+.drop b{font-size:17px}.drop span{font-size:14px;color:var(--mute);max-width:56ch}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:4px}
+.res div{background:var(--fld);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.res small{display:block;font-size:12px;color:var(--mute)}
+.res b{font-size:15px;overflow-wrap:anywhere}
+.chipsC{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cor{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--fld);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
+.cor i{width:16px;height:16px;border-radius:50%;border:1px solid #444}
+.aviso{margin:12px 0 0;font-size:14px;color:var(--amb)}
+.erro{color:var(--warn)}
+.arq{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.arq b{font-size:17px;overflow-wrap:anywhere}
+.btn2{min-height:40px;border-radius:10px;border:1px solid var(--line);background:#1f2224;padding:0 14px;font-weight:600}
+</style>
+<main><div class="wrap">
+<section class="passo" id="p1"><span class="num">1</span><div>
+ <h2>Projeto<small>o arquivo .3mf salvo no fatiador</small></h2>
+ <div class="caixa">
+  <label class="drop" id="drop"><input type="file" id="arq" accept=".3mf" hidden>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+   <b>Arraste o projeto .3mf aqui ou toque para escolher</b>
+   <span>Funciona com projetos do Bambu Studio, OrcaSlicer, Creality Print, Flashforge Orca e Snapmaker Orca. O arquivo é lido no seu próprio aparelho e não é enviado para nenhum servidor.</span>
+  </label>
+  <div id="info" hidden></div>
+ </div>
+</div></section>
+
+<style>
+.rot{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}
+.rot span{font-weight:400;letter-spacing:0}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin-bottom:22px}
+.at{display:grid;gap:6px;align-content:start;text-align:left;background:#121416;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:118px}
+.at:hover{border-color:#3c4a42}
+.at[aria-pressed=true]{border-color:var(--g);background:#0f1f18;box-shadow:inset 0 0 0 1px var(--g)}
+.at .ti{display:flex;gap:10px;align-items:center}
+.at svg{width:30px;height:30px;flex:none;padding:5px;border-radius:9px;background:#1f2a24;color:var(--g)}
+.at b{font-size:15px;line-height:1.2}
+.at span{font-size:13px;color:var(--mute);line-height:1.4}
+.at span.alerta{color:var(--amb)}
+details.gr{background:#121416;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+details.gr summary{display:flex;gap:12px;align-items:center;padding:12px 16px;min-height:50px;cursor:pointer;list-style:none;font-weight:700}
+details.gr summary::-webkit-details-marker{display:none}
+details.gr summary small{font-weight:400;color:var(--mute);font-size:13px}
+details.gr summary small.sel{color:var(--g)}
+details.gr summary::after{content:"▾";margin-left:auto;color:var(--mute)}
+details.gr[open] summary::after{content:"▴"}
+.ops{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.op{min-height:40px;border-radius:10px;border:1px solid var(--line);background:#1a1d1f;padding:6px 14px;text-align:left;font-size:14px}
+.op small{display:block;font-size:12px;color:var(--mute)}
+.op[aria-pressed=true]{border-color:var(--g);background:#0f1f18;color:#fff}
+.op:disabled{opacity:.4;cursor:not-allowed}
+.gr .atual{padding:0 16px 12px;font-size:13px;color:var(--mute);margin:-4px 0 0}
+.limpar{margin-top:6px}
+</style>
+<section class="passo off" id="p2"><span class="num">2</span><div>
+ <h2>Melhorias<small>comece por um atalho ou ajuste grupo por grupo</small></h2>
+ <div class="caixa">
+  <p class="rot">ATALHOS <span>· cada um já marca várias melhorias, e você pode ajustar depois</span></p>
+  <div class="atalhos" id="atalhos"></div>
+  <p class="rot">AJUSTE FINO <span>· abra um grupo para escolher · o que não for escolhido continua como está no projeto</span></p>
+  <div id="grupos"></div>
+  <button class="btn2 limpar" type="button" id="limpar">Limpar escolhas</button>
+ </div>
+</div></section>
+
+<style>
+.imp{display:flex;gap:14px;align-items:center;background:#0f1f18;border:1px solid var(--g);border-radius:14px;padding:14px}
+.imp svg{width:44px;height:44px;flex:none;color:var(--g)}
+.imp b{display:block}.imp small{color:var(--mute);font-size:13px}
+.breve{margin:12px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<section class="passo off" id="p3"><span class="num">3</span><div>
+ <h2>Impressora</h2>
+ <div class="caixa">
+  <div class="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6v4l-3 3-3-3z"/><path d="M5 20h14"/></svg><div><b id="impNome">Envie um projeto</b><small id="impSub">a impressora do arquivo é mantida</small></div></div>
+  <p class="breve">Trocar o projeto para outra impressora: <b>em breve</b>. Por enquanto, se quiser outra impressora, abra o projeto otimizado no fatiador e troque a impressora por lá.</p>
+ </div>
+</div></section>
+
+<style>
+.mud{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px}
+.mud th,.mud td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.mud th{color:var(--mute);font-weight:600;font-size:13px}
+.mud td.n{color:var(--mute);text-decoration:line-through}
+.mud td.v{color:var(--g);font-weight:700}
+.baixar{width:100%;min-height:56px;border-radius:14px;border:0;background:var(--g);color:#0f1011;font-size:17px;font-weight:800}
+.baixar:disabled{background:#24272a;color:var(--mute);cursor:not-allowed}
+.obs{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+.ok{font-size:15px;color:var(--g);text-align:center;margin:12px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 14px;color:#d3d6d4}
+.check input{width:20px;height:20px;accent-color:#00b86b;flex:none;margin-top:1px}
+@media(max-width:600px){.passo{grid-template-columns:minmax(0,1fr)}.num{width:30px;height:30px}.passo h2 small{display:block;margin:4px 0 0}.mud{font-size:13px}}
+</style>
+<section class="passo off" id="p4"><span class="num">4</span><div>
+ <h2>Baixar</h2>
+ <div class="caixa">
+  <div id="mudancas"></div>
+  <label class="check" id="objL" hidden><input type="checkbox" id="objAplicar" checked><span>Aplicar também nos objetos que têm configuração própria no projeto <span id="objQtd"></span>. Sem isso, essas peças continuam com o ajuste antigo.</span></label>
+  <button class="baixar" type="button" id="baixar" disabled>Baixar projeto 3MF otimizado</button>
+  <p class="obs" id="obs">Envie um projeto e marque pelo menos uma melhoria.</p>
+  <p class="ok" id="okMsg" role="status"></p>
+ </div>
+</div></section>
+</div></main>
+
+<style>
+footer{background:#1e1e1e;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between;padding-block:22px;font-size:15px;color:var(--mute)}
+footer a{color:var(--g);font-weight:600}
+</style>
+<footer><div class="wrap"><span>Ferramentas Filow · Partage Norte Shopping, 2º piso · Natal/RN</span><span>Instagram: <a href="https://www.instagram.com/filow.lab/">@filow.lab</a></span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="../assets/conta.js"></script>
+<script src="../assets/zip3mf.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={
+ lupa:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',boneco:'<circle cx="12" cy="6" r="3"/><path d="M7 21v-6a5 5 0 0 1 10 0v6"/>',dado:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
+ chave:'<circle cx="8" cy="8" r="4"/><path d="m11 11 9 9M17 17l2-2M15 19l2-2"/>',eng:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ escudo:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',pena:'<path d="M20 4C10 4 5 10 4 20c4-6 9-9 16-16z"/><path d="M4 20l7-7"/>',vaso:'<path d="M8 3h8l-1 4c3 2 4 5 3 9-1 3-3 5-6 5s-5-2-6-5c-1-4 0-7 3-9z"/>',
+ raio:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',rasc:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+/* grupos do ajuste fino: cada opção define valores de chaves do fatiador.
+   Números de camada são proporcionais ao bico (multiplicador × diâmetro do bico). */
+const G=[
+ {id:'camada',n:'Altura de camada',ops:[
+  {id:'ultra',n:'Ultra fina',d:'máximo detalhe, bem mais lenta',set:{layer_height:{bico:.2}}},
+  {id:'fina',n:'Fina',d:'detalhe alto',set:{layer_height:{bico:.3}}},
+  {id:'normal',n:'Normal',d:'equilíbrio',set:{layer_height:{bico:.5}}},
+  {id:'rapida',n:'Rápida',d:'camadas aparentes',set:{layer_height:{bico:.7}}}]},
+ {id:'paredes',n:'Paredes',ops:[1,2,3,4,6].map(v=>({id:'p'+v,n:v+(v>1?' paredes':' parede'),d:v<2?'só para vaso ou rascunho':v>=4?'peça forte':'',set:{wall_loops:String(v)}}))},
+ {id:'topo',n:'Topo e base',ops:[
+  {id:'leve',n:'Leve',d:'3 topo · 3 base',set:{top_shell_layers:'3',bottom_shell_layers:'3'}},
+  {id:'normal',n:'Normal',d:'5 topo · 3 base',set:{top_shell_layers:'5',bottom_shell_layers:'3'}},
+  {id:'reforcado',n:'Reforçado',d:'7 topo · 5 base',set:{top_shell_layers:'7',bottom_shell_layers:'5'}}]},
+ {id:'preench',n:'Preenchimento interno',ops:[0,5,10,15,20,30,50,100].map(v=>({id:'i'+v,n:v+'%',d:v===0?'oco':v>=50?'muito forte e pesado':'',set:{sparse_infill_density:v+'%'}}))},
+ {id:'formato',n:'Formato do preenchimento',ops:[
+  {id:'grid',n:'Grade',d:'rápido e comum',set:{sparse_infill_pattern:'grid'}},
+  {id:'gyroid',n:'Giroide',d:'forte em todas as direções',set:{sparse_infill_pattern:'gyroid'}},
+  {id:'cubic',n:'Cúbico',d:'forte e econômico',set:{sparse_infill_pattern:'cubic'}},
+  {id:'honey',n:'Favo de mel',d:'muito rígido, mais lento',set:{sparse_infill_pattern:'honeycomb'}},
+  {id:'light',n:'Relâmpago',d:'mínimo, só segura o topo',set:{sparse_infill_pattern:'lightning'}},
+  {id:'line',n:'Linhas',d:'o mais rápido',set:{sparse_infill_pattern:'line'}}]},
+ {id:'suporte',n:'Suportes',ops:[
+  {id:'sem',n:'Sem suporte',d:'peças sem partes no ar',set:{enable_support:'0'}},
+  {id:'normal',n:'Normal',d:'automático',set:{enable_support:'1',support_type:'normal(auto)'}},
+  {id:'arvore',n:'Árvore',d:'fácil de tirar, bom para bonecos',set:{enable_support:'1',support_type:'tree(auto)'}}]},
+ {id:'mesa',n:'Mesa e primeira camada',ops:[
+  {id:'auto',n:'Borda automática',d:'o fatiador decide',set:{brim_type:'auto_brim'}},
+  {id:'sem',n:'Sem borda',d:'acabamento limpo na base',set:{brim_type:'no_brim'}},
+  {id:'ext',n:'Borda por fora',d:'segura peças altas ou finas',set:{brim_type:'outer_only'}}]},
+ {id:'acab',n:'Acabamento',ops:[
+  {id:'costas',n:'Costura atrás',d:'esconde a emenda',set:{seam_position:'back'}},
+  {id:'alinhada',n:'Costura alinhada',d:'emenda numa linha só',set:{seam_position:'aligned'}},
+  {id:'ferro',n:'Passar ferro no topo',d:'topo liso, mais lento',set:{ironing_type:'top'}},
+  {id:'semferro',n:'Sem passar ferro',d:'',set:{ironing_type:'no ironing'}}],multi:true},
+ {id:'vel',n:'Velocidade',ops:[
+  {id:'lenta',n:'Mais devagar',d:'75% · melhor acabamento',set:{_vel:.75}},
+  {id:'calma',n:'Um pouco mais devagar',d:'90%',set:{_vel:.9}}]},
+ {id:'cores',n:'Várias cores',ops:[
+  {id:'torre',n:'Com torre de purga',d:'cores mais limpas',set:{enable_prime_tower:'1'}},
+  {id:'semtorre',n:'Sem torre de purga',d:'para peça de uma cor só',set:{enable_prime_tower:'0'}}]},
+ {id:'especial',n:'Modos especiais',ops:[
+  {id:'vaso',n:'Vaso (espiral)',d:'uma parede contínua, sem topo e sem miolo',set:{spiral_mode:'1'}},
+  {id:'normal',n:'Modo normal',d:'desliga o vaso',set:{spiral_mode:'0'}}]}];
+const VEL=['outer_wall_speed','inner_wall_speed','sparse_infill_speed','internal_solid_infill_speed','top_surface_speed','gap_infill_speed'];
+const A=[
+ {id:'detalhe',i:'lupa',n:'Peça super detalhada',d:'Camada ultra fina, costura escondida, topo reforçado. Demora bastante.',sel:{camada:'ultra',paredes:'p3',topo:'reforcado',preench:'i15',formato:'gyroid',acab:['costas'],vel:'lenta'}},
+ {id:'boneco',i:'boneco',n:'Boneco ou estatueta',d:'Camada fina, suporte árvore fácil de tirar, bom acabamento.',sel:{camada:'fina',paredes:'p3',preench:'i10',formato:'gyroid',suporte:'arvore',acab:['costas']}},
+ {id:'mini',i:'dado',n:'Miniatura de RPG',d:'Detalhe máximo em peça pequena, suporte árvore.',sel:{camada:'ultra',paredes:'p2',preench:'i15',suporte:'arvore',mesa:'auto',vel:'lenta'}},
+ {id:'dia',i:'pena',n:'Uso do dia a dia',d:'Equilíbrio entre acabamento, tempo e material.',sel:{camada:'normal',paredes:'p2',topo:'normal',preench:'i15',formato:'grid'}},
+ {id:'chaveiro',i:'chave',n:'Chaveiro ou placa',d:'Topo liso passado a ferro, base limpa sem borda.',sel:{camada:'fina',paredes:'p2',topo:'reforcado',preench:'i20',mesa:'sem',acab:['ferro']}},
+ {id:'mecanica',i:'eng',n:'Peça mecânica',d:'Paredes grossas e miolo cúbico para encaixes e esforço.',sel:{camada:'normal',paredes:'p4',topo:'reforcado',preench:'i30',formato:'cubic'}},
+ {id:'pesado',i:'escudo',n:'Uso pesado',d:'Suportes de parede, ganchos e peças que aguentam peso.',sel:{camada:'normal',paredes:'p6',topo:'reforcado',preench:'i50',formato:'gyroid'}},
+ {id:'grande',i:'pena',n:'Peça grande e leve',d:'Cosplay e decoração grande: leve por dentro, rápida.',sel:{camada:'rapida',paredes:'p2',topo:'normal',preench:'i5',formato:'light'}},
+ {id:'vaso',i:'vaso',n:'Vaso de uma parede',d:'Espiral contínua para vasos, luminárias e copos decorativos.',sel:{especial:'vaso',paredes:'p1',preench:'i0',suporte:'sem'}},
+ {id:'rapido',i:'raio',n:'Rápido e econômico',d:'Camada alta e pouco miolo. Gasta menos filamento.',sel:{camada:'rapida',paredes:'p2',topo:'leve',preench:'i10',formato:'grid'}},
+ {id:'rascunho',i:'rasc',n:'Rascunho',d:'Só para testar tamanho e encaixe.',alerta:'Perde acabamento e resistência.',sel:{camada:'rapida',paredes:'p1',topo:'leve',preench:'i5',formato:'line',suporte:'sem'}}];
+const NOMES={layer_height:'Altura de camada',wall_loops:'Paredes',top_shell_layers:'Camadas no topo',bottom_shell_layers:'Camadas na base',sparse_infill_density:'Preenchimento',sparse_infill_pattern:'Formato do preenchimento',enable_support:'Suporte',support_type:'Tipo de suporte',brim_type:'Borda na mesa',seam_position:'Posição da costura',ironing_type:'Passar ferro',enable_prime_tower:'Torre de purga',spiral_mode:'Modo vaso',outer_wall_speed:'Velocidade parede externa',inner_wall_speed:'Velocidade parede interna',sparse_infill_speed:'Velocidade do preenchimento',internal_solid_infill_speed:'Velocidade do miolo sólido',top_surface_speed:'Velocidade do topo',gap_infill_speed:'Velocidade de vãos'};
+const LEG={grid:'Grade',gyroid:'Giroide',cubic:'Cúbico',honeycomb:'Favo de mel',lightning:'Relâmpago',line:'Linhas','normal(auto)':'Normal','tree(auto)':'Árvore',auto_brim:'Automática',no_brim:'Sem borda',outer_only:'Por fora',back:'Atrás',aligned:'Alinhada',nearest:'Mais próxima',random:'Aleatória',top:'Topo','no ironing':'Não'};
+const bin=k=>['enable_support','enable_prime_tower','spiral_mode'].includes(k);
+const mostra=(k,v)=>{v=Array.isArray(v)?v[0]:v;if(v===undefined)return '—';if(bin(k))return String(v)==='1'?'Ligado':'Desligado';if(k==='layer_height')return String(v).replace('.',',')+' mm';if(VEL.includes(k))return v+' mm/s';return LEG[v]||String(v)};
+
+let P=null,escolha={},atalho=null;
+const bico=()=>{const n=P&&P.cfg.nozzle_diameter;return parseFloat(Array.isArray(n)?n[0]:n)||0.4};
+const valorDe=(k,alvo)=>{if(alvo&&typeof alvo==='object'&&'bico'in alvo){const v=Math.round(alvo.bico*bico()*100)/100;return String(Math.max(.04,v))}return alvo};
+function alvoDe(){const r={};for(const g of G){const sel=escolha[g.id];if(!sel)continue;const ids=Array.isArray(sel)?sel:[sel];for(const id of ids){const op=g.ops.find(o=>o.id===id);if(op)Object.assign(r,op.set)}}return r}
+function mudancas(){
+ if(!P)return [];const alvo=alvoDe(),out=[];
+ for(const [k,a] of Object.entries(alvo)){
+  if(k==='_vel'){for(const vk of VEL){if(!(vk in P.cfg))continue;const ant=P.cfg[vk];const conv=x=>String(Math.round(parseFloat(x)*a));const nov=Array.isArray(ant)?ant.map(conv):conv(ant);if(String(nov)!==String(ant))out.push({k:vk,ant,nov})}continue}
+  if(!(k in P.cfg)){out.push({k,falta:true});continue}
+  const ant=P.cfg[k],v=valorDe(k,a),nov=Array.isArray(ant)?ant.map(()=>v):v;
+  if(String(nov)!==String(ant))out.push({k,ant,nov});
+ }
+ return out;
+}
+function render(){
+ const pronto=!!P;
+ ['p2','p3','p4'].forEach(id=>$(id).classList.toggle('off',!pronto));
+ $('atalhos').innerHTML=A.map(a=>`<button type="button" class="at" data-a="${a.id}" aria-pressed="${atalho===a.id}"><span class="ti">${svg(a.i)}<b>${esc(a.n)}</b></span><span>${esc(a.d)}</span>${a.alerta?`<span class="alerta">${esc(a.alerta)}</span>`:''}</button>`).join('');
+ $('grupos').innerHTML=G.map(g=>{
+  const sel=escolha[g.id],ids=sel?(Array.isArray(sel)?sel:[sel]):[];
+  const nomes=g.ops.filter(o=>ids.includes(o.id)).map(o=>o.n);
+  const chaves=[...new Set(g.ops.flatMap(o=>Object.keys(o.set)))].filter(k=>k!=='_vel');
+  const atual=P?chaves.filter(k=>k in P.cfg).map(k=>`${NOMES[k]}: ${mostra(k,P.cfg[k])}`).join(' · '):'';
+  const dispon=!P||g.id==='vel'?VEL.some(k=>!P||k in P.cfg):chaves.some(k=>k in P.cfg);
+  return `<details class="gr" data-g="${g.id}"${openG.has(g.id)?' open':''}><summary>${esc(g.n)} <small class="${nomes.length?'sel':''}">${nomes.length?esc(nomes.join(' + ')):dispon?'manter como está':'não existe neste projeto'}</small></summary>${atual?`<p class="atual">No projeto agora: ${esc(atual)}</p>`:''}<div class="ops">${g.ops.map(o=>`<button type="button" class="op" data-g="${g.id}" data-o="${o.id}" aria-pressed="${ids.includes(o.id)}"${dispon?'':' disabled'}>${esc(o.n)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')}</div></details>`}).join('');
+ const m=mudancas(),ok=m.filter(x=>!x.falta),falta=m.filter(x=>x.falta);
+ $('mudancas').innerHTML=ok.length?`<table class="mud"><thead><tr><th>Configuração</th><th>Antes</th><th>Depois</th></tr></thead><tbody>${ok.map(x=>`<tr><td>${esc(NOMES[x.k]||x.k)}</td><td class="n">${esc(mostra(x.k,x.ant))}</td><td class="v">${esc(mostra(x.k,x.nov))}</td></tr>`).join('')}</tbody></table>`:'';
+ if(falta.length)$('mudancas').innerHTML+=`<p class="aviso">Este projeto não tem: ${esc(falta.map(x=>NOMES[x.k]||x.k).join(', '))}. Esses itens não serão alterados.</p>`;
+ const objs=P?P.objOverrides(ok.map(x=>x.k)):0;
+ $('objL').hidden=!objs;$('objQtd').textContent=objs?`(${objs} ${objs>1?'objetos':'objeto'})`:'';
+ $('baixar').disabled=!ok.length;
+ $('obs').textContent=!P?'Envie um projeto e marque pelo menos uma melhoria.':ok.length?`${ok.length} ${ok.length>1?'configurações mudam':'configuração muda'}. Depois de baixar, abra no fatiador e fatie de novo para ver o tempo e o filamento novos.`:'Marque pelo menos uma melhoria que mude alguma configuração do projeto.';
+}
+const openG=new Set();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.gr')){d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g)}},true);
+$('atalhos').addEventListener('click',e=>{const b=e.target.closest('.at');if(!b||!P)return;const a=A.find(x=>x.id===b.dataset.a);
+ if(atalho===a.id){atalho=null;escolha={}}else{atalho=a.id;escolha=JSON.parse(JSON.stringify(a.sel))}$('okMsg').textContent='';render()});
+$('grupos').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||b.disabled||!P)return;const g=G.find(x=>x.id===b.dataset.g),o=b.dataset.o;
+ if(g.multi){let cur=escolha[g.id]||[];cur=Array.isArray(cur)?cur:[cur];
+  if(cur.includes(o))cur=cur.filter(x=>x!==o);else{const op=g.ops.find(x=>x.id===o),ks=Object.keys(op.set);cur=cur.filter(x=>!Object.keys(g.ops.find(y=>y.id===x).set).some(k=>ks.includes(k)));cur.push(o)}
+  if(cur.length)escolha[g.id]=cur;else delete escolha[g.id]}
+ else{if(escolha[g.id]===o)delete escolha[g.id];else escolha[g.id]=o}
+ $('okMsg').textContent='';render()});
+$('limpar').addEventListener('click',()=>{escolha={};atalho=null;render()});
+
+/* ---- leitura do projeto ---- */
+async function abrir(file){
+ const info=$('info');info.hidden=false;info.innerHTML='<p class="aviso" style="color:var(--mute)">Lendo o projeto…</p>';P=null;escolha={};atalho=null;render();
+ try{
+  if(!Zip3MF.suportado)throw new Error('Seu navegador não consegue abrir .3mf. Use o Chrome, o Edge ou o Safari atualizados.');
+  if(!/\.3mf$/i.test(file.name))throw new Error('Envie um arquivo .3mf (projeto do fatiador).');
+  const ents=Zip3MF.ler(await file.arrayBuffer());
+  const acha=re=>ents.find(x=>re.test(x.name));
+  const ps=acha(/(^|\/)Metadata\/project_settings\.config$/i);
+  if(!ps)throw new Error('Este 3MF não tem as configurações do fatiador: ele tem só o modelo. Abra no Bambu Studio ou no OrcaSlicer, ajuste a impressora e salve como projeto (Arquivo → Salvar projeto).');
+  const cfg=JSON.parse(await Zip3MF.texto(ps));
+  const ms=acha(/(^|\/)Metadata\/model_settings\.config$/i);
+  let msDoc=null;if(ms){msDoc=new DOMParser().parseFromString(await Zip3MF.texto(ms),'application/xml');if(msDoc.querySelector('parsererror'))msDoc=null}
+  const mod=acha(/(^|\/)3D\/3dmodel\.model$/i);let app='';
+  if(mod&&mod.us<8e6){const t=await Zip3MF.texto(mod);app=((t.match(/<metadata name="Application">([^<]*)</)||[])[1]||'').trim()}
+  const fat=ents.filter(x=>/plate_\d+\.gcode(\.md5)?$/i.test(x.name)).length>0;
+  const objetos=msDoc?[...msDoc.querySelectorAll('config > object')]:[];
+  const placas=msDoc?msDoc.querySelectorAll('config > plate').length:0;
+  P={file,ents,ps,cfg,ms,msDoc,app,fat,
+   objOverrides(keys){if(!msDoc||!keys.length)return 0;return objetos.filter(o=>[...o.querySelectorAll('metadata')].some(m=>keys.includes(m.getAttribute('key')))).length}};
+  const arr=v=>Array.isArray(v)?v:v!==undefined?[v]:[];
+  const tipos=arr(cfg.filament_type),cores=arr(cfg.filament_colour);
+  const imp=String(cfg.printer_model||cfg.printer_settings_id||'Não informada');
+  $('impNome').textContent='Manter: '+imp;$('impSub').textContent='como está no arquivo'+(app?' · '+app.replace(/-/g,' '):'');
+  info.innerHTML=`<div class="arq"><b>${esc(file.name)}</b><button type="button" class="btn2" id="trocar">Trocar arquivo</button></div>
+  <div class="res"><div><small>Fatiador</small><b>${esc(app?app.split('-')[0]:'Bambu / Orca')}</b></div><div><small>Impressora</small><b>${esc(imp)}</b></div><div><small>Bico</small><b>${String(bico()).replace('.',',')} mm</b></div><div><small>Placas · objetos</small><b>${placas||1} · ${objetos.length||'—'}</b></div>
+  <div><small>Camada</small><b>${esc(mostra('layer_height',cfg.layer_height))}</b></div><div><small>Paredes · preenchimento</small><b>${esc(mostra('wall_loops',cfg.wall_loops))} · ${esc(mostra('sparse_infill_density',cfg.sparse_infill_density))}</b></div><div><small>Suporte</small><b>${esc(mostra('enable_support',cfg.enable_support))}</b></div><div><small>Perfil de impressão</small><b>${esc(cfg.print_settings_id||'—')}</b></div></div>
+  ${tipos.length?`<div class="chipsC">${tipos.map((t,i)=>`<span class="cor"><i style="background:${/^#[0-9a-f]{6}/i.test(cores[i]||'')?String(cores[i]).slice(0,7):'#888'}"></i>${esc(t)}</span>`).join('')}</div>`:''}
+  ${fat?'<p class="aviso">Este arquivo já estava fatiado. O projeto otimizado sai sem o fatiamento antigo, então é só fatiar de novo no programa.</p>':''}`;
+  render();$('p2').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){P=null;info.innerHTML=`<p class="aviso erro">${esc(err&&err.message&&!/^(naozip|cd|metodo)$/.test(err.message)?err.message:'Não foi possível ler este arquivo. Verifique se é um projeto .3mf salvo no fatiador.')}</p>`;render()}
+}
+const drop=$('drop');
+$('arq').addEventListener('change',e=>{const f=e.target.files[0];if(f)abrir(f);e.target.value=''});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)abrir(f)});
+$('info').addEventListener('click',e=>{if(e.target.id==='trocar')$('arq').click()});
+
+/* ---- gerar o projeto otimizado ---- */
+$('baixar').addEventListener('click',async()=>{
+ if(!P)return;const m=mudancas().filter(x=>!x.falta);if(!m.length)return;
+ const b=$('baixar');b.disabled=true;b.textContent='Gerando…';$('okMsg').textContent='';
+ try{
+  const cfg={...P.cfg};for(const x of m)cfg[x.k]=x.nov;
+  const chaves=m.map(x=>x.k);
+  if(Array.isArray(cfg.different_settings_to_system)&&cfg.different_settings_to_system.length){
+   const extra=chaves.join(';');cfg.different_settings_to_system=cfg.different_settings_to_system.map((s,i)=>i===0?[...new Set(String(s).split(';').filter(Boolean).concat(chaves))].join(';'):s);
+  }
+  const novos=new Map([[P.ps.name,await Zip3MF.entrada(P.ps.name,JSON.stringify(cfg,null,4))]]);
+  if(P.ms&&P.msDoc&&$('objAplicar').checked&&!$('objL').hidden){
+   const doc=P.msDoc.cloneNode(true);let n=0;
+   doc.querySelectorAll('config > object metadata').forEach(md=>{if(chaves.includes(md.getAttribute('key'))){md.remove();n++}});
+   if(n){let xml=new XMLSerializer().serializeToString(doc);if(!xml.startsWith('<?xml'))xml='<?xml version="1.0" encoding="UTF-8"?>\n'+xml;novos.set(P.ms.name,await Zip3MF.entrada(P.ms.name,xml))}
+  }
+  const saida=[];
+  for(const e of P.ents){
+   if(/plate_\d+\.gcode(\.md5)?$/i.test(e.name)||/(^|\/)Metadata\/slice_info\.config$/i.test(e.name))continue;
+   saida.push(novos.get(e.name)||e);
+  }
+  const blob=Zip3MF.gravar(saida);
+  const nome=P.file.name.replace(/(\.gcode)?\.3mf$/i,'')+'_otimizado.3mf';
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $('okMsg').textContent=`Pronto! "${nome}" foi baixado. Abra no fatiador, confira e fatie de novo.`;
+ }catch(err){$('okMsg').innerHTML=`<span class="erro">${esc(/grande/.test(err&&err.message)?'O projeto é grande demais para gerar no navegador.':'Não foi possível gerar o arquivo. Tente de novo.')}</span>`}
+ b.textContent='Baixar projeto 3MF otimizado';b.disabled=false;
+});
+render();
+}
+</script>
+</body>
+</html>
