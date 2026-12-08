@@ -1,0 +1,32 @@
+/* Menu lateral comum do site Ferramentas Filow */
+.lado{position:fixed;inset:0 auto 0 0;width:248px;z-index:40;background:#161718;border-right:1px solid #2a2d2f;display:flex;flex-direction:column;color:#eef0ee;font-family:Archivo,system-ui,sans-serif;overflow-y:auto;overscroll-behavior:contain}
+.lado-topo{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 14px;border-bottom:1px solid #2a2d2f}
+.lado .lado-logo{height:32px;width:89px;color:#fff;display:block}
+.lado-fechar{display:none;background:none;border:0;color:#9ba19d;font-size:28px;width:44px;height:44px;cursor:pointer}
+.lado nav{padding:12px 10px 20px;display:grid;gap:2px}
+.lado h3{font-size:12px;font-weight:800;letter-spacing:.07em;color:#7f8581;margin:16px 10px 6px}
+.lado a,.lado .em{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px;border-radius:10px;color:#d6d9d7;text-decoration:none;font-size:15px;font-weight:500}
+.lado a:hover{background:#202325;color:#fff}
+.lado a[aria-current=page]{background:#0f2a1e;color:#fff;box-shadow:inset 3px 0 0 #00e485}
+.lado a[aria-current=page] svg{color:#00e485}
+.lado svg{width:20px;height:20px;flex:none;color:#9ba19d}
+.lado .em{color:#6b716d;cursor:default}
+.lado .em small{white-space:nowrap;flex:none;margin-left:auto;font-size:11px;border:1px solid #33383a;border-radius:999px;padding:1px 7px}
+.lado .novo{flex:none;margin-left:auto;font-size:10px;font-weight:800;background:#00e485;color:#0f1011;border-radius:5px;padding:1px 6px}
+.lado-pe{margin-top:auto;padding:14px 18px 20px;border-top:1px solid #2a2d2f;font-size:13px;color:#7f8581;display:grid;gap:4px}
+.lado-pe a{min-height:32px;padding:0;font-size:13px;color:#9ba19d}
+.lado-barra{display:none}
+.lado-fundo{display:none}
+:focus-visible{outline:3px solid #00e485;outline-offset:2px}
+@media(min-width:1000px){body.com-lado{padding-left:248px}}
+@media(max-width:999px){
+ .lado{transform:translateX(-102%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.5);width:min(300px,86vw)}
+ body.lado-aberto .lado{transform:none}
+ .lado-fechar{display:block}
+ .lado-barra{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:#161718;border-bottom:1px solid #2a2d2f;padding:8px max(3vw,10px);color:#fff;font:600 15px Archivo,system-ui,sans-serif}
+ .lado-barra button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #33383a;background:#202325;color:#fff;font:inherit;cursor:pointer}
+ .lado-barra svg{width:20px;height:20px}
+ body.lado-aberto .lado-fundo{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.55)}
+ body.lado-aberto{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.lado{transition:none}}
