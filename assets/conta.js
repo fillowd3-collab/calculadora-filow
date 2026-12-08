@@ -57,7 +57,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-sair]')&&sb)await sb.auth.signOut();
 });
 $('dcGoogle').addEventListener('click',async()=>{if(!sb)return;const b=$('dcGoogle');b.disabled=true;msg('Abrindo o Google…');
- try{let ativo=true;try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const j=await r.json();ativo=!!(j.external&&j.external.google)}catch(_){}
+ try{let ativo=true;try{const r=await fetch(SB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(voltar()),{redirect:'manual'});if(r.status===400)ativo=false}catch(_){}
   if(!ativo)throw new Error('provider is not enabled');
   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:voltar(),queryParams:{prompt:'select_account'}}});if(error)throw error}
  catch(err){msg(traduz(err),'er');b.disabled=false}});
