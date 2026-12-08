@@ -144,7 +144,7 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
   <div class="fs">
    <label>Nome do projeto<div class="in"><input id="nome" class="t" type="text" placeholder="Ex.: Suporte de headset"></div></label>
    <label>Quantidade de peças<div class="in"><input id="qtd" type="number" min="1" step="any" inputmode="numeric"><span>un.</span></div></label>
-   <label>Tempo de impressão (por peça)<div class="in"><input id="horas" type="number" min="0" step="any"><span>h</span></div></label>
+   <label>Tempo de impressão (projeto inteiro)<div class="in"><input id="horas" type="number" min="0" step="any"><span>h</span></div></label>
   </div>
  </section>
  <section class="card"><h2>Filamentos usados</h2>
@@ -153,7 +153,7 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
   <div class="fs" style="margin-top:12px">
    <label>Purga / desperdício (multicor)<div class="in"><input id="purga" type="number" min="0" step="any"><span>%</span></div></label>
   </div>
-  <p class="hint">Coloque os gramas de cada filamento por peça (o fatiador mostra). Se o fatiador já soma a purga no peso, deixe 0%. <a href="#filamentos">Gerenciar filamentos</a></p>
+  <p class="hint">Coloque os gramas de cada filamento do projeto inteiro, somando todas as peças (o fatiador mostra). O total é dividido pela quantidade de peças. Se o fatiador já soma a purga no peso, deixe 0%. <a href="#filamentos">Gerenciar filamentos</a></p>
  </section>
  <section class="card"><h2>Impressora e energia</h2>
   <div class="fs">
@@ -354,14 +354,14 @@ function precoLinha(l){const f=fils.find(x=>x.id===l.filId);return f?pkg(f):(l.p
 function calc(o){
  o=migrar(o);const q=o.qtd,h=o.horas,p=getImp(o);
  const g=o.linhas.reduce((s,l)=>s+num(l.g),0);
- const mat=o.linhas.reduce((s,l)=>s+num(l.g)/1000*precoLinha(l),0)*(1+o.purga/100)*q;
- const ene=o.usarEne===false?0:p.watts/1000*h*o.kwh*q;
- const maq=((p.vida>0?p.valor/p.vida:0)+num(p.manut))*h*q;
+ const mat=o.linhas.reduce((s,l)=>s+num(l.g)/1000*precoLinha(l),0)*(1+o.purga/100);
+ const ene=o.usarEne===false?0:p.watts/1000*h*o.kwh;
+ const maq=((p.vida>0?p.valor/p.vida:0)+num(p.manut))*h;
  const prod=mat+ene+maq,fal=o.usarFal===false?0:prod*o.falha/100,mo=o.usarMo===false?0:(o.hmod+o.hpos*q)*o.vhora,ext=o.extras*q;
  const custo=prod+fal+mo+ext,taxa=Math.min(o.taxa,90)/100;
  const precoUn=arred(custo*(1+o.margem/100)/(1-taxa)/q,o.arred),lote=precoUn*q;
  const lucro=lote*(1-taxa)-custo;
- return {mat,ene,maq,fal,mo,ext,custo,precoUn,lote,lucro,taxaV:lote*taxa,q,g,horas:h*q,p};
+ return {mat,ene,maq,fal,mo,ext,custo,precoUn,lote,lucro,taxaV:lote*taxa,q,g,horas:h,p};
 }
 
 function optsFil(sel){return (sel&&!fils.some(f=>f.id===sel)?'':'')+fils.map(f=>`<option value="${esc(f.id)}"${f.id===sel?' selected':''}>${esc(f.nome)} · ${esc(f.tipo)} · ${brl(pkg(f))}/kg</option>`).join('')}
@@ -386,7 +386,7 @@ function render(){
  $('preco').textContent=brl(r.precoUn);$('mPreco').textContent=brl(r.precoUn);
  $('lote').textContent=`${brl(r.lote)} (${r.q} un.)`;
  $('custoUn').textContent=brl(r.custo/r.q);
- const rows=[['mat',`Filamento (${n1(r.g*r.q*(1+o.purga/100))} g)`,r.mat],['ene','Energia',r.ene],['maq','Desgaste e manutenção',r.maq],['fal','Reserva para falhas',r.fal],['mo','Mão de obra',r.mo],['ext','Extras',r.ext]].filter(([k])=>!(k==='ene'&&!o.usarEne||k==='fal'&&!o.usarFal||k==='mo'&&!o.usarMo));
+ const rows=[['mat',`Filamento (${n1(r.g*(1+o.purga/100))} g)`,r.mat],['ene','Energia',r.ene],['maq','Desgaste e manutenção',r.maq],['fal','Reserva para falhas',r.fal],['mo','Mão de obra',r.mo],['ext','Extras',r.ext]].filter(([k])=>!(k==='ene'&&!o.usarEne||k==='fal'&&!o.usarFal||k==='mo'&&!o.usarMo));
  $('eneBox').classList.toggle('off',!o.usarEne);$('falBox').classList.toggle('off',!o.usarFal);$('moBox').classList.toggle('off',!o.usarMo);
  $('usarEneS').textContent=o.usarEne?'':'(desligado)';$('usarFalS').textContent=o.usarFal?'':'(desligado)';$('usarMoS').textContent=o.usarMo?'':'(desligado)';
  const tot=r.lote||1;
@@ -632,7 +632,7 @@ $('advRes').addEventListener('click',e=>{
  if(e.target.id!=='advUsar'||!lido?.vista)return;const v=lido.vista;
  $('nome').value=lido.nome.replace(/\.(gcode\.3mf|3mf|gcode|gco|g)$/i,'').replace(/[_]+/g,' ');
  if(v.seg)$('horas').value=Math.round(v.seg/36)/100;
- $('qtd').value=1;$('purga').value=0;
+ $('purga').value=0;
  cur.linhas=v.fil.length?v.fil.map(f=>({filId:f.map||casar(f.tipo),g:Math.round(f.g*10)/10})):[{filId:fils[0]?.id||null,g:Math.round(v.g*10)/10}];
  if(lido.impId&&imps.some(x=>x.id===lido.impId)){cur.impId=lido.impId;cur.imp=null}
  renderLinhas();renderImpSel();render();
