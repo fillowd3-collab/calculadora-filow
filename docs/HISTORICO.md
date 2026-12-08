@@ -7,6 +7,10 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, tarde
 
+- **Manutenção com pontos fixos e alerta.**
+  - Cada tarefa vence em múltiplos do intervalo (50 h, 100 h…).
+  - Revisão inicial para impressoras com muitas horas: "fiz todas" faz o site avisar só das próximas; "não" mostra cada ponto passado para marcar feito ou não feito.
+  - Novo alerta fixo em todas as páginas: contador vermelho no menu e aviso no canto da tela (`assets/manutencao.js`).
 - **Precificação com um item só.** Saiu o item "Arquivo fatiado" do menu, porque era a mesma calculadora; o modo avançado continua dentro dela. O grupo fica pronto para receber novos itens no fim.
 - **Documentação.**
   - Criada a pasta `docs/`, com esta documentação técnica e o histórico.

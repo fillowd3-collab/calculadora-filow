@@ -215,17 +215,41 @@
   3. gere o `indice.json` (mesa, altura, nº de bicos) como descrito no histórico de 08/12.
   - O script resolve a herança (`inherits`) **dentro da pasta da mesma marca** e junta os modelos de G-code (`include`).
 
-### 5.6 Manutenção (`manutencao/index.html`)
+### 5.6 Manutenção (`manutencao/index.html` + `assets/manutencao.js`)
 
 - **Requisitos:** precisa de conta e de impressoras cadastradas. Lê `dados_usuario.impressoras` (as horas de uso ficam em `usadas`) e `dados_usuario.manutencao`.
-- **Tarefas por impressora:** a função `perfil(nome)` classifica pelo nome:
-  - Bambu com hastes de carbono (X1/P1/P2S);
-  - Bambu série A (guias de aço);
-  - Bambu série H / X2D;
-  - impressora fechada (tem filtro);
-  - multicor;
-  - demais (FDM genérica).
-  - A função `tarefas(p)` monta a lista com o intervalo em horas de cada tarefa.
+- **Lógica compartilhada** (`assets/manutencao.js`, objeto `window.FilowManut`):
+  - `perfil(nome)` classifica a impressora pelo nome:
+    - Bambu com hastes de carbono (X1/P1/P2S);
+    - Bambu série A (guias de aço);
+    - Bambu série H / X2D;
+    - fechada (tem filtro);
+    - multicor;
+    - demais (FDM genérica).
+  - `tarefas(p)` monta a lista de tarefas com o intervalo em horas de cada uma.
+  - `avalia(t, horas, registro, resp)` calcula a situação de uma tarefa.
+  - `resumo(imps, reg)` lista o que está pendente.
+  - `verificar()` busca os dados e atualiza os alertas.
+- **Pontos fixos:**
+  - cada tarefa vence em **múltiplos do intervalo**: o ponto *k* fica em *k* × intervalo horas (ex.: mesa em 50, 100, 150… h);
+  - **ponto atual** K = arredondar para baixo(horas ÷ intervalo);
+  - a tarefa fica **pendente** ("Fazer agora") se o ponto K ainda não foi marcado como feito;
+  - fica **em breve** se faltam ≤ 15% do intervalo para o próximo ponto, e **em dia** nos outros casos.
+- **Revisão inicial:** se a impressora já tem horas acima do menor intervalo e ainda não tem registro, a página pergunta "Você fez todas as manutenções corretamente até agora?".
+  - **Sim:** todos os pontos já passados contam como feitos (`base = K` para cada tarefa) e o site só avisa dos próximos.
+  - **Não / não sei:** todos os pontos passados aparecem no **Histórico** de cada tarefa, para marcar ✓ feito, ✗ não feito ou deixar "?". Há botões para marcar todos de uma vez.
+- **Botões:**
+  - "Fiz": marca o ponto atual como feito e guarda a data e as horas;
+  - "Não fiz": marca como não feito, e a tarefa continua pendente;
+  - "Já fiz este": marca o próximo ponto adiantado;
+  - "Refazer a revisão": apaga as respostas da impressora.
+- **Formato do registro** (`dados_usuario.manutencao`):
+  `{ [idImpressora]: { resp:'sim'|'nao', t:{ [idTarefa]: { base:k, c:{ [k]:'f'|'n' }, ult:{h, em} } } } }`.
+  O formato antigo (`{h, em}` / `{nao:true}`) é convertido sozinho por `normaliza()`.
+- **Alerta fixo em todas as páginas** (para quem tem conta):
+  - **contador vermelho pulsante** no item "Manutenção" do menu, no cabeçalho do grupo "Minha oficina" e no botão "Menu" do celular;
+  - **aviso no canto da tela** listando as pendências, com o botão "Ver manutenção". Quem fechar o aviso não o vê de novo na mesma sessão, até surgir uma pendência nova.
+  - Para funcionar, as páginas carregam `/assets/manutencao.js` depois de `conta.js`.
 - **Intervalos usados:**
   - mesa 50 h; bico por fora 50 h; correias 200 h;
   - hastes de carbono 100 h (sem óleo!); guias de aço da A1 150 h; guias 300 h; fuso Z 500 h;
@@ -233,15 +257,7 @@
   - bico 1.000 h; wiper 300 h; filtro de carvão 700 h; multicor e sílica 300 h;
   - placa 2.000 h; correias 4.000 h.
   - Base: wikis da Bambu Lab, guias da Prusa e da Qidi e prática de oficina.
-- **Registro (`manutencao`):**
-  - formato `{ [idImpressora]: { [idTarefa]: {h: horasNaHoraQueFez, em: dataISO} | {nao:true, em} } }`;
-  - "Sim, já fiz" ou "Fiz agora" grava as horas atuais; "Ainda não" grava `nao:true`, que conta como atrasada; "Desfazer" apaga o registro.
-- **Situação de cada tarefa:**
-  - *Responda*: sem registro;
-  - *Atrasada*: passou do intervalo ou "ainda não";
-  - *Em breve*: faltam ≤ 15% do intervalo;
-  - *Em dia*.
-- **Atualizar horas:** o botão grava `usadas` na impressora dentro de `dados_usuario.impressoras` (e no `calc3d_imp` local).
+- **Atualizar horas:** grava `usadas` na impressora dentro de `dados_usuario.impressoras`.
 
 ### 5.7 Configurações (`configuracoes/index.html`)
 
