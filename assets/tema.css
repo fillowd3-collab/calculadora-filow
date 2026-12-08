@@ -1,0 +1,15 @@
+/* Tema Filow: grafite premium com toque neon */
+body{background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed;-webkit-font-smoothing:antialiased}
+::selection{background:#00e48540}
+/* cabeçalho das ferramentas no estilo do destaque da página inicial */
+html body header.band,html body.com-lado>header{background:radial-gradient(90% 160% at 100% 0%,#0c3a26 0%,#0d0e10 60%);border-bottom:1px solid #00e48526;box-shadow:0 0 50px -30px #00e48533 inset}
+html body.com-lado header .logo-link{display:none}
+html body.com-lado header .voltar{color:#8c9096;opacity:1;font-size:14px}
+html body.com-lado header .voltar:hover{color:#00e485}
+html body header h1{letter-spacing:-.025em}
+html body header h1 em{text-shadow:0 0 18px #00e48533}
+html body header p{color:#a1a5aa;opacity:1}
+html body header nav a{color:#a1a5aa;opacity:1}
+html body header nav a:hover{color:#fff}
+html body header nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 2px 0 #00e485}
+html body.com-lado>header:not(:has(h1)){display:none}

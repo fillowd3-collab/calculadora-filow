@@ -7,12 +7,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#0d0e10">
 <meta name="description" content="Ferramentas gratuitas da Filow para quem trabalha com impressão 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/conta.css?v=4">
-<link rel="stylesheet" href="/assets/menu.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=5">
+<link rel="stylesheet" href="/assets/menu.css?v=5">
 <style>
 /* VOICE: painel de controle da oficina, escuro e organizado
    IDEA: a parede de ferramentas: cada categoria é um quadro com suas ferramentas penduradas
@@ -21,81 +21,81 @@
    LAYOUT: título Início, aviso em destaque, busca, categorias em faixas */
 :root{color-scheme:dark;--bg:#0c0d0e;--card:#16181a;--ink:#eef0ee;--mute:#9ba19d;--line:#24272a;--g:#00e485;--fld:#101214;--co:#00e485;--warn:#ff8a7a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1}
 [hidden]{display:none!important}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.pg{max-width:1500px;margin:0 auto;padding:26px max(2.4vw,14px) 40px}
+.pg{max-width:1340px;margin:0 auto;padding:30px clamp(16px,3vw,44px) 56px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<script src="/assets/menu.js?v=4"></script>
+<script src="/assets/menu.js?v=5"></script>
 <style>
-.topo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.topo h1{font-size:clamp(28px,3vw,36px);font-weight:800}
-.topo p{margin:4px 0 0;color:var(--mute);font-size:17px}
-.aviso{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#0f2219,#121416);border:1px solid #1f5a3d;border-radius:16px;padding:14px 16px;margin-bottom:16px}
-.aviso .ic{width:38px;height:38px;border-radius:11px;background:#00e485;color:#0f1011;display:grid;place-items:center;flex:none}
-.aviso .ic svg{width:20px;height:20px}
-.aviso b{font-size:16px}.aviso span{color:#c9ccca;font-size:15px}
-.aviso .txt{flex:1 1 280px}
-.aviso a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:11px;border:1px solid #00e485;color:#00e485;font-weight:700;text-decoration:none;white-space:nowrap}
-.aviso a:hover{background:#00e485;color:#0f1011}
-.aviso .x{background:none;border:0;color:var(--mute);font-size:24px;width:40px;height:40px;cursor:pointer}
-.busca{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:4px 0 12px}
+.hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid #00e48526;background:radial-gradient(120% 140% at 100% 0%,#0c3a26 0%,#0d0e10 55%);box-shadow:0 0 50px -30px #00e48533 inset;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:20px}
+.hero small{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.025em;margin:10px 0 12px;font-weight:800}
+.hero h1 span{color:var(--g);text-shadow:0 0 18px #00e48533}
+.hero p{color:#a1a5aa;margin:0 0 22px;max-width:48ch;font-size:17px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:background .15s,box-shadow .15s,border-color .15s}
+.b1{background:var(--g);color:#04110a;box-shadow:0 0 16px -8px #00e48566}.b1:hover{background:#19f095;box-shadow:0 0 20px -6px #00e48580}
+.b2{border:1px solid #2a2d31;color:var(--ink)}.b2:hover{border-color:#3a3e43;background:#121316}
+.b1 svg{width:18px;height:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chips span{font-size:12.5px;border:1px solid #1f2225;border-radius:999px;padding:4px 11px;color:#8c9096;background:#0d0e10}
+.vis{position:relative;height:220px}.vis span{position:absolute;left:50%;transform:translateX(-50%);height:16px;border-radius:5px;background:linear-gradient(90deg,#00e485,#00b86b);box-shadow:0 0 24px #00e48540}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.vis{display:none}}
+.busca{position:sticky;top:0;z-index:5;padding:4px 0 6px;background:linear-gradient(var(--bg) 80%,transparent)}
 @media(max-width:999px){.busca{top:61px}}
-.busca label{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #23483a;border-radius:14px;padding:0 14px;min-height:54px}
+.busca label{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:54px;transition:border-color .15s}
 .busca label:focus-within{border-color:var(--g)}
-.busca svg{width:20px;height:20px;color:var(--mute);flex:none}
+.busca svg{width:20px;height:20px;color:#6e7378;flex:none}
 .busca input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:16px;min-height:50px}
-.busca kbd{font:12px Archivo,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.busca kbd{font:12px Manrope,sans-serif;color:#6e7378;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.cat{--c:#00e485;margin-top:30px}
+.cat header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat h2{font-size:19px;font-weight:700}
+.cat header small{margin-left:auto;font-size:13px;color:#5f6368}
+.ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.ci svg{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{position:relative;display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:var(--card);border:1px solid #1a1c1f;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 12%,#0f1012);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);transition:background .18s}
+.card .ic svg{width:22px;height:22px}
+.card .tx{display:grid;gap:3px;flex:1}
+.card b{font-size:16px;color:#fff}
+.card .tx span{font-size:13.5px;line-height:1.4;color:#8c9096}
+.card .go{width:20px;height:20px;flex:none;color:#fff;opacity:.5;transition:transform .18s,opacity .18s,color .18s}.card .go svg{width:20px;height:20px}
+a.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 14px 30px -16px color-mix(in srgb,var(--c) 28%,transparent)}
+a.card:hover .go{opacity:1;transform:translateX(3px);color:var(--c)}
+a.card:hover .ic{background:color-mix(in srgb,var(--c) 22%,#0f1012)}
+.card em{position:absolute;top:12px;right:14px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.card em.nv{background:var(--g);color:#04110a}.card em.br{background:#17191c;color:#6e7378}
+.card.off{opacity:.55;cursor:default}.card.off .go{display:none}
+.vazio{text-align:center;color:var(--mute);padding:40px 0}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
 </style>
 <main class="pg">
- <div class="topo"><div><h1>Início</h1><p>Acesse rapidamente todas as ferramentas da Filow</p></div></div>
- <div class="aviso" id="aviso"><span class="ic" id="avisoIc"></span><div class="txt"><b>Novo: Otimizador de projetos 3MF</b> <span>· ajuste o projeto por tipo de peça e baixe pronto para fatiar</span></div><a href="/otimizador/">Experimentar →</a><button class="x" type="button" id="avisoX" aria-label="Fechar aviso">×</button></div>
- <div class="busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Busque uma ferramenta: preço, filamento, impressora, 3MF…" aria-label="Buscar ferramenta" autocomplete="off"><kbd>/</kbd></label></div>
-
-<style>
-.cat{--c:#3b82f6;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--bg)),color-mix(in srgb,var(--c) 3%,var(--bg)));border-radius:18px;padding:12px 12px 12px;margin-bottom:14px}
-.cat h2{font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--c);margin:2px 4px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.t{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:#101214;border:1px solid var(--line);border-radius:14px;padding:18px 14px 16px;text-decoration:none;min-height:116px;transition:border-color .15s,transform .15s}
-a.t:hover{border-color:var(--c);transform:translateY(-2px)}
-.t .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ic);color:#fff;margin-bottom:4px}
-.t .ic svg{width:22px;height:22px}
-.t b{font-size:16px}
-.t span{font-size:13px;color:var(--mute)}
-.t.soon{cursor:default}
-.t.soon .ic{filter:saturate(.3) brightness(.7)}
-.t.soon b{color:#b9bdba}
-.badge{z-index:1;font-style:normal;position:absolute;top:9px;left:9px;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}
-.badge.novo{background:var(--g);color:#0f1011}
-.badge.breve{left:auto;right:9px;background:#22252a;color:var(--mute);font-weight:600}
-.vazio{text-align:center;color:var(--mute);padding:40px 0}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t{min-height:0;padding:34px 8px 14px}.t span{font-size:12px}}
-</style>
+ <section class="hero"><div><small>Ferramentas Filow</small><h1>Imprima. Calcule. <span>Lucre.</span></h1><p>Calcule o preço real de cada peça, otimize projetos 3MF e troque de impressora sem perder configuração.</p><div class="btns"><a class="b1" href="/calculadora/">Abrir calculadora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><a class="b2" href="/otimizador/">Otimizar um 3MF</a></div><div class="chips"><span>Bambu Lab</span><span>Flashforge</span><span>Creality</span><span>Snapmaker</span><span>Anycubic</span><span>Elegoo</span></div></div><div class="vis" aria-hidden="true"><span style="bottom:20px;width:108px;opacity:0.35"></span><span style="bottom:40px;width:126px;opacity:0.43"></span><span style="bottom:60px;width:144px;opacity:0.51"></span><span style="bottom:80px;width:162px;opacity:0.59"></span><span style="bottom:100px;width:180px;opacity:0.67"></span><span style="bottom:120px;width:162px;opacity:0.75"></span><span style="bottom:140px;width:144px;opacity:0.83"></span><span style="bottom:160px;width:126px;opacity:0.91"></span><span style="bottom:180px;width:108px;opacity:0.99"></span></div></section>
+ <div class="busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar ferramenta: preço, filamento, impressora, 3MF…" aria-label="Buscar ferramenta" autocomplete="off"><kbd>/</kbd></label></div>
  <div id="cats"></div>
  <p class="vazio" id="vazio" hidden>Nenhuma ferramenta encontrada.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="/assets/conta.js?v=4"></script>
+<script src="/assets/conta.js?v=5"></script>
 <script>
 {
 const {CATS,svg}=window.FilowMenu;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const busca=t=>esc((t.n+' '+t.d).toLowerCase());
-const tile=t=>{const corpo=`<span class="ic" style="--ic:${t.cor}">${svg(t.i)}</span><b>${esc(t.n)}</b><span>${esc(t.d)}</span>`;
- return t.h?`<a class="t" href="${t.h}" data-s="${busca(t)}">${t.novo?'<em class="badge novo">NOVO</em>':''}${corpo}</a>`:`<div class="t soon" aria-disabled="true" data-s="${busca(t)}"><em class="badge breve">Em breve</em>${corpo}</div>`};
-document.getElementById('cats').innerHTML=CATS.map(c=>`<section class="cat" style="--c:${c.c}"><h2>${esc(c.n.toUpperCase())}</h2><div class="grid">${c.t.map(tile).join('')}</div></section>`).join('');
-document.getElementById('avisoIc').innerHTML=svg('opt');
-try{if(localStorage.getItem('filow_aviso_otim')==='1')document.getElementById('aviso').hidden=true}catch(e){}
-document.getElementById('avisoX').addEventListener('click',()=>{document.getElementById('aviso').hidden=true;try{localStorage.setItem('filow_aviso_otim','1')}catch(e){}});
-const q=document.getElementById('q'),tira=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const seta='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
+const tile=t=>{const corpo=`<span class="ic">${svg(t.i)}</span><span class="tx"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></span>`;
+ return t.h?`<a class="card" href="${t.h}" data-s="${busca(t)}">${t.novo?'<em class="nv">Novo</em>':''}${corpo}<span class="go">${seta}</span></a>`:`<div class="card off" aria-disabled="true" data-s="${busca(t)}"><em class="br">Em breve</em>${corpo}</div>`};
+document.getElementById('cats').innerHTML=CATS.map(c=>{const n=c.t.filter(t=>t.h).length;return `<section class="cat" style="--c:${c.c}"><header><span class="ci">${svg(c.i)}</span><h2>${esc(c.n)}</h2><small>${n?n+(n>1?' disponíveis':' disponível'):'em breve'}</small></header><div class="cards">${c.t.map(tile).join('')}</div></section>`}).join('');
+const q=document.getElementById('q'),tira=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 q.addEventListener('input',()=>{const v=tira(q.value.trim().toLowerCase());let n=0;
- document.querySelectorAll('.cat').forEach(c=>{let k=0;c.querySelectorAll('.t').forEach(t=>{const ok=!v||tira(t.dataset.s).includes(v);t.hidden=!ok;if(ok)k++});c.hidden=!k;n+=k});
+ document.querySelectorAll('.cat').forEach(c=>{let k=0;c.querySelectorAll('.card').forEach(t=>{const ok=!v||tira(t.dataset.s).includes(v);t.hidden=!ok;if(ok)k++});c.hidden=!k;n+=k});
  document.getElementById('vazio').hidden=n>0});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
 }

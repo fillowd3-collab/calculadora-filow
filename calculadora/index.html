@@ -7,20 +7,20 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#0d0e10">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: oficina prática, direta, números grandes e confiáveis
    IDEA: a etiqueta de orçamento colada no carretel ao lado da impressora
    PICTURE: o preço sugerido enorme, com a barra de camadas do custo (como camadas impressas)
    COLOUR and TYPE: cores da Filow Lab: grafite #1e1e1e, verde neon #00e485 e branco; Archivo
    LAYOUT: abas Calculadora / Filamentos / Impressoras; entradas à esquerda, etiqueta à direita; empilha no celular */
-:root{color-scheme:light dark;--bg:light-dark(#f3f4f3,#121212);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1e1e1e,#eef0ee);--mute:light-dark(#5e635f,#a3a8a4);--line:light-dark(#dfe2df,#2e302e);--g:#00e485;--co:light-dark(#00804a,#00e485);--pk:light-dark(#00804a,#00e485);--warn:light-dark(#c4362b,#ff8a7a);--fld:light-dark(#f6f7f6,#171717)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f3,#09090b);--card:light-dark(#fff,#0f1012);--ink:light-dark(#1e1e1e,#eef0ee);--mute:light-dark(#5e635f,#a3a8a4);--line:light-dark(#dfe2df,#1d2023);--g:#00e485;--co:light-dark(#00804a,#00e485);--pk:light-dark(#00804a,#00e485);--warn:light-dark(#c4362b,#ff8a7a);--fld:light-dark(#f6f7f6,#0d0e10)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="../assets/conta.css?v=4">
+<link rel="stylesheet" href="../assets/conta.css?v=5">
 <style>
 .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 0 10px}
 .topo .voltar{margin:0}
@@ -43,12 +43,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .barra{height:6px;border-radius:3px;background:var(--g);margin-top:4px}
 @media(max-width:700px){.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="/assets/menu.css?v=4">
+<link rel="stylesheet" href="/assets/menu.css?v=5">
 <style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
 <style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=5">
 </head>
 <body>
-<script src="/assets/menu.js?v=4"></script>
+<script src="/assets/menu.js?v=5"></script>
 <style>
 header.band{background:#1e1e1e;color:#fff;border-bottom:4px solid var(--g);padding-block:clamp(22px,3vw,34px) 0}
 header .voltar{display:inline-flex;align-items:center;min-height:40px;margin:-6px 0 10px;color:#fff;opacity:.8;text-decoration:none;font-size:15px;font-weight:600}
@@ -333,7 +334,7 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
  <div id="pnConteudo"></div>
 </div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="../assets/conta.js?v=4"></script>
+<script src="../assets/conta.js?v=5"></script>
 <script>
 if(location.hash==='#avancado'){try{localStorage.setItem('calc3d_modo','"avancado"')}catch(e){}}
 {
