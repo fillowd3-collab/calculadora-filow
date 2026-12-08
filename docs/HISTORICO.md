@@ -7,6 +7,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, noite
 
+- **Administrador definido:** a conta do dono (emanuelthalysson2@gmail.com) entrou em `public.admins` (acesso total, Painel Filow e Cupons).
 - **Plano Filow Pro e cupons (pronto, falta só conectar a plataforma de pagamento).**
   - Grátis só a calculadora manual; o resto pede o Pro, com cadeado no menu e convite para assinar.
   - Preços com a taxa por fora: R$ 15,90/mês e R$ 179,99/ano (para a Filow receber R$ 15 e R$ 171).

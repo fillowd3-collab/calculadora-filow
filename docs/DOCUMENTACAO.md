@@ -456,7 +456,8 @@ git push origin main:gh-pages
 ## 10. Pendências e próximos passos
 
 - [ ] **Trocar o domínio** antes da divulgação: GitHub Pages (CNAME), DNS, Supabase (Site URL e Redirect URLs), Google Cloud (origens e branding), `privacidade.html`. Pensar em redirecionar makernova.com.br para o domínio novo.
-- [ ] **Administrador:** o dono precisa criar a conta e informar o e-mail, para entrar em `public.admins`.
+- [x] **Administrador:** emanuelthalysson2@gmail.com (dono) está em `public.admins` desde 08/12/2026.
+- [ ] **Pagamento automático:** escolher a plataforma (sugestão: Mercado Pago) e ligar ao plano Pro (§5.13).
 - [ ] **"Confirm email" do Supabase:** desligar, ou configurar SMTP próprio.
 - [ ] **Plano Pro e cobrança:** definir preço e benefícios; recomendação de cobrança: Asaas (Pix, boleto, cartão recorrente), com o Mercado Pago como alternativa. Integração ainda não feita.
 - [ ] **Apagar as duas chaves secretas** sem uso no Google Cloud.
