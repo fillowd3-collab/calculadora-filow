@@ -12,7 +12,7 @@ const CATS=[
   {n:'Meus filamentos',d:'Preço por kg de cada carretel',h:'/calculadora/#filamentos',i:'spool',cor:'#f59e0b'}]},
  {id:'ferr3d',n:'Ferramentas 3D',c:'#fb7185',i:'tools',t:[
   {n:'Otimizador de projetos',d:'Ajuste o 3MF por tipo de peça e baixe pronto para fatiar',h:'/otimizador/',i:'opt',cor:'#f97316',novo:1},
-  {n:'Conversor de 3MF',d:'Leve o projeto para outra impressora',i:'swap',cor:'#e11d48',breve:1}]},
+  {n:'Conversor de 3MF',d:'Leve o projeto para outra impressora sem perder as configurações',h:'/conversor/',i:'swap',cor:'#e11d48',novo:1}]},
  {id:'util',n:'Utilidades',c:'#d38cff',i:'wrench',t:[
   {n:'Conversor de medidas',d:'Metros e gramas de filamento',i:'ruler',cor:'#a855f7',breve:1},
   {n:'Combinação de cores',d:'Paletas para peças multicor',i:'palette',cor:'#ec4899',breve:1}]}];
