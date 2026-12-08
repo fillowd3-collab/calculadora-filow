@@ -1,0 +1,80 @@
+# Histórico de alterações: Ferramentas Filow
+
+Entradas da mais recente para a mais antiga. Cada uma diz **o que mudou** e **por quê**, e as mais técnicas dizem também **onde**.
+O registro completo, linha a linha, está no histórico do Git (`git log`) do repositório `fillowd3-collab/calculadora-filow`.
+
+---
+
+## 08/12/2026, tarde
+
+- **Documentação.**
+  - Criada a pasta `docs/`, com esta documentação técnica e o histórico.
+  - Os SQL do banco foram para `supabase/` e o script de perfis para `ferramentas/`.
+  - Uma cópia de tudo fica na área de trabalho do dono, na pasta "Site Filow".
+- **Manutenção (nova ferramenta, em Minha oficina).** Página `/manutencao/`:
+  - sugere o que limpar, lubrificar, regular ou trocar em cada impressora cadastrada, conforme as horas de uso e o tipo da máquina;
+  - a pessoa responde "Sim, já fiz" ou "Ainda não" e depois "Fiz agora";
+  - os registros ficam na nova coluna `dados_usuario.manutencao` (SQL `03-manutencao.sql`).
+- **Minha oficina no topo do menu.** O grupo agora é o primeiro do menu e da página inicial.
+- **Título da página inicial:** mudou para "Calcule. Imprima. Lucre.".
+- **Grupo "Minha oficina" criado.** "Minhas impressoras" e "Meus filamentos" saíram de "Precificação" e foram para esse grupo novo, só para quem tem conta. Os cards mostram a etiqueta "Com conta" para visitantes.
+- **Grupo "Impressão 3D" renomeado** para "Precificação", com ícone de etiqueta de preço.
+- **Calculadora sem conta.**
+  - Visitantes preenchem à mão o tipo, o R$/kg e os gramas de cada filamento, e o modelo, o valor pago, a vida útil, os watts e a manutenção da impressora.
+  - As abas Filamentos e Impressoras ficam bloqueadas, com convite para criar conta.
+- **Slogan.** "Colecione · Crie · Explore" entrou no destaque da página inicial e no rodapé das ferramentas.
+- **Conversor de 3MF.**
+  - O passo "Impressora de destino" virou um **catálogo por marca**: 8 marcas e 48 modelos com os perfis oficiais do Bambu Studio e do OrcaSlicer, em `assets/perfis/`.
+  - O envio de um "projeto modelo" passou a ser uma opção avançada.
+- **Configurações (nova página).**
+  - perfil com foto (Storage `avatares`) e nome;
+  - conta (senha, sair);
+  - preferências;
+  - plano e pagamento (só a interface, "em breve");
+  - baixar ou excluir os dados (LGPD; SQL `02-fotos-e-exclusao-de-conta.sql`).
+  - A foto e o nome aparecem no rodapé do menu.
+
+## 08/12/2026, meio-dia
+
+- **Login com Google.**
+  - Primeiro foi feito por redirecionamento (OAuth), que exigia a chave secreta.
+  - Trocado pelo **botão oficial do Google com ID token** (`signInWithIdToken`), que não precisa de chave secreta.
+  - Configurados o projeto "Filow" no Google Cloud (cliente "Site makernova") e o provedor Google no Supabase.
+  - Se o Google não estiver pronto, o site avisa em vez de abrir uma página de erro.
+- **Privacidade.** O e-mail de contato foi corrigido para fillowd3@gmail.com e entrou um trecho sobre o login com Google.
+- **Novo visual em todo o site:** "grafite premium com toque neon".
+  - Fonte Manrope, cores mais profundas e grade suave no fundo.
+  - Menu lateral redesenhado e página inicial com destaque.
+  - Cabeçalhos das ferramentas no mesmo estilo.
+  - Escolhido entre as prévias A, B, C e D (pasta `previa/`). O dono preferiu a A com toques da C, e com menos neon.
+
+## 08/12/2026, manhã
+
+- **Logo.** O "f" não é mais cortado (viewBox `306 185 940 420`), o logo leva para o início e o ícone da aba (favicon) foi refeito.
+- **Conversor de 3MF (primeira versão).** Troca a impressora de um projeto mantendo impressão, filamentos e peças, usando um projeto modelo da impressora de destino.
+- **Menu lateral por categorias.** Inspirado no Cordeiro Flow, com versão recolhível e gaveta no celular; nova página inicial e favicon.
+- **Otimizador de projetos 3MF.** Quatro passos, 11 atalhos por tipo de peça e ajuste fino com escolha única e múltipla, mostrando "já está assim".
+- **Página inicial enxuta.** Saíram as categorias Pedidos, Gestão e Aprender.
+
+## 08/12/2026, madrugada
+
+- **Login comum a todo o site** (`assets/conta.js`). Entrar ou criar conta sem sair da página atual.
+- **Contas de usuário (Supabase).**
+  - tabelas `dados_usuario`, `perfis` e `admins` com RLS;
+  - Painel Filow para administradores (estatísticas somadas);
+  - política de privacidade (LGPD).
+- **Janela de cadastro.** Ganhou mais espaço e teve o layout corrigido.
+
+## 07/12/2026
+
+- **Quantidade de peças.** Tempo e gramas passam a ser do projeto inteiro, e o preço é dividido pela quantidade de peças.
+- **Domínio próprio:** makernova.com.br, via GoDaddy e GitHub Pages.
+- **Página inicial de ferramentas.** A calculadora foi para `/calculadora/`, com busca por categoria.
+- **Celular.** Barra de preço fixa, abas ajustadas e barra de custos com cores sólidas.
+- **Modo avançado.** Importa o arquivo fatiado e detecta a impressora.
+- **Mão de obra** em horas e minutos, e liga/desliga para energia, falhas e mão de obra.
+- **Identidade.** Cores e logo da Filow, com o logo só "filow".
+- **Calculadora de impressão 3D (primeira versão).**
+  - cadastro de filamentos e impressoras, com catálogo de modelos;
+  - preço padrão por tipo de filamento;
+  - projetos salvos e orçamento para copiar.

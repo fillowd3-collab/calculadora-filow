@@ -1,0 +1,371 @@
+# Ferramentas Filow (makernova.com.br): documentação técnica completa
+
+> **Para quem é este documento:** um programador ou outra IA que precise entender, manter, consertar ou refazer o site do zero.
+> Ele é atualizado a cada mudança. O histórico detalhado de alterações está em [`HISTORICO.md`](HISTORICO.md).
+>
+> **Última atualização:** 08/12/2026.
+
+---
+
+## 1. Visão geral
+
+| Item | Valor |
+|---|---|
+| Empresa | FILOW LTDA, CNPJ 47.306.874/0001-35, loja geek/maker no Partage Norte Shopping, Natal/RN |
+| Slogan | **Colecione, Crie, Explore** |
+| O que é o site | Portal gratuito de ferramentas para quem imprime em 3D (clientes da Filow) |
+| Endereço atual | https://makernova.com.br (domínio **provisório**, de teste; será trocado antes da divulgação, ver §10) |
+| Contato | fillowd3@gmail.com (com **dois "l"**) |
+| Instagram | @filow.lab |
+
+**Ferramentas no ar:**
+
+1. **Minha oficina** (só com conta): Minhas impressoras, Meus filamentos, Manutenção.
+2. **Precificação:** Calculadora de preço e Arquivo fatiado (modo avançado da calculadora).
+3. **Ferramentas 3D:** Otimizador de projetos 3MF e Conversor de 3MF.
+4. **Utilidades:** Conversor de medidas e Combinação de cores, ambos "em breve" (ainda não existem).
+5. **Configurações:** perfil com foto, conta, preferências, plano e pagamento, dados (LGPD).
+
+**Tecnologia:**
+
+- O site é **estático**: HTML, CSS e JavaScript puros, sem framework e sem etapa de build.
+- Tudo o que mexe em arquivo (3MF, G-code) roda **no navegador** do usuário. Nenhum arquivo é enviado para servidor.
+- Contas e dados salvos ficam no **Supabase** (Postgres e autenticação).
+
+---
+
+## 2. Onde está cada coisa
+
+| Peça | Onde | Observações |
+|---|---|---|
+| Código do site | GitHub: **`fillowd3-collab/calculadora-filow`** | Repositório **público**. **Nunca** coloque segredos nele. |
+| Hospedagem | **GitHub Pages**, a partir do branch `main` (raiz) | O branch `gh-pages` é mantido igual ao `main` (sempre publicamos nos dois). |
+| Domínio | **makernova.com.br**, registrado na **GoDaddy** | O arquivo `CNAME` do repositório contém `makernova.com.br`. "Enforce HTTPS" está ligado no GitHub Pages. |
+| DNS (GoDaddy) | 4 registros **A**: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; registro **CNAME** `www` → `fillowd3-collab.github.io` | São os IPs oficiais do GitHub Pages. |
+| Banco e contas | **Supabase**, organização "Filow", projeto "Filow" (plano gratuito, região sa-east-1, São Paulo) | Ref `pkdldbawbvvgkuwczlom`, URL `https://pkdldbawbvvgkuwczlom.supabase.co` |
+| Login com Google | **Google Cloud**, projeto "Filow" (ID `possible-coast-517115-j4`), conta fillowd3@gmail.com | Google Auth Platform. App publicado "Em produção", público Externo. |
+| Calculadora pessoal do dono | Arquivo `Calculadora 3D FILOW.html` (nesta pasta da área de trabalho) e um artifact privado no Claude | Versão **com os dados pessoais** do dono (impressoras e preços reais). Não vai para o GitHub. |
+
+### Chaves e credenciais
+
+- **Chave publicável do Supabase:** `sb_publishable__htV09ojt00YczXr35UJFA_Axhr0h9J`. É **pública por natureza**, fica no código do navegador, e a proteção dos dados é feita pelas regras RLS do banco.
+- **ID do cliente Google (OAuth):** `50450320260-cunskt999g66j6vegqmhv0o7uqjn7prk.apps.googleusercontent.com`. Também é público.
+- **Chaves secretas:**
+  - O login com Google **não usa chave secreta**, porque usa o método "ID token" (§6.2).
+  - Existem duas chaves secretas criadas no Google Cloud (uma termina em `-jof`, a outra em `BsJ7`). Elas **não estão em uso** e podem ser apagadas no Google Cloud (Clientes → Site makernova → ⓘ → Chaves secretas).
+- **Nunca** coloque no repositório a chave `service_role`/secret do Supabase, a senha do banco nem chaves secretas do Google.
+
+---
+
+## 3. Estrutura de arquivos do repositório
+
+```
+/
+├── index.html                 Página inicial (destaque + busca + cards por categoria)
+├── privacidade.html           Política de privacidade (LGPD)
+├── CNAME                      Domínio do GitHub Pages
+├── favicon.svg / favicon.ico / favicon-48.png / apple-touch-icon.png
+├── assets/
+│   ├── menu.js / menu.css     Menu lateral comum a todas as páginas (lista de ferramentas = CATS)
+│   ├── conta.js / conta.css   Login/cadastro comum (Supabase + Google), janela de conta
+│   ├── tema.css               Ajustes do tema visual comuns (grade no fundo, cabeçalhos)
+│   ├── zip3mf.js              Leitor/gravador de ZIP (3MF) no navegador
+│   └── perfis/                Perfis de máquina das impressoras (usados pelo Conversor)
+│       ├── indice.json        Índice: modelo → nome do perfil no Bambu Studio (bs) / Orca (orca), mesa, altura, nº de bicos
+│       ├── bs/<modelo>.json   Perfil "achatado" do Bambu Studio
+│       └── orca/<modelo>.json Perfil "achatado" do OrcaSlicer
+├── calculadora/index.html     Calculadora de preço (abas Calculadora, Filamentos, Impressoras, Painel)
+├── otimizador/index.html      Otimizador de projetos 3MF
+├── conversor/index.html       Conversor de 3MF entre impressoras
+├── manutencao/index.html      Sugestão de manutenção por horas de uso
+├── configuracoes/index.html   Configurações da conta
+├── previa/a|b|c|d/            Prévias de visual (não aparecem no menu; podem ser apagadas)
+├── supabase/                  SQL para recriar o banco (rodar em ordem: 01, 02, 03)
+├── ferramentas/gerar_perfis_impressoras.py   Script que gera assets/perfis a partir dos repositórios dos fatiadores
+└── docs/                      Esta documentação + histórico
+```
+
+**Cache:** os arquivos comuns são carregados com `?v=N`, por exemplo `/assets/menu.js?v=13`. Ao mudar um arquivo de `assets/`, **aumente o número em todas as páginas** que o usam, senão os navegadores continuam com a versão antiga.
+
+---
+
+## 4. Identidade visual
+
+- **Tema:** "grafite premium com toque neon", escuro.
+- **Cores:**
+  - fundo `#09090b`;
+  - cards `#0f1012`;
+  - menu `#0d0e10`;
+  - linhas `#1a1c1f` / `#1d2023`;
+  - destaque verde Filow `#00e485`;
+  - preto da marca `#1e1e1e`.
+- **Cores das categorias** (no menu e nos cards):
+  - Minha oficina `#38bdf8`;
+  - Precificação `#00e485`;
+  - Ferramentas 3D `#fb7185`;
+  - Utilidades `#d38cff`.
+- **Fonte:** Manrope (Google Fonts), pesos 400 a 800.
+- **Logo:** "filow" (sem ".lab"), em SVG embutido. O viewBox correto é `306 185 940 420`; um viewBox menor corta o "f". O logo sempre leva para `/`.
+- **Fundo:** grade suave de 32 px (em `tema.css`).
+- **Página inicial:**
+  - etiqueta "Colecione · Crie · Explore";
+  - título "Calcule. Imprima. **Lucre.**";
+  - etiquetas de marcas de impressora.
+- **Tom dos textos:** português do Brasil, direto, sem jargão.
+
+---
+
+## 5. As ferramentas, uma por uma
+
+### 5.1 Menu lateral (`assets/menu.js`, `assets/menu.css`)
+
+- A lista de ferramentas fica na constante **`CATS`**, que é a mesma lista usada nos cards da página inicial. Formato de cada grupo: `{id, n:nome, c:cor, i:ícone, conta?:1, t:[itens]}`.
+- **Item:** `{n, d:descrição, h:link, i:ícone, cor, novo?, breve?, conta?}`.
+- **Ordem atual:** Minha oficina, Precificação, Ferramentas 3D, Utilidades. Depois vêm o link fixo "Configurações", a área da conta no rodapé e os links Privacidade e Instagram.
+- **Comportamento:**
+  - no computador, o menu pode ser recolhido (`filow_menu_mini`);
+  - no celular, vira uma barra no topo com gaveta "Menu";
+  - os grupos abertos ficam salvos em `filow_menu_abertos`;
+  - a função `marcar()` destaca a página atual.
+- **Ícones:** objeto `I` com caminhos SVG (estilo de linha, 24×24).
+- **Sem conta:** o `body` recebe a classe `visitante` (posta por `conta.js`), e itens com `conta:1` mostram um cadeado.
+
+### 5.2 Contas (`assets/conta.js`, `assets/conta.css`)
+
+- Cria a janela `dialog#dlgConta` com:
+  - as abas **Entrar** e **Criar conta**;
+  - o botão oficial do Google;
+  - e-mail e senha;
+  - o consentimento LGPD;
+  - "Esqueci minha senha" e a definição de nova senha.
+- **API global:**
+  - `window.FilowConta = {sb, usuario, abrir(modo), onUser(cb), status(texto), perfil(u), avatarHTML(p), atualizar}`;
+  - `perfil(u)` devolve `{nome, foto, email, inicial, google, senha}`.
+- **Nome e foto:**
+  - nome = `user_metadata.nome`, ou `full_name`/`name` (vindos do Google), ou o começo do e-mail;
+  - foto = `user_metadata.foto`, ou `avatar_url`/`picture` (do Google);
+  - `foto: 'nenhuma'` significa "remover foto".
+- **Âncoras:** `#entrar` e `#criar-conta` na URL abrem a janela. Depois do login, a pessoa **continua na mesma página**.
+- **Menu:** o rodapé do menu (`#contaLado`) mostra foto, nome, e-mail e o botão Sair, ou o botão "Entrar / Criar conta". Clicar na foto leva para `/configuracoes/`.
+- **Biblioteca:** supabase-js **2.110.0** (UMD do jsDelivr).
+
+### 5.3 Calculadora de preço (`calculadora/index.html`)
+
+- **Abas:** `#calculadora`, `#filamentos`, `#impressoras` e `#painel` (Painel só para administradores).
+- **Modos:** "Manual" e "Avançado: arquivo fatiado" (`#avancado`, guardado em `calc3d_modo`). O modo avançado lê `.gcode.3mf`, `.3mf` fatiado ou `.gcode`, tira daí o tempo, os gramas por filamento e cor e a impressora, e preenche o cálculo.
+- **Fórmula (função `calc`)**, usada para o **lote inteiro**. Tempo e gramas são do projeto inteiro; o preço é dividido pela quantidade de peças.
+  - material = Σ(gramas/1000 × R$/kg) × (1 + purga%)
+  - energia = W/1000 × horas × R$/kWh (pode ser desligada)
+  - máquina = (valor ÷ vida útil em h + manutenção R$/h) × horas
+  - falhas = (material + energia + máquina) × taxa% (pode ser desligada)
+  - mão de obra = (modelagem h + acabamento h × qtd) × R$/h (pode ser desligada; os campos são em horas + minutos)
+  - extras = R$ por peça × qtd
+  - preço por peça = arredondamento( custo × (1 + margem%) ÷ (1 − taxa do cartão%) ÷ qtd )
+- **Preço padrão por tipo de filamento:** quem tem conta pode definir um R$/kg padrão por tipo (`calc3d_padrao`), que é o usado no cálculo. O dono usa PLA 100, PETG 90, PLA Matte 105 e PLA Silk 115.
+- **Catálogo de impressoras:** constante `CATALOGO` com 8 marcas e 49 modelos (`[modelo, bicos, tipo, mesa, watts]`).
+- **Sem conta (visitante):**
+  - as abas Filamentos e Impressoras ficam **bloqueadas** e mostram o convite `#v-bloq`;
+  - na calculadora, cada filamento vira tipo + R$/kg + gramas, com sugestões de preço (`SUG`);
+  - a impressora vira modelo + valor pago + vida útil (padrão 30.000 h) + watts + manutenção (objeto `cur.imp`, `impId = null`).
+  - Funções: `paraVisitante()`, `renderLinhasVis()`, `renderVisImp()`, `aplicarModo(logado)`.
+  - A detecção inicial de login olha se existe a chave `sb-*-auth-token` no localStorage, para não piscar.
+- **Com conta:**
+  - filamentos, impressoras, preços padrão e projetos salvos sincronizam com a tabela `dados_usuario` (upsert com espera de ~0,9 s);
+  - ao entrar, os dados da nuvem são carregados (`aplicarRemoto`).
+- **Painel Filow** (administradores):
+  - chama `rpc('estatisticas')`, que traz contas, contas ativas, impressoras e filamentos mais cadastrados e filamentos mais usados;
+  - para virar administrador, o `user_id` precisa estar na tabela `public.admins` (§6.1).
+
+### 5.4 Otimizador de projetos 3MF (`otimizador/index.html`)
+
+- **Quatro passos:** Projeto, Melhorias, Impressora, Baixar.
+- **Funciona com:** projetos do Bambu Studio, OrcaSlicer e derivados (Creality Print, Flashforge Orca, Snapmaker Orca).
+- **Atalhos:** 11 atalhos por tipo de peça (detalhe, boneco, mini, dia a dia, chaveiro, mecânica, peça pesada, grande, vaso, rápido, rascunho).
+- **Ajuste fino:**
+  - grupos de **escolha única**: tipo, camada (de 0,08 a 0,28, conforme o bico), paredes, formato e % de preenchimento, velocidade;
+  - grupos de **escolha múltipla**: suporte, mesa, acabamento, resistência, cores (só multicor), especiais (vaso, imprimir por objeto);
+  - cada opção mostra "já está assim" quando o projeto já tem aquela configuração.
+- **O que muda no arquivo:**
+  - edita `Metadata/project_settings.config` (JSON) e pode limpar ajustes por objeto em `model_settings.config`;
+  - remove o fatiamento antigo (`plate_*.gcode`, `.md5`, `slice_info.config`).
+
+### 5.5 Conversor de 3MF (`conversor/index.html`)
+
+- **Objetivo:** levar um projeto para outra impressora **sem perder** as configurações de impressão e de filamento, as peças, as cores e as placas.
+- **Passo 2 (impressora de destino):**
+  - **catálogo por marca** (8 marcas, 48 modelos com perfil; a Anycubic Kobra 4 aparece desativada por não ter perfil);
+  - os perfis vêm de `assets/perfis/` e saem dos **perfis oficiais** do Bambu Studio (`bs`) e do OrcaSlicer (`orca`);
+  - se o projeto é do Bambu Studio, o site usa o perfil `bs` quando ele existe; senão, usa o `orca`;
+  - opção avançada: enviar um "projeto modelo" da impressora de destino, que fica salvo em `filow_destinos`.
+- **Regra da troca:**
+  - a função `maquina(k)` decide o que é configuração "de máquina": prefixos como `machine_`, `printer_`, `printable_`, `nozzle_` (exceto temperatura do bico), `retract`, `z_hop`, `bed_`, além de uma lista `EXATAS`;
+  - o arquivo final tem as configurações do projeto **sem** as de máquina, mais as de máquina do destino;
+  - `inherits_group` e `printer_settings_id` passam a apontar para o perfil de sistema do destino;
+  - listas por bico são ajustadas quando muda o número de bicos;
+  - opcionalmente, centraliza as peças na mesa nova (pela matriz de transformação em `3D/3dmodel.model`) e ajusta a altura de camada ao bico.
+- **Avisos que o Conversor mostra:**
+  - mesa ou altura menor no destino;
+  - troca de bico;
+  - número diferente de bicos;
+  - várias placas;
+  - fatiador diferente, por exemplo um projeto do Bambu Studio convertido para Flashforge, que deve ser aberto no Orca.
+- **Como regenerar os perfis** (quando saírem impressoras novas):
+  1. clone os repositórios `bambulab/BambuStudio` e `SoftFever/OrcaSlicer` (basta a pasta `resources/profiles`) em `/tmp/bambu` e `/tmp/orca`;
+  2. rode `python3 ferramentas/gerar_perfis_impressoras.py`;
+  3. gere o `indice.json` (mesa, altura, nº de bicos) como descrito no histórico de 08/12.
+  - O script resolve a herança (`inherits`) **dentro da pasta da mesma marca** e junta os modelos de G-code (`include`).
+
+### 5.6 Manutenção (`manutencao/index.html`)
+
+- **Requisitos:** precisa de conta e de impressoras cadastradas. Lê `dados_usuario.impressoras` (as horas de uso ficam em `usadas`) e `dados_usuario.manutencao`.
+- **Tarefas por impressora:** a função `perfil(nome)` classifica pelo nome:
+  - Bambu com hastes de carbono (X1/P1/P2S);
+  - Bambu série A (guias de aço);
+  - Bambu série H / X2D;
+  - impressora fechada (tem filtro);
+  - multicor;
+  - demais (FDM genérica).
+  - A função `tarefas(p)` monta a lista com o intervalo em horas de cada tarefa.
+- **Intervalos usados:**
+  - mesa 50 h; bico por fora 50 h; correias 200 h;
+  - hastes de carbono 100 h (sem óleo!); guias de aço da A1 150 h; guias 300 h; fuso Z 500 h;
+  - cold pull 250 h; extrusora 300 h; ventoinhas 300 h; PTFE 500 h; parafusos 500 h; firmware 300 h;
+  - bico 1.000 h; wiper 300 h; filtro de carvão 700 h; multicor e sílica 300 h;
+  - placa 2.000 h; correias 4.000 h.
+  - Base: wikis da Bambu Lab, guias da Prusa e da Qidi e prática de oficina.
+- **Registro (`manutencao`):**
+  - formato `{ [idImpressora]: { [idTarefa]: {h: horasNaHoraQueFez, em: dataISO} | {nao:true, em} } }`;
+  - "Sim, já fiz" ou "Fiz agora" grava as horas atuais; "Ainda não" grava `nao:true`, que conta como atrasada; "Desfazer" apaga o registro.
+- **Situação de cada tarefa:**
+  - *Responda*: sem registro;
+  - *Atrasada*: passou do intervalo ou "ainda não";
+  - *Em breve*: faltam ≤ 15% do intervalo;
+  - *Em dia*.
+- **Atualizar horas:** o botão grava `usadas` na impressora dentro de `dados_usuario.impressoras` (e no `calc3d_imp` local).
+
+### 5.7 Configurações (`configuracoes/index.html`)
+
+- **Perfil:**
+  - nome (`user_metadata.nome`);
+  - foto: a imagem é cortada em quadrado de 256 px (JPEG) e enviada para o bucket `avatares/<id>/foto-<data>.jpg`; o link público fica em `user_metadata.foto`;
+  - há a opção "Usar foto do Google".
+- **Conta:** mostra o e-mail e a forma de login, permite criar ou trocar a senha (`updateUser({password})`) e sair.
+- **Preferências:** menu recolhido e "limpar dados deste navegador" (chaves `calc3d_*` e `filow_destinos`).
+- **Plano e pagamento:** só a **interface** existe, com o plano Grátis atual e o "Filow Pro, em breve". **Ainda não há cobrança** (ver §10).
+- **Seus dados (LGPD):**
+  - "Baixar meus dados" gera um JSON;
+  - "Excluir conta" pede que a pessoa digite EXCLUIR, apaga as fotos e chama `rpc('excluir_minha_conta')`.
+
+### 5.8 Página inicial (`index.html`)
+
+- Mostra o destaque (hero), a busca (atalho de teclado "/") e os cards gerados a partir de `window.FilowMenu.CATS`.
+- Cards com `conta:1` mostram a etiqueta "Com conta" para visitantes.
+
+### 5.9 Privacidade (`privacidade.html`)
+
+- Política LGPD da FILOW LTDA.
+- Explica que, no login com Google, o site recebe só nome, e-mail e foto.
+
+---
+
+## 6. Banco de dados e autenticação (Supabase)
+
+Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.sql`, `02-fotos-e-exclusao-de-conta.sql` e `03-manutencao.sql`.
+
+### 6.1 Tabelas e funções
+
+| Objeto | Conteúdo | Segurança |
+|---|---|---|
+| `public.dados_usuario` | `user_id` (pk), `filamentos`, `impressoras`, `padrao`, `projetos`, `manutencao` (todos jsonb), `atualizado_em` | RLS: cada pessoa só lê e grava a própria linha |
+| `public.perfis` | `user_id`, `email`, `aceite_privacidade_em`, `criado_em` | Criada pelo gatilho `ao_criar_usuario` → `novo_usuario()` |
+| `public.admins` | `user_id` dos administradores | Sem acesso público. Para incluir: `insert into public.admins(user_id) select id from auth.users where email='EMAIL';` |
+| `eh_admin()` | true/false | security definer |
+| `estatisticas()` | Totais para o Painel Filow | Só administradores |
+| `excluir_minha_conta()` | Apaga o próprio usuário (e, em cascata, os dados) | Só autenticados |
+| Storage `avatares` | Fotos de perfil, público, até 1 MB, JPG/PNG/WEBP | Cada pessoa só envia/apaga na pasta com o próprio id |
+
+### 6.2 Configuração de autenticação (no painel do Supabase)
+
+- **Site URL:** `https://makernova.com.br`. **Redirect URLs:** `https://makernova.com.br/**`. Na troca de domínio, ajuste os dois.
+- **E-mail e senha:** ligado. "Confirm email" está **ligado** (quem se cadastra precisa confirmar pelo e-mail). Decisão pendente: desligar, ou configurar um SMTP próprio (por exemplo, Resend) para os e-mails não caírem no limite do plano gratuito.
+- **Google:** ligado, com o ID do cliente no campo "Client IDs".
+  - O site usa o **botão oficial do Google** (Google Identity Services, `accounts.google.com/gsi/client`) em modo pop-up e entra com `sb.auth.signInWithIdToken({provider:'google', token, nonce})`.
+  - O nonce é gerado no navegador e enviado ao Google já em SHA-256.
+  - **Por isso não é preciso chave secreta.** O login por redirecionamento (OAuth) **não** funciona sem a chave secreta, então não volte para ele sem configurá-la.
+- **Google Cloud:**
+  - **Cliente:** "Site makernova" (Aplicativo da Web), com:
+    - origens JS: `https://makernova.com.br` e `https://www.makernova.com.br`;
+    - URI de redirecionamento: `https://pkdldbawbvvgkuwczlom.supabase.co/auth/v1/callback`.
+  - **Branding:** página inicial e link de privacidade preenchidos; domínios autorizados `makernova.com.br` e `pkdldbawbvvgkuwczlom.supabase.co`.
+  - **Público:** Externo, em produção.
+
+### 6.3 Dados guardados no navegador (localStorage)
+
+| Chave | Conteúdo |
+|---|---|
+| `calc3d_fil`, `calc3d_imp`, `calc3d_padrao`, `calc3d_proj` | Filamentos, impressoras, preços padrão, projetos salvos |
+| `calc3d_atual` | Último cálculo aberto (também guarda a impressora manual do visitante) |
+| `calc3d_modo` | Manual ou avançado |
+| `calc3d_cad_v` | Versão do cadastro inicial |
+| `filow_destinos` | Impressoras de destino salvas no Conversor (modo avançado) |
+| `filow_menu_mini`, `filow_menu_abertos`, `filow_aviso_otim` | Preferências de interface |
+| `sb-pkdldbawbvvgkuwczlom-auth-token` | Sessão do Supabase |
+
+---
+
+## 7. Como publicar uma alteração
+
+```bash
+git clone https://github.com/fillowd3-collab/calculadora-filow.git
+cd calculadora-filow
+# edite os arquivos
+# se mudou algo em assets/, aumente o ?v=N nas páginas
+git add -A && git commit -m "Descrição da mudança"
+git push origin main
+git push origin main:gh-pages
+```
+
+- O GitHub Pages publica em 1 a 2 minutos. Para ver a versão nova, use Ctrl + F5.
+- **Teste local:** `python3 -m http.server 8000` na raiz e abra `http://localhost:8000`. O login real precisa do domínio, porque o Google só aceita as origens cadastradas.
+
+---
+
+## 8. Como refazer tudo do zero (recuperação)
+
+1. **Código:** baixe este repositório (ou use a cópia `site/` desta pasta da área de trabalho).
+2. **GitHub:** crie um repositório, envie o código e, em Settings → Pages, escolha Branch `main`, pasta `/ (root)`. Coloque o domínio em "Custom domain" e ligue "Enforce HTTPS".
+3. **DNS:** os 4 registros A e o CNAME `www` da §2.
+4. **Supabase:**
+   - crie o projeto e rode os 3 SQLs;
+   - em Authentication → URL Configuration, configure o Site URL e as Redirect URLs;
+   - ligue o Google com o Client ID;
+   - copie a **URL** e a **chave publicável** novas para `assets/conta.js` (constantes `SB_URL` e `SB_KEY`).
+5. **Google Cloud:** crie um cliente OAuth Web com as origens do domínio e coloque o Client ID em `assets/conta.js` (`G_CLIENT`) e no Supabase.
+6. **Administrador:** depois de criar a sua conta no site, rode o `insert into public.admins …` da §6.1.
+
+---
+
+## 9. Regras e decisões do dono (não mudar sem perguntar)
+
+- O site deve ser **parecido, mas não igual**, ao cordeiroflow.com (referência de layout com menu lateral).
+- **Sem conta:** a calculadora funciona com preenchimento manual. **Minha oficina** (impressoras, filamentos, manutenção) é **só para quem tem conta**.
+- O login **não pode** tirar a pessoa da página em que ela está.
+- Quantidade de peças: tempo e gramas informados são do **projeto inteiro** e o total é dividido pelas peças.
+- Mão de obra em horas **e** minutos. Energia, falhas e mão de obra têm botão de liga/desliga.
+- Barra de custos com cores sólidas. Pensado primeiro para o celular.
+- Logo só "filow" (sem ".lab"). Slogan "Colecione, Crie, Explore". Título "Calcule. Imprima. Lucre.".
+- A versão pública **não leva** os dados pessoais do dono.
+
+---
+
+## 10. Pendências e próximos passos
+
+- [ ] **Trocar o domínio** antes da divulgação: GitHub Pages (CNAME), DNS, Supabase (Site URL e Redirect URLs), Google Cloud (origens e branding), `privacidade.html`. Pensar em redirecionar makernova.com.br para o domínio novo.
+- [ ] **Administrador:** o dono precisa criar a conta e informar o e-mail, para entrar em `public.admins`.
+- [ ] **"Confirm email" do Supabase:** desligar, ou configurar SMTP próprio.
+- [ ] **Plano Pro e cobrança:** definir preço e benefícios; recomendação de cobrança: Asaas (Pix, boleto, cartão recorrente), com o Mercado Pago como alternativa. Integração ainda não feita.
+- [ ] **Apagar as duas chaves secretas** sem uso no Google Cloud.
+- [ ] **Testar com arquivos 3MF reais** no Otimizador e no Conversor (até agora, só testes com projetos de exemplo).
+- [ ] **Construir** o Conversor de medidas e a Combinação de cores ("em breve").
+- [ ] **Ideia:** ao salvar um projeto na calculadora, somar as horas à impressora, para a Manutenção andar sozinha.
+- [ ] **Limpeza:** apagar a pasta `previa/`, que não é mais usada.
