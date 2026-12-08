@@ -4,129 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111214">
 <meta name="description" content="Ferramentas gratuitas da Filow para quem trabalha com impressão 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css">
+<link rel="stylesheet" href="/assets/menu.css">
 <style>
 /* VOICE: painel de controle da oficina, escuro e organizado
    IDEA: a parede de ferramentas: cada categoria é um quadro com suas ferramentas penduradas
    PICTURE: blocos de categoria com borda colorida e ícones em quadrados coloridos
-   COLOUR and TYPE: grafite Filow, verde neon #00e485 e uma cor por categoria; Archivo
-   LAYOUT: topo com logo e busca; categorias em faixas; rodapé da loja */
-:root{color-scheme:dark;--bg:#0f1011;--card:#16181a;--ink:#eef0ee;--mute:#9ba19d;--line:#2a2d2f;--g:#00e485;--fld:#101214;--co:#00e485;--warn:#ff8a7a}
+   COLOUR and TYPE: grafite Filow, verde neon #00e485 e uma cor por categoria (as mesmas do menu); Archivo
+   LAYOUT: título Início, aviso em destaque, busca, categorias em faixas */
+:root{color-scheme:dark;--bg:#0c0d0e;--card:#16181a;--ink:#eef0ee;--mute:#9ba19d;--line:#24272a;--g:#00e485;--fld:#101214;--co:#00e485;--warn:#ff8a7a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1}
-.wrap{max-width:1320px;margin:0 auto;padding-inline:max(3vw,14px)}
-a{color:inherit}
 [hidden]{display:none!important}
+a{color:inherit}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.pg{max-width:1500px;margin:0 auto;padding:26px max(2.4vw,14px) 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/conta.css">
-<link rel="stylesheet" href="/assets/menu.css">
-<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
 </head>
 <body>
 <script src="/assets/menu.js"></script>
 <style>
-header{background:#1e1e1e;border-bottom:3px solid var(--g);padding:18px 0}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
-.logo{height:38px;width:auto;color:#fff;flex:none}
-header .conta{margin-left:auto}
-header h1{font-size:18px;font-weight:600;color:var(--mute)}
-header h1 b{color:#fff}
-.busca{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:16px 0 10px}
-.busca label{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #2b4a3c;border-radius:14px;padding:0 14px;min-height:52px}
+.topo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.topo h1{font-size:clamp(28px,3vw,36px);font-weight:800}
+.topo p{margin:4px 0 0;color:var(--mute);font-size:17px}
+.aviso{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#0f2219,#121416);border:1px solid #1f5a3d;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.aviso .ic{width:38px;height:38px;border-radius:11px;background:#00e485;color:#0f1011;display:grid;place-items:center;flex:none}
+.aviso .ic svg{width:20px;height:20px}
+.aviso b{font-size:16px}.aviso span{color:#c9ccca;font-size:15px}
+.aviso .txt{flex:1 1 280px}
+.aviso a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:11px;border:1px solid #00e485;color:#00e485;font-weight:700;text-decoration:none;white-space:nowrap}
+.aviso a:hover{background:#00e485;color:#0f1011}
+.aviso .x{background:none;border:0;color:var(--mute);font-size:24px;width:40px;height:40px;cursor:pointer}
+.busca{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:4px 0 12px}
+@media(max-width:999px){.busca{top:61px}}
+.busca label{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #23483a;border-radius:14px;padding:0 14px;min-height:54px}
 .busca label:focus-within{border-color:var(--g)}
 .busca svg{width:20px;height:20px;color:var(--mute);flex:none}
-.busca input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:16px;min-height:48px}
+.busca input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:16px;min-height:50px}
 .busca kbd{font:12px Archivo,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 </style>
-<header><div class="wrap">
-<svg class="logo" viewBox="330 195 920 330" role="img" aria-label="Filow"><g><g><g><path fill="currentColor" d="M1218.42,296.34l-45.5,14.27c15.95,25.96,20.58,54.36,13.78,84.05-6.33,27.52-22.82,63.61-47.29,58.34-18.71-4.02-22.62-33.99-18.59-56.33l16.99-93.87-49.55.11-14.61,75.52c-3.63,18.78-10.24,36.4-19.91,52.6-9.6,16.07-27.49,28.18-39.45,20.18-11.81-7.91-10.96-27.15-7.88-43.86l14.33-77.32c1.25-6.8-1.29-17.34-5.37-21.87-6.29-6.91-16-5.3-23.82-5.9-11-.83-16.7,2.08-23.49,9.85-13.97,16-30.13,29.22-51.7,36.92-10.41-23.42-29.18-40.18-54.1-46.52-36.67-9.3-78.17-.78-103.45,27.7-21.46,24.18-31.24,55.45-28.86,88.42-13.73,20.53-42.17,47.4-58.87,32.19-4.81-4.39-6.17-15.05-4.83-22.47l41.34-229.54h-49.73l-39.19,216.26c-13.53,19.58-39.68,48.33-58.59,37.94-5.74-3.15-8-12.39-6.78-19.19l19.47-108.77c2.45-13.71-10.18-22.52-21.85-22.52l-138.96.05c2.17-14.54,5.06-29.16,12.03-42.59,14.18-27.29,43.28-29,71.36-14.91l13.59-36.9c-15.63-10.87-33.14-13.02-51.49-13.41-37.29-.79-68.84,20.48-82.22,54.92-6.59,16.97-10.54,33.39-13.32,52.72l-38.62.14-7.35,42.22,38.04.56-28.37,153.78c-6.24,33.8-7.29,74.99,24.81,89.18,26.03,11.51,56.03,4.14,75.29-16.9,26.99-29.5,38.78-78.8,35.63-118.48-4.51-41.06-21.14-76.6-52.37-107.19l110.9-.41-16.02,88.97.39,23.38c4.05,18.75,16.95,33.87,36.19,37.51,32.6,6.18,57.25-5.37,80.81-28.62,6.13,12.49,14.84,21.94,27.26,26.33,27.88,9.85,57.39,1.74,79.1-17.71l15.1-15.63c15.7,24.95,42.34,36.46,70.52,37.5,66.1,2.4,108.97-47.66,109.58-111.29,16.4-5.92,28.81-13.09,42.84-22.31l-5.94,33.27c-8.07,33.76-4.7,78.52,25.96,93.74,23.4,11.59,52.26,7.24,71.66-9.44,9.89-8.49,16.74-17.57,24.21-29.14,6.71,30.41,30.25,46.69,59.86,45.11,81.41-4.33,120.31-134.73,77.02-200.65ZM401.26,540.45c-5.96,9.9-19.37,15.42-27.01,6.52-6.48-7.56-3.26-19.12-2.68-28.77l24.33-131.56c31.82,40.86,31.26,110.75,5.36,153.81ZM852.12,441.67c-17.39,17.64-45.21,17.81-60.84.51-20.67-22.85-13.74-75.38,18.06-95.15,18.29-11.37,50.87-7.12,59.4,19.88,8.02,25.39,2.82,55.06-16.62,74.76Z"/></g><polygon fill="#00e485" points="582.04 275.44 532.79 275.44 541.1 230.57 590.35 230.57 582.04 275.44"/></g><g></g></g></svg>
-<h1><b>Ferramentas</b> para quem imprime em 3D</h1>
-<div class="conta" id="contaBox"><button type="button" class="pri" data-entrar>Entrar / Criar conta</button></div>
-</div></header>
-<div class="busca"><div class="wrap"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Busque uma ferramenta: preço, filamento, impressora…" aria-label="Buscar ferramenta" autocomplete="off"><kbd>/</kbd></label></div></div>
+<main class="pg">
+ <div class="topo"><div><h1>Início</h1><p>Acesse rapidamente todas as ferramentas da Filow</p></div></div>
+ <div class="aviso" id="aviso"><span class="ic" id="avisoIc"></span><div class="txt"><b>Novo: Otimizador de projetos 3MF</b> <span>· ajuste o projeto por tipo de peça e baixe pronto para fatiar</span></div><a href="/otimizador/">Experimentar →</a><button class="x" type="button" id="avisoX" aria-label="Fechar aviso">×</button></div>
+ <div class="busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Busque uma ferramenta: preço, filamento, impressora, 3MF…" aria-label="Buscar ferramenta" autocomplete="off"><kbd>/</kbd></label></div>
 
 <style>
-main{padding:6px 0 40px}
-.cat{--c:#3b82f6;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 13%,var(--bg)),color-mix(in srgb,var(--c) 4%,var(--bg)));border-radius:18px;padding:14px;margin-bottom:16px}
-.cat h2{font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--c);margin:2px 4px 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.t{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#121416;border:1px solid var(--line);border-radius:14px;padding:18px 14px 16px;text-decoration:none;min-height:122px;transition:border-color .15s,transform .15s}
+.cat{--c:#3b82f6;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--bg)),color-mix(in srgb,var(--c) 3%,var(--bg)));border-radius:18px;padding:12px 12px 12px;margin-bottom:14px}
+.cat h2{font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--c);margin:2px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.t{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:#101214;border:1px solid var(--line);border-radius:14px;padding:18px 14px 16px;text-decoration:none;min-height:116px;transition:border-color .15s,transform .15s}
 a.t:hover{border-color:var(--c);transform:translateY(-2px)}
-.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ic);color:#fff;margin-bottom:4px}
-.ic svg{width:24px;height:24px}
+.t .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ic);color:#fff;margin-bottom:4px}
+.t .ic svg{width:22px;height:22px}
 .t b{font-size:16px}
 .t span{font-size:13px;color:var(--mute)}
 .t.soon{cursor:default}
-.t.soon .ic{filter:saturate(.35) brightness(.75)}
-.t.soon b{color:#c4c8c5}
-.badge{z-index:1;font-style:normal;position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}
+.t.soon .ic{filter:saturate(.3) brightness(.7)}
+.t.soon b{color:#b9bdba}
+.badge{z-index:1;font-style:normal;position:absolute;top:9px;left:9px;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}
 .badge.novo{background:var(--g);color:#0f1011}
-.badge.breve{left:auto;right:10px;background:#24272a;color:var(--mute);font-weight:600}
+.badge.breve{left:auto;right:9px;background:#22252a;color:var(--mute);font-weight:600}
 .vazio{text-align:center;color:var(--mute);padding:40px 0}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t{min-height:0;padding:36px 8px 14px}.t span{font-size:12px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t{min-height:0;padding:34px 8px 14px}.t span{font-size:12px}}
 </style>
-<main><div class="wrap" id="cats"></div><p class="vazio wrap" id="vazio" hidden>Nenhuma ferramenta encontrada.</p></main>
-
-<style>
-footer{background:#1e1e1e;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between;padding-block:24px;font-size:15px;color:var(--mute)}
-footer .logo{height:28px}
-footer a{color:var(--g);font-weight:600}
-</style>
-<footer><div class="wrap">
- <svg class="logo" viewBox="330 195 920 330" role="img" aria-label="Filow"><g><g><g><path fill="currentColor" d="M1218.42,296.34l-45.5,14.27c15.95,25.96,20.58,54.36,13.78,84.05-6.33,27.52-22.82,63.61-47.29,58.34-18.71-4.02-22.62-33.99-18.59-56.33l16.99-93.87-49.55.11-14.61,75.52c-3.63,18.78-10.24,36.4-19.91,52.6-9.6,16.07-27.49,28.18-39.45,20.18-11.81-7.91-10.96-27.15-7.88-43.86l14.33-77.32c1.25-6.8-1.29-17.34-5.37-21.87-6.29-6.91-16-5.3-23.82-5.9-11-.83-16.7,2.08-23.49,9.85-13.97,16-30.13,29.22-51.7,36.92-10.41-23.42-29.18-40.18-54.1-46.52-36.67-9.3-78.17-.78-103.45,27.7-21.46,24.18-31.24,55.45-28.86,88.42-13.73,20.53-42.17,47.4-58.87,32.19-4.81-4.39-6.17-15.05-4.83-22.47l41.34-229.54h-49.73l-39.19,216.26c-13.53,19.58-39.68,48.33-58.59,37.94-5.74-3.15-8-12.39-6.78-19.19l19.47-108.77c2.45-13.71-10.18-22.52-21.85-22.52l-138.96.05c2.17-14.54,5.06-29.16,12.03-42.59,14.18-27.29,43.28-29,71.36-14.91l13.59-36.9c-15.63-10.87-33.14-13.02-51.49-13.41-37.29-.79-68.84,20.48-82.22,54.92-6.59,16.97-10.54,33.39-13.32,52.72l-38.62.14-7.35,42.22,38.04.56-28.37,153.78c-6.24,33.8-7.29,74.99,24.81,89.18,26.03,11.51,56.03,4.14,75.29-16.9,26.99-29.5,38.78-78.8,35.63-118.48-4.51-41.06-21.14-76.6-52.37-107.19l110.9-.41-16.02,88.97.39,23.38c4.05,18.75,16.95,33.87,36.19,37.51,32.6,6.18,57.25-5.37,80.81-28.62,6.13,12.49,14.84,21.94,27.26,26.33,27.88,9.85,57.39,1.74,79.1-17.71l15.1-15.63c15.7,24.95,42.34,36.46,70.52,37.5,66.1,2.4,108.97-47.66,109.58-111.29,16.4-5.92,28.81-13.09,42.84-22.31l-5.94,33.27c-8.07,33.76-4.7,78.52,25.96,93.74,23.4,11.59,52.26,7.24,71.66-9.44,9.89-8.49,16.74-17.57,24.21-29.14,6.71,30.41,30.25,46.69,59.86,45.11,81.41-4.33,120.31-134.73,77.02-200.65ZM401.26,540.45c-5.96,9.9-19.37,15.42-27.01,6.52-6.48-7.56-3.26-19.12-2.68-28.77l24.33-131.56c31.82,40.86,31.26,110.75,5.36,153.81ZM852.12,441.67c-17.39,17.64-45.21,17.81-60.84.51-20.67-22.85-13.74-75.38,18.06-95.15,18.29-11.37,50.87-7.12,59.4,19.88,8.02,25.39,2.82,55.06-16.62,74.76Z"/></g><polygon fill="#00e485" points="582.04 275.44 532.79 275.44 541.1 230.57 590.35 230.57 582.04 275.44"/></g><g></g></g></svg>
- <span>Quiosque Filow · Partage Norte Shopping, 2º piso · Natal/RN</span>
- <span>Instagram: <a href="https://www.instagram.com/filow.lab/">@filow.lab</a></span>
-</div></footer>
+ <div id="cats"></div>
+ <p class="vazio" id="vazio" hidden>Nenhuma ferramenta encontrada.</p>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="assets/conta.js"></script>
+<script src="/assets/conta.js"></script>
 <script>
 {
-const I={
- calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/>',
- file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5"/>',
- printer:'<path d="M5 4h14v16H5z"/><path d="M9 8h6v4l-3 3-3-3z"/><path d="M5 20h14"/>',
- spool:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M21 12h-6"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
- users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c1.8.8 3 2.7 3 5"/>',
- cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
- box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
- money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
- doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
- chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
- play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
- book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
- ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
- opt:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>',
- palette:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.2-1-1.6-1-2.6 0-.8.7-1.3 1.5-1.3H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>'};
-const C=[
- {n:'Impressão 3D',c:'#00e485',t:[
-  {n:'Calculadora de preço',d:'Custo, tempo e lucro de cada peça',i:'calc',ic:'#00b86b',h:'calculadora/'},
-  {n:'Arquivo fatiado',d:'Mande o .gcode ou .3mf e calcule na hora',i:'file',ic:'#0ea5e9',h:'calculadora/#avancado'},
-  {n:'Minhas impressoras',d:'Consumo, desgaste e horas de uso',i:'printer',ic:'#8b5cf6',h:'calculadora/#impressoras'},
-  {n:'Meus filamentos',d:'Preço por kg de cada carretel',i:'spool',ic:'#f59e0b',h:'calculadora/#filamentos'}]},
- {n:'Utilidades',c:'#d946ef',t:[
-  {n:'Otimizador de projetos',d:'Ajuste o 3MF por tipo de peça e baixe pronto para fatiar',i:'opt',ic:'#f97316',h:'otimizador/',novo:1},
-  {n:'Conversor de medidas',d:'Metros e gramas de filamento',i:'ruler',ic:'#a855f7'},
-  {n:'Combinação de cores',d:'Paletas para peças multicor',i:'palette',ic:'#ec4899'}]}];
+const {CATS,svg}=window.FilowMenu;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-const tile=t=>{const in_=`<span class="ic" style="--ic:${t.ic}">${svg(t.i)}</span><b>${esc(t.n)}</b><span>${esc(t.d)}</span>`;
- return t.h?`<a class="t" href="${t.h}" data-s="${esc((t.n+' '+t.d).toLowerCase())}">${t.novo?'<em class="badge novo">NOVO</em>':''}${in_}</a>`
- :`<div class="t soon" aria-disabled="true" data-s="${esc((t.n+' '+t.d).toLowerCase())}"><em class="badge breve">Em breve</em>${in_}</div>`};
-document.getElementById('cats').innerHTML=C.map(c=>`<section class="cat" style="--c:${c.c}"><h2>${esc(c.n.toUpperCase())}</h2><div class="grid">${c.t.map(tile).join('')}</div></section>`).join('');
-const q=document.getElementById('q');
-q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let n=0;
- document.querySelectorAll('.cat').forEach(c=>{let k=0;c.querySelectorAll('.t').forEach(t=>{const ok=!v||t.dataset.s.normalize('NFD').replace(/[̀-ͯ]/g,'').includes(v);t.hidden=!ok;if(ok)k++});c.hidden=!k;n+=k});
+const busca=t=>esc((t.n+' '+t.d).toLowerCase());
+const tile=t=>{const corpo=`<span class="ic" style="--ic:${t.cor}">${svg(t.i)}</span><b>${esc(t.n)}</b><span>${esc(t.d)}</span>`;
+ return t.h?`<a class="t" href="${t.h}" data-s="${busca(t)}">${t.novo?'<em class="badge novo">NOVO</em>':''}${corpo}</a>`:`<div class="t soon" aria-disabled="true" data-s="${busca(t)}"><em class="badge breve">Em breve</em>${corpo}</div>`};
+document.getElementById('cats').innerHTML=CATS.map(c=>`<section class="cat" style="--c:${c.c}"><h2>${esc(c.n.toUpperCase())}</h2><div class="grid">${c.t.map(tile).join('')}</div></section>`).join('');
+document.getElementById('avisoIc').innerHTML=svg('opt');
+try{if(localStorage.getItem('filow_aviso_otim')==='1')document.getElementById('aviso').hidden=true}catch(e){}
+document.getElementById('avisoX').addEventListener('click',()=>{document.getElementById('aviso').hidden=true;try{localStorage.setItem('filow_aviso_otim','1')}catch(e){}});
+const q=document.getElementById('q'),tira=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+q.addEventListener('input',()=>{const v=tira(q.value.trim().toLowerCase());let n=0;
+ document.querySelectorAll('.cat').forEach(c=>{let k=0;c.querySelectorAll('.t').forEach(t=>{const ok=!v||tira(t.dataset.s).includes(v);t.hidden=!ok;if(ok)k++});c.hidden=!k;n+=k});
  document.getElementById('vazio').hidden=n>0});
-addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
 }
 </script>
 </body>

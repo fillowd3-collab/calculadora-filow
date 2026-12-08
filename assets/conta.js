@@ -9,11 +9,19 @@ let sb=null,usuario=null,modo='entrar',status='',dlg=null,pronto=false;const cbs
 document.body.insertAdjacentHTML('beforeend',"<dialog class=\"dc\" id=\"dlgConta\" aria-labelledby=\"dcT\">\n <div class=\"dhd\"><h2 id=\"dcT\">Sua conta Filow</h2><button class=\"dx\" type=\"button\" data-fechar aria-label=\"Fechar\">×</button></div>\n <div class=\"dbd\">\n  <div class=\"abas\" role=\"tablist\" id=\"dcAbas\"><button type=\"button\" role=\"tab\" data-a=\"entrar\" aria-selected=\"true\">Entrar</button><button type=\"button\" role=\"tab\" data-a=\"criar\" aria-selected=\"false\">Criar conta</button></div>\n  <form id=\"dcForm\" novalidate style=\"display:grid;gap:16px\">\n   <label class=\"c\">E-mail<input type=\"email\" id=\"dcEmail\" autocomplete=\"email\" required></label>\n   <label class=\"c\" id=\"dcSenhaL\">Senha<input type=\"password\" id=\"dcSenha\" autocomplete=\"current-password\" minlength=\"6\" required></label>\n   <label class=\"ok-l\" id=\"dcAceiteL\" hidden><input type=\"checkbox\" id=\"dcAceite\"><span>Li e aceito a <a href=\"/privacidade.html\" target=\"_blank\" rel=\"noopener\">política de privacidade</a>. Entendo que a Filow usa estatísticas somadas, como modelos de impressora e tipos de filamento mais usados, para melhorar produtos e atendimento.</span></label>\n   <p class=\"msg\" id=\"dcMsg\" role=\"status\"></p>\n   <button class=\"pri full\" type=\"submit\" id=\"dcBtn\">Entrar</button>\n   <button class=\"lk\" type=\"button\" id=\"dcEsqueci\">Esqueci minha senha</button>\n  </form>\n  <p class=\"nota\" id=\"dcNota\">Com uma conta, suas impressoras, filamentos e projetos ficam salvos online e aparecem em qualquer aparelho. Sem conta, a calculadora continua funcionando e salva só neste navegador.</p>\n </div>\n</dialog>");
 dlg=$('dlgConta');
 const msg=(t,tipo)=>{const m=$('dcMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'')};
+const ICU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',ICS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/></svg>';
 function ui(){
- const box=$('contaBox');if(!box)return;
- if(!sb){box.innerHTML='';return}
- if(usuario)box.innerHTML=`${status?`<span class="st">${esc(status)}</span>`:''}<span class="eu" title="${esc(usuario.email)}">${esc(usuario.email)}</span><button type="button" data-sair>Sair</button>`;
- else box.innerHTML='<button type="button" class="pri" data-entrar>Entrar / Criar conta</button>';
+ const box=$('contaBox'),lado=$('contaLado');
+ if(box){
+  if(!sb)box.innerHTML='';
+  else if(usuario)box.innerHTML=`${status?`<span class="st">${esc(status)}</span>`:''}<span class="eu" title="${esc(usuario.email)}">${esc(usuario.email)}</span><button type="button" data-sair>Sair</button>`;
+  else box.innerHTML='<button type="button" class="pri" data-entrar>Entrar / Criar conta</button>';
+ }
+ if(lado){
+  if(!sb)lado.innerHTML='';
+  else if(usuario)lado.innerHTML=`<div class="eu" title="${esc(usuario.email)}">${ICU}<span>${esc(usuario.email)}</span></div>${status?`<div class="st">${esc(status)}</div>`:''}<button type="button" class="sair" data-sair title="Sair">${ICS}<span class="tx">Sair</span></button>`;
+  else lado.innerHTML=`<button type="button" class="entrar" data-entrar title="Entrar ou criar conta">${ICU}<span>Entrar / Criar conta</span></button>`;
+ }
 }
 function setModo(m){
  modo=m;msg('');
