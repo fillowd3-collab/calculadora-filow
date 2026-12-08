@@ -109,7 +109,7 @@ function iniciar(){
  if(!window.supabase||!window.supabase.createClient){ui();return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);
  sb.auth.onAuthStateChange((ev,sess)=>{
-  usuario=sess?sess.user:null;if(!usuario)status='';ui();
+  usuario=sess?sess.user:null;if(!usuario)status='';document.body.classList.toggle('visitante',!usuario);ui();
   if(usuario&&ev==='SIGNED_IN'&&!(usuario.user_metadata||{}).aceite_privacidade&&(usuario.app_metadata||{}).provider==='google'){sb.auth.updateUser({data:{aceite_privacidade:true,aceite_em:new Date().toISOString(),aceite_via:'google'}}).catch(()=>{})}
   if(ev==='PASSWORD_RECOVERY')abrir('novaSenha');
   pronto=true;cbs.forEach(cb=>{try{cb(usuario,ev)}catch(err){console.error(err)}});
