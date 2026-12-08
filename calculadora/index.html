@@ -320,10 +320,10 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
 .conta button.pri{background:var(--g);color:#1e1e1e;border-color:var(--g)}
 dialog.dc{border:0;border-radius:18px;padding:0;width:min(440px,94vw);background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 dialog.dc::backdrop{background:rgba(0,0,0,.6)}
-.dc .hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
+.dc .dhd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
 .dc h2{font-size:22px;font-weight:800}
-.dc .x{background:none;border:0;font-size:26px;width:44px;color:var(--mute)}
-.dc .bd{padding:14px 20px 22px;display:grid;gap:12px}
+.dc .dx{background:none;border:0;font-size:26px;width:44px;color:var(--mute)}
+.dc .dbd{padding:14px 20px 22px;display:grid;gap:12px}
 .dc .abas{display:flex;gap:6px;background:var(--fld);border-radius:12px;padding:4px}
 .dc .abas button{flex:1;border:0;background:none;color:var(--mute);min-height:40px}
 .dc .abas button[aria-selected=true]{background:var(--g);color:#1e1e1e}
@@ -347,8 +347,8 @@ dialog.dc::backdrop{background:rgba(0,0,0,.6)}
 @media(max-width:700px){.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <dialog class="dc" id="dlgConta" aria-labelledby="dcT">
- <div class="hd"><h2 id="dcT">Sua conta Filow</h2><button class="x" type="button" data-fechar aria-label="Fechar">×</button></div>
- <div class="bd">
+ <div class="dhd"><h2 id="dcT">Sua conta Filow</h2><button class="dx" type="button" data-fechar aria-label="Fechar">×</button></div>
+ <div class="dbd">
   <div class="abas" role="tablist" id="dcAbas"><button type="button" role="tab" data-a="entrar" aria-selected="true">Entrar</button><button type="button" role="tab" data-a="criar" aria-selected="false">Criar conta</button></div>
   <form id="dcForm" novalidate style="display:grid;gap:12px">
    <label class="c">E-mail<input type="email" id="dcEmail" autocomplete="email" required></label>
