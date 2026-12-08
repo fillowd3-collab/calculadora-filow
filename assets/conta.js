@@ -10,6 +10,12 @@ document.body.insertAdjacentHTML('beforeend',"<dialog class=\"dc\" id=\"dlgConta
 dlg=$('dlgConta');
 const msg=(t,tipo)=>{const m=$('dcMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'')};
 const ICU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',ICS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/></svg>';
+function perfil(u){u=u||usuario;if(!u)return null;const m=u.user_metadata||{};
+ const nome=(m.nome||m.full_name||m.name||'').trim()||String(u.email||'').split('@')[0];
+ const foto=m.foto==='nenhuma'?'':(m.foto||m.avatar_url||m.picture||'');
+ const via=((u.app_metadata||{}).providers||[(u.app_metadata||{}).provider||'email']);
+ return {nome,foto,email:u.email||'',inicial:(nome[0]||'?').toUpperCase(),google:via.includes('google'),senha:via.includes('email')}}
+function avatarHTML(p,cls){return p.foto?`<img class="${cls||'av'}" src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="${cls||'av'} av-ini" aria-hidden="true">${esc(p.inicial)}</span>`}
 function ui(){
  const box=$('contaBox'),lado=$('contaLado');
  if(box){
@@ -19,7 +25,7 @@ function ui(){
  }
  if(lado){
   if(!sb)lado.innerHTML='';
-  else if(usuario)lado.innerHTML=`<div class="eu" title="${esc(usuario.email)}">${ICU}<span>${esc(usuario.email)}</span></div>${status?`<div class="st">${esc(status)}</div>`:''}<button type="button" class="sair" data-sair title="Sair">${ICS}<span class="tx">Sair</span></button>`;
+  else if(usuario){const p=perfil();lado.innerHTML=`<a class="eu eu-link" href="/configuracoes/" title="Configurações da conta">${avatarHTML(p,'av')}<span class="eu-tx"><b>${esc(p.nome)}</b><small>${esc(p.email)}</small></span></a>${status?`<div class="st">${esc(status)}</div>`:''}<button type="button" class="sair" data-sair title="Sair">${ICS}<span class="tx">Sair</span></button>`;}
   else lado.innerHTML=`<button type="button" class="entrar" data-entrar title="Entrar ou criar conta">${ICU}<span>Entrar / Criar conta</span></button>`;
  }
 }
@@ -112,7 +118,7 @@ function iniciar(){
  if(location.hash==='#entrar'||location.hash==='#criar-conta'){const m=location.hash==='#entrar'?'entrar':'criar';history.replaceState(null,'',location.pathname+location.search);abrir(m)}
 }
 window.FilowConta={
- get sb(){return sb},get usuario(){return usuario},abrir,
+ get sb(){return sb},get usuario(){return usuario},abrir,perfil,avatarHTML,atualizar:ui,
  onUser(cb){cbs.push(cb);if(pronto)cb(usuario,'INITIAL_SESSION')},
  status(t){status=t||'';ui()}
 };

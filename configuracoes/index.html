@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurações · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Perfil, conta, preferências e plano da sua conta Filow.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=10">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=10">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+</head>
+<body>
+<script src="/assets/menu.js?v=10"></script>
+<style>
+header{padding:clamp(24px,3vw,34px) 0 26px}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+header p{margin:8px 0 0;max-width:60ch}
+main.wrap{max-width:900px;padding-block:26px 60px;display:grid;gap:18px}
+.sec{background:var(--card);border:1px solid #1a1c1f;border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.sec>h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sec>h2 .ci{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#00e4851a;color:var(--g)}
+.sec>h2 svg{width:17px;height:17px}
+.sec>.sub{margin:0 0 18px;color:#8c9096;font-size:14.5px}
+.perfil{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.foto{position:relative;width:104px;height:104px;flex:none}
+.foto img,.foto .ini{width:104px;height:104px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(135deg,#00e485,#00a35f);color:#04110a;font-size:40px;font-weight:800;border:3px solid #1a1c1f}
+.foto .carregando{position:absolute;inset:0;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:13px}
+.fotobtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.campo{display:grid;gap:6px;font-size:14px;color:#a1a5aa;flex:1 1 260px}
+.campo input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--fld);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+.campo input:focus{outline:none;border-color:var(--g)}
+.campo input[readonly]{color:#8c9096}
+.linha{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.b1,.b2,.b3{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;border:0;text-decoration:none;transition:background .15s,border-color .15s}
+.b1{background:var(--g);color:#04110a}.b1:hover{background:#19f095}.b1:disabled{opacity:.55;cursor:not-allowed}
+.b2{background:none;border:1px solid #2a2d31;color:var(--ink)}.b2:hover{border-color:#3a3e43;background:#121316}
+.b3{background:none;border:1px solid #5a2a2a;color:#ff8a7a}.b3:hover{background:#2a1414}
+.b1 svg,.b2 svg,.b3 svg{width:18px;height:18px}
+.msg{font-size:14px;margin:10px 0 0;min-height:1.2em}.msg.ok{color:var(--g)}.msg.er{color:var(--warn)}
+.itens{display:grid;gap:0}
+.item{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 0;border-top:1px solid #1a1c1f;flex-wrap:wrap}
+.item:first-child{border-top:0;padding-top:0}
+.item b{display:block;font-size:15.5px}.item span{font-size:13.5px;color:#8c9096}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:#15171a;border:1px solid #23262a}
+.chip svg{width:15px;height:15px}
+.sw{position:relative;width:48px;height:28px;flex:none}.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#23262a;transition:background .15s}.sw span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--g)}.sw input:checked+span::after{transform:translateX(20px)}.sw input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.plano{border:1px solid #23262a;border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start;background:#0c0d0f}
+.plano.atual{border-color:#00e48566;background:radial-gradient(120% 120% at 100% 0%,#0c3a2633,#0c0d0f 60%)}
+.plano h3{font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plano .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 9px;background:var(--g);color:#04110a}
+.plano .tag.breve{background:#17191c;color:#8c9096}
+.plano .preco{font-size:28px;font-weight:800;letter-spacing:-.02em}.plano .preco small{font-size:14px;color:#8c9096;font-weight:600}
+.plano ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;color:#c9ccca}
+.plano li{display:flex;gap:8px}.plano li::before{content:"✓";color:var(--g);font-weight:800}
+.pag{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px dashed #2a2d31;border-radius:14px;padding:16px}
+.pag .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#15171a;color:#a1a5aa;flex:none}.pag .ic svg{width:22px;height:22px}
+.pag div{flex:1 1 220px}.pag b{display:block}.pag span{font-size:13.5px;color:#8c9096}
+.metodos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.metodos em{font-style:normal;font-size:12px;border:1px solid #23262a;border-radius:6px;padding:2px 8px;color:#a1a5aa}
+.perigo{border-color:#3a1f1f}
+.fora{text-align:center;display:grid;gap:14px;justify-items:center;padding:40px 20px}
+.fora .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#00e4851a;color:var(--g)}.fora .ic svg{width:30px;height:30px}
+dialog.cf{border:1px solid #2a2d31;border-radius:18px;background:var(--card);color:var(--ink);padding:24px;width:min(440px,92vw)}
+dialog.cf::backdrop{background:#000a}
+dialog.cf h3{font-size:20px;margin-bottom:8px}dialog.cf p{color:#a1a5aa;margin:0 0 14px}
+dialog.cf .linha{justify-content:flex-end;margin-top:16px}
+@media(max-width:600px){.perfil{justify-content:center;text-align:center}.fotobtns{justify-content:center}.linha>.b1{width:100%}}
+</style>
+<header><div class="wrap"><h1>Configurações</h1><p>Seu perfil, sua conta, suas preferências e seu plano.</p></div></header>
+<main class="wrap" id="app">
+ <section class="sec fora" id="fora" hidden><span class="ic" id="foraIc"></span><h2>Entre para ver suas configurações</h2><p style="margin:0;color:#8c9096;max-width:44ch">Com uma conta, você tem foto de perfil, seus dados salvos na nuvem e acesso ao seu plano.</p><div class="linha" style="justify-content:center"><button class="b1" type="button" data-entrar>Entrar</button><button class="b2" type="button" data-criar>Criar conta grátis</button></div></section>
+
+ <div id="dentro" hidden style="display:grid;gap:18px">
+ <section class="sec" aria-labelledby="hPerfil">
+  <h2 id="hPerfil"><span class="ci" data-i="user"></span>Perfil</h2><p class="sub">Como você aparece no site.</p>
+  <div class="perfil">
+   <div><div class="foto" id="foto"></div></div>
+   <div style="flex:1 1 280px;display:grid;gap:14px">
+    <div class="linha"><label class="campo">Nome<input id="nome" maxlength="60" autocomplete="name"></label><button class="b1" type="button" id="salvarNome">Salvar</button></div>
+    <div class="fotobtns"><label class="b2" style="cursor:pointer">Trocar foto<input type="file" id="arq" accept="image/jpeg,image/png,image/webp" hidden></label><button class="b2" type="button" id="usarGoogle" hidden>Usar foto do Google</button><button class="b2" type="button" id="tirarFoto">Remover foto</button></div>
+   </div>
+  </div>
+  <p class="msg" id="msgPerfil" role="status"></p>
+ </section>
+
+ <section class="sec" aria-labelledby="hConta">
+  <h2 id="hConta"><span class="ci" data-i="lock"></span>Conta e segurança</h2><p class="sub">Seu acesso ao site.</p>
+  <div class="itens">
+   <div class="item"><div><b>E-mail</b><span id="email"></span></div><span id="via"></span></div>
+   <div class="item"><div style="flex:1 1 300px"><b id="senhaT">Senha</b><span id="senhaD">Troque a senha usada para entrar com e-mail.</span>
+     <div class="linha" style="margin-top:10px"><label class="campo">Nova senha<input type="password" id="senha" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></label><button class="b1" type="button" id="salvarSenha">Salvar senha</button></div></div></div>
+   <div class="item"><div><b>Sair da conta</b><span>Encerra o acesso neste aparelho.</span></div><button class="b2" type="button" data-sair>Sair</button></div>
+  </div>
+  <p class="msg" id="msgConta" role="status"></p>
+ </section>
+ </div>
+
+ <section class="sec" aria-labelledby="hPref">
+  <h2 id="hPref"><span class="ci" data-i="gear"></span>Preferências</h2><p class="sub">Valem para este navegador.</p>
+  <div class="itens">
+   <div class="item"><div><b>Menu lateral recolhido</b><span>Mostra só os ícones no computador.</span></div><label class="sw"><input type="checkbox" id="prefMini" aria-label="Menu lateral recolhido"><span></span></label></div>
+   <div class="item"><div><b>Dados guardados neste navegador</b><span>Impressoras, filamentos e projetos usados sem conta.</span></div><button class="b2" type="button" id="limparLocal">Limpar</button></div>
+  </div>
+  <p class="msg" id="msgPref" role="status"></p>
+ </section>
+
+ <section class="sec" aria-labelledby="hPlano">
+  <h2 id="hPlano"><span class="ci" data-i="card"></span>Plano e pagamento</h2><p class="sub">Seu plano atual e como pagar.</p>
+  <div class="planos">
+   <div class="plano atual"><h3>Grátis <span class="tag">Seu plano</span></h3><div class="preco">R$ 0 <small>/mês</small></div><ul><li>Calculadora de preço</li><li>Otimizador e conversor de 3MF</li><li>Dados salvos na nuvem com conta</li></ul></div>
+   <div class="plano"><h3>Filow Pro <span class="tag breve">Em breve</span></h3><div class="preco">— <small>/mês</small></div><ul><li>Tudo do plano Grátis</li><li>Novas ferramentas antes de todo mundo</li><li>Suporte direto com a Filow</li></ul><button class="b1" type="button" disabled>Assinar · em breve</button></div>
+  </div>
+  <div class="pag"><span class="ic" data-i="card"></span><div><b>Forma de pagamento</b><span>Nenhuma cadastrada. Quando o plano Pro abrir, você poderá pagar por:</span><div class="metodos"><em>Pix</em><em>Cartão de crédito</em><em>Boleto</em></div></div><button class="b2" type="button" disabled>Adicionar · em breve</button></div>
+ </section>
+
+ <section class="sec perigo" aria-labelledby="hDados" id="secDados" hidden>
+  <h2 id="hDados"><span class="ci" data-i="shield" style="background:#ff8a7a1a;color:#ff8a7a"></span>Seus dados</h2><p class="sub">Baixe uma cópia ou exclua sua conta (LGPD).</p>
+  <div class="itens">
+   <div class="item"><div><b>Baixar meus dados</b><span>Arquivo com seu perfil, impressoras, filamentos e projetos.</span></div><button class="b2" type="button" id="baixar">Baixar</button></div>
+   <div class="item"><div><b>Excluir minha conta</b><span>Apaga a conta, a foto e os dados salvos na nuvem. Não dá para desfazer.</span></div><button class="b3" type="button" id="excluir">Excluir conta</button></div>
+  </div>
+  <p class="msg" id="msgDados" role="status"></p>
+ </section>
+</main>
+
+<dialog class="cf" id="dlgEx" aria-labelledby="dlgExT"><h3 id="dlgExT">Excluir sua conta?</h3><p>Sua conta, sua foto e tudo o que está salvo na nuvem serão apagados para sempre. Para confirmar, digite <b>EXCLUIR</b>.</p><label class="campo">Confirmação<input id="exTxt" autocomplete="off"></label><div class="linha"><button class="b2" type="button" id="exNao">Cancelar</button><button class="b3" type="button" id="exSim" disabled>Excluir para sempre</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=10"></script>
+<script>
+{
+const $=id=>document.getElementById(id),C=()=>window.FilowConta;
+const I={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',google:'',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));$('foraIc').innerHTML=svg('user');
+const G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const msg=(id,t,tipo)=>{const m=$(id);m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'')};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// Preferências
+$('prefMini').checked=!!ls.get('filow_menu_mini',false);
+$('prefMini').addEventListener('change',e=>{ls.set('filow_menu_mini',e.target.checked);document.body.classList.toggle('lado-mini',e.target.checked);msg('msgPref','Preferência salva.','ok')});
+$('limparLocal').addEventListener('click',()=>{if(!confirm('Apagar impressoras, filamentos e projetos guardados só neste navegador? O que está salvo na sua conta não é afetado.'))return;
+ Object.keys(localStorage).filter(k=>/^calc3d_|^filow_destinos$/.test(k)).forEach(k=>localStorage.removeItem(k));msg('msgPref','Dados deste navegador apagados.','ok')});
+
+let u=null;
+function desenha(){
+ const c=C();u=c&&c.usuario;
+ $('fora').hidden=!!u;$('dentro').hidden=!u;$('secDados').hidden=!u;
+ if(!u)return;
+ const p=c.perfil(u),m=u.user_metadata||{};
+ $('foto').innerHTML=p.foto?`<img src="${p.foto.replace(/"/g,'&quot;')}" alt="Sua foto de perfil" referrerpolicy="no-referrer">`:`<span class="ini" aria-label="Sem foto">${p.inicial}</span>`;
+ if(document.activeElement!==$('nome'))$('nome').value=p.nome;
+ $('email').textContent=p.email;
+ $('via').innerHTML=(p.google?`<span class="chip">${G}Google</span> `:'')+(p.senha?`<span class="chip">${svg('mail')}E-mail e senha</span>`:'');
+ $('senhaT').textContent=p.senha?'Senha':'Criar senha';
+ $('senhaD').textContent=p.senha?'Troque a senha usada para entrar com e-mail.':'Você entra com o Google. Se quiser, crie uma senha para também entrar com e-mail.';
+ $('usarGoogle').hidden=!(p.google&&(m.avatar_url||m.picture)&&p.foto!==(m.avatar_url||m.picture));
+ $('tirarFoto').hidden=!p.foto;
+}
+const esperar=()=>{if(C()){C().onUser(()=>desenha());}else setTimeout(esperar,50)};esperar();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-criar]');if(b&&C())C().abrir('criar')});
+
+// Nome
+$('salvarNome').addEventListener('click',async()=>{const n=$('nome').value.trim();if(!n)return msg('msgPerfil','Digite um nome.','er');
+ const {error}=await C().sb.auth.updateUser({data:{nome:n}});if(error)return msg('msgPerfil','Não foi possível salvar: '+error.message,'er');msg('msgPerfil','Nome salvo.','ok')});
+
+// Foto
+async function reduz(file){const img=await createImageBitmap(file);const L=256,c=document.createElement('canvas');c.width=c.height=L;
+ const s=Math.min(img.width,img.height),x=(img.width-s)/2,y=(img.height-s)/2;c.getContext('2d').drawImage(img,x,y,s,s,0,0,L,L);
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.86))}
+async function apagaFotos(){const sb=C().sb;const {data}=await sb.storage.from('avatares').list(u.id);if(data&&data.length)await sb.storage.from('avatares').remove(data.map(f=>u.id+'/'+f.name))}
+$('arq').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!/^image\//.test(f.type))return msg('msgPerfil','Escolha uma imagem (JPG, PNG ou WEBP).','er');
+ if(f.size>15e6)return msg('msgPerfil','Imagem muito grande (máximo 15 MB).','er');
+ $('foto').insertAdjacentHTML('beforeend','<span class="carregando">Enviando…</span>');msg('msgPerfil','');
+ try{const sb=C().sb,blob=await reduz(f),cam=u.id+'/foto-'+Date.now()+'.jpg';
+  await apagaFotos();
+  const {error}=await sb.storage.from('avatares').upload(cam,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;
+  const url=sb.storage.from('avatares').getPublicUrl(cam).data.publicUrl;
+  const r=await sb.auth.updateUser({data:{foto:url}});if(r.error)throw r.error;msg('msgPerfil','Foto atualizada.','ok')}
+ catch(err){console.error(err);msg('msgPerfil','Não foi possível enviar a foto: '+(err.message||err),'er');desenha()}});
+$('tirarFoto').addEventListener('click',async()=>{try{await apagaFotos();const {error}=await C().sb.auth.updateUser({data:{foto:'nenhuma'}});if(error)throw error;msg('msgPerfil','Foto removida.','ok')}catch(err){msg('msgPerfil','Não foi possível remover: '+(err.message||err),'er')}});
+$('usarGoogle').addEventListener('click',async()=>{try{await apagaFotos();const {error}=await C().sb.auth.updateUser({data:{foto:null}});if(error)throw error;msg('msgPerfil','Usando a foto do Google.','ok')}catch(err){msg('msgPerfil','Não foi possível: '+(err.message||err),'er')}});
+
+// Senha
+$('salvarSenha').addEventListener('click',async()=>{const s=$('senha').value;if(s.length<6)return msg('msgConta','A senha precisa ter pelo menos 6 caracteres.','er');
+ const {error}=await C().sb.auth.updateUser({password:s});$('senha').value='';
+ if(error)return msg('msgConta',/reauth|recent/i.test(error.message)?'Por segurança, saia e entre de novo antes de trocar a senha.':'Não foi possível salvar: '+error.message,'er');msg('msgConta','Senha salva.','ok')});
+
+// Dados
+$('baixar').addEventListener('click',async()=>{const sb=C().sb;msg('msgDados','Preparando…');
+ const {data,error}=await sb.from('dados_usuario').select('*').eq('user_id',u.id).maybeSingle();if(error)return msg('msgDados','Não foi possível baixar: '+error.message,'er');
+ const p=C().perfil(u),out={exportado_em:new Date().toISOString(),conta:{email:p.email,nome:p.nome,foto:p.foto||null,criada_em:u.created_at},dados:data||{}};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='meus-dados-filow.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg('msgDados','Arquivo baixado.','ok')});
+const dlg=$('dlgEx');
+$('excluir').addEventListener('click',()=>{$('exTxt').value='';$('exSim').disabled=true;dlg.showModal();$('exTxt').focus()});
+$('exTxt').addEventListener('input',()=>{$('exSim').disabled=$('exTxt').value.trim().toUpperCase()!=='EXCLUIR'});
+$('exNao').addEventListener('click',()=>dlg.close());
+$('exSim').addEventListener('click',async()=>{$('exSim').disabled=true;const sb=C().sb;
+ try{await apagaFotos().catch(()=>{});const {error}=await sb.rpc('excluir_minha_conta');if(error)throw error;
+  await sb.auth.signOut().catch(()=>{});dlg.close();location.href='/'}
+ catch(err){dlg.close();msg('msgDados','Não foi possível excluir: '+(err.message||err),'er')}});
+}
+</script>
+</body>
+</html>
