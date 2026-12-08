@@ -104,10 +104,20 @@ details.gr summary small.sel{color:var(--g)}
 details.gr summary::after{content:"▾";margin-left:auto;color:var(--mute)}
 details.gr[open] summary::after{content:"▴"}
 .ops{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
-.op{min-height:40px;border-radius:10px;border:1px solid var(--line);background:#1a1d1f;padding:6px 14px;text-align:left;font-size:14px}
-.op small{display:block;font-size:12px;color:var(--mute)}
-.op[aria-pressed=true]{border-color:var(--g);background:#0f1f18;color:#fff}
-.op:disabled{opacity:.4;cursor:not-allowed}
+.op{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;min-height:64px;border-radius:12px;border:1px solid var(--line);background:#1a1d1f;padding:12px 14px;text-align:left;font-size:14px;flex:1 1 180px;max-width:100%}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;padding:0 16px 16px}
+.op b{display:block;font-size:15px;line-height:1.25;padding-right:4px}
+.op small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.op small.al{color:var(--amb)}
+.op .mk{width:20px;height:20px;margin-top:1px;border:2px solid #4a5050;border-radius:50%;display:grid;place-items:center}
+.op.cx .mk{border-radius:6px}
+.op[aria-pressed=true]{border-color:var(--g);background:#0f1f18}
+.op.um[aria-pressed=true] .mk{border-color:var(--g);box-shadow:inset 0 0 0 4px #0f1f18;background:var(--g)}
+.op.cx[aria-pressed=true] .mk{border-color:var(--g);background:var(--g)}
+.op.cx[aria-pressed=true] .mk::after{content:"";width:9px;height:5px;border:2px solid #0f1011;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.op:disabled{opacity:.5;cursor:not-allowed}
+.op .ja{grid-column:2;justify-self:start;margin-top:-2px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--g);border:1px solid #1f5a3d;background:#0d2219;border-radius:5px;padding:1px 6px}
+.op .ja.so{color:var(--mute);border-color:#33383a;background:#1a1d1f}
 .gr .atual{padding:0 16px 12px;font-size:13px;color:var(--mute);margin:-4px 0 0}
 .limpar{margin-top:6px}
 </style>
@@ -182,115 +192,158 @@ const ICON={
  escudo:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',pena:'<path d="M20 4C10 4 5 10 4 20c4-6 9-9 16-16z"/><path d="M4 20l7-7"/>',vaso:'<path d="M8 3h8l-1 4c3 2 4 5 3 9-1 3-3 5-6 5s-5-2-6-5c-1-4 0-7 3-9z"/>',
  raio:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',rasc:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-/* grupos do ajuste fino: cada opção define valores de chaves do fatiador.
-   Números de camada são proporcionais ao bico (multiplicador × diâmetro do bico). */
-const G=[
- {id:'camada',n:'Altura de camada',ops:[
-  {id:'ultra',n:'Ultra fina',d:'máximo detalhe, bem mais lenta',set:{layer_height:{bico:.2}}},
-  {id:'fina',n:'Fina',d:'detalhe alto',set:{layer_height:{bico:.3}}},
-  {id:'normal',n:'Normal',d:'equilíbrio',set:{layer_height:{bico:.5}}},
-  {id:'rapida',n:'Rápida',d:'camadas aparentes',set:{layer_height:{bico:.7}}}]},
- {id:'paredes',n:'Paredes',ops:[1,2,3,4,6].map(v=>({id:'p'+v,n:v+(v>1?' paredes':' parede'),d:v<2?'só para vaso ou rascunho':v>=4?'peça forte':'',set:{wall_loops:String(v)}}))},
- {id:'topo',n:'Topo e base',ops:[
-  {id:'leve',n:'Leve',d:'3 topo · 3 base',set:{top_shell_layers:'3',bottom_shell_layers:'3'}},
-  {id:'normal',n:'Normal',d:'5 topo · 3 base',set:{top_shell_layers:'5',bottom_shell_layers:'3'}},
-  {id:'reforcado',n:'Reforçado',d:'7 topo · 5 base',set:{top_shell_layers:'7',bottom_shell_layers:'5'}}]},
- {id:'preench',n:'Preenchimento interno',ops:[0,5,10,15,20,30,50,100].map(v=>({id:'i'+v,n:v+'%',d:v===0?'oco':v>=50?'muito forte e pesado':'',set:{sparse_infill_density:v+'%'}}))},
- {id:'formato',n:'Formato do preenchimento',ops:[
-  {id:'grid',n:'Grade',d:'rápido e comum',set:{sparse_infill_pattern:'grid'}},
-  {id:'gyroid',n:'Giroide',d:'forte em todas as direções',set:{sparse_infill_pattern:'gyroid'}},
-  {id:'cubic',n:'Cúbico',d:'forte e econômico',set:{sparse_infill_pattern:'cubic'}},
-  {id:'honey',n:'Favo de mel',d:'muito rígido, mais lento',set:{sparse_infill_pattern:'honeycomb'}},
-  {id:'light',n:'Relâmpago',d:'mínimo, só segura o topo',set:{sparse_infill_pattern:'lightning'}},
-  {id:'line',n:'Linhas',d:'o mais rápido',set:{sparse_infill_pattern:'line'}}]},
- {id:'suporte',n:'Suportes',ops:[
-  {id:'sem',n:'Sem suporte',d:'peças sem partes no ar',set:{enable_support:'0'}},
-  {id:'normal',n:'Normal',d:'automático',set:{enable_support:'1',support_type:'normal(auto)'}},
-  {id:'arvore',n:'Árvore',d:'fácil de tirar, bom para bonecos',set:{enable_support:'1',support_type:'tree(auto)'}}]},
- {id:'mesa',n:'Mesa e primeira camada',ops:[
-  {id:'auto',n:'Borda automática',d:'o fatiador decide',set:{brim_type:'auto_brim'}},
-  {id:'sem',n:'Sem borda',d:'acabamento limpo na base',set:{brim_type:'no_brim'}},
-  {id:'ext',n:'Borda por fora',d:'segura peças altas ou finas',set:{brim_type:'outer_only'}}]},
- {id:'acab',n:'Acabamento',ops:[
-  {id:'costas',n:'Costura atrás',d:'esconde a emenda',set:{seam_position:'back'}},
-  {id:'alinhada',n:'Costura alinhada',d:'emenda numa linha só',set:{seam_position:'aligned'}},
-  {id:'ferro',n:'Passar ferro no topo',d:'topo liso, mais lento',set:{ironing_type:'top'}},
-  {id:'semferro',n:'Sem passar ferro',d:'',set:{ironing_type:'no ironing'}}],multi:true},
- {id:'vel',n:'Velocidade',ops:[
-  {id:'lenta',n:'Mais devagar',d:'75% · melhor acabamento',set:{_vel:.75}},
-  {id:'calma',n:'Um pouco mais devagar',d:'90%',set:{_vel:.9}}]},
- {id:'cores',n:'Várias cores',ops:[
-  {id:'torre',n:'Com torre de purga',d:'cores mais limpas',set:{enable_prime_tower:'1'}},
-  {id:'semtorre',n:'Sem torre de purga',d:'para peça de uma cor só',set:{enable_prime_tower:'0'}}]},
- {id:'especial',n:'Modos especiais',ops:[
-  {id:'vaso',n:'Vaso (espiral)',d:'uma parede contínua, sem topo e sem miolo',set:{spiral_mode:'1'}},
-  {id:'normal',n:'Modo normal',d:'desliga o vaso',set:{spiral_mode:'0'}}]}];
+/* ---- ajuste fino: grupos, opções e como cada uma lê e grava o projeto ---- */
+const um=v=>Array.isArray(v)?v[0]:v;
+const tem=(c,k)=>k in c;
+const num=(c,k)=>parseFloat(String(um(c[k])).replace('%',''));
+const prim=(c,ks)=>ks.find(k=>tem(c,k));
+const mult=(c,k,f,min)=>{const conv=x=>String(Math.max(min||0,Math.round(parseFloat(x)*f)));const v=c[k];return Array.isArray(v)?v.map(conv):conv(v)};
+const BICO=c=>parseFloat(um(c.nozzle_diameter))||0.4;
+const camada=mm=>c=>({layer_height:String(Math.round(mm*BICO(c)/0.4*100)/100)});
 const VEL=['outer_wall_speed','inner_wall_speed','sparse_infill_speed','internal_solid_infill_speed','top_surface_speed','gap_infill_speed'];
+const velP=m=>c=>{const r={};for(const [k,f] of Object.entries(m))if(tem(c,k))r[k]=mult(c,k,f,10);return r};
+const vel=f=>c=>{const r={};VEL.forEach(k=>{if(tem(c,k))r[k]=mult(c,k,f,10)});return r};
+/* tipo:'um' = escolha única (bolinha) · 'varios' = marque quantas quiser (caixinha)
+   ks = chaves usadas (opção só aparece se o projeto tiver pelo menos uma)
+   ja(c) = o projeto já está assim · on(c) = valores ao escolher/marcar · off(c) = valores ao desmarcar algo que já estava ligado */
+const G=[
+ {id:'tipo',n:'Tipo de peça',tipo:'um',ops:[
+  {id:'plana',n:'Plana ou geométrica',d:'Chaveiros, letreiros, caixas, encaixes',ks:['support_type'],ja:c=>/normal/.test(um(c.support_type)),on:()=>({support_type:'normal(auto)'})},
+  {id:'organica',n:'Orgânica',d:'Bonecos, esculturas, curvas suaves',ks:['support_type'],ja:c=>/tree/.test(um(c.support_type)),on:()=>({support_type:'tree(auto)'})}]},
+ {id:'camada',n:'Altura de camada',tipo:'um',ops:[
+  {id:'c08',n:'0,08 mm · máximo detalhe',d:'Muito lenta · miniaturas',mm:.08},
+  {id:'c12',n:'0,12 mm · mais detalhe',d:'Demora bem mais',mm:.12},
+  {id:'c16',n:'0,16 mm · equilíbrio',d:'Bom detalhe sem demorar tanto',mm:.16},
+  {id:'c20',n:'0,20 mm · padrão',d:'A altura mais usada',mm:.20},
+  {id:'c28',n:'0,28 mm · mais rápida',d:'Menos detalhe, imprime rápido',mm:.28}].map(o=>({...o,ks:['layer_height'],ja:c=>Math.abs(num(c,'layer_height')-Math.round(o.mm*BICO(c)/0.4*100)/100)<.005,on:camada(o.mm)}))},
+ {id:'suporte',n:'Suportes',tipo:'varios',ops:[
+  {id:'ligar',n:'Ligar suportes',d:'Árvore para peça orgânica, normal para plana',ks:['enable_support'],ja:c=>um(c.enable_support)==='1',on:()=>({enable_support:'1'}),off:()=>({enable_support:'0'})},
+  {id:'facil',n:'Suporte fácil de remover',d:'Mais folga entre o suporte e a peça · solta com a mão',ks:['support_top_z_distance'],ja:c=>num(c,'support_top_z_distance')>=.25,on:c=>({support_top_z_distance:String(Math.max(.25,Math.round(num(c,'layer_height')*1.25*100)/100))}),off:()=>({support_top_z_distance:'0.2'})},
+  {id:'mesa',n:'Suporte só a partir da mesa',d:'Nenhum suporte apoiado na própria peça',ks:['support_on_build_plate_only'],ja:c=>um(c.support_on_build_plate_only)==='1',on:()=>({support_on_build_plate_only:'1'}),off:()=>({support_on_build_plate_only:'0'})},
+  {id:'firme',n:'Suporte mais firme',d:'Peças pesadas ou altas · gasta um pouco mais',ks:['support_base_pattern_spacing'],ja:c=>num(c,'support_base_pattern_spacing')<=1.5,on:()=>({support_base_pattern_spacing:'1.5'}),off:()=>({support_base_pattern_spacing:'2.5'})},
+  {id:'essencial',n:'Suporte só onde é essencial',d:'Só pontas e balanços fortes · menos suporte para tirar',ks:['support_threshold_angle'],ja:c=>num(c,'support_threshold_angle')<=20,on:()=>({support_threshold_angle:'20'}),off:()=>({support_threshold_angle:'30'})}]},
+ {id:'mesa',n:'Mesa e primeira camada',tipo:'varios',ops:[
+  {id:'semaba',ex:'aba',n:'Sem aba (brim)',d:'Base limpa, nada para destacar depois',ks:['brim_type'],ja:c=>um(c.brim_type)==='no_brim',on:()=>({brim_type:'no_brim'}),off:()=>({brim_type:'auto_brim'})},
+  {id:'aba',ex:'aba',n:'Aba para colar melhor',d:'Segura peças altas ou finas na mesa',ks:['brim_type'],ja:c=>um(c.brim_type)==='outer_only',on:c=>({brim_type:'outer_only',...(tem(c,'brim_width')&&num(c,'brim_width')<5?{brim_width:'5'}:{})}),off:()=>({brim_type:'auto_brim'})},
+  {id:'pe',n:'Encaixes mais precisos',d:'Corrige o "pé de elefante" da primeira camada',ks:['elefant_foot_compensation'],ja:c=>num(c,'elefant_foot_compensation')>0,on:()=>({elefant_foot_compensation:'0.15'}),off:()=>({elefant_foot_compensation:'0'})},
+  {id:'furos',n:'Furos na medida',d:'Parafuso, ímã e pino entram sem lixar · furo sai 0,1 mm maior',ks:['xy_hole_compensation'],ja:c=>num(c,'xy_hole_compensation')>0,on:()=>({xy_hole_compensation:'0.1'}),off:()=>({xy_hole_compensation:'0'})},
+  {id:'primeira',n:'Primeira camada mais cuidadosa',d:'Mais devagar no começo, cola melhor',ks:['initial_layer_speed'],ja:c=>num(c,'initial_layer_speed')<=30,on:c=>({initial_layer_speed:Array.isArray(c.initial_layer_speed)?c.initial_layer_speed.map(()=> '30'):'30'}),off:c=>({initial_layer_speed:Array.isArray(c.initial_layer_speed)?c.initial_layer_speed.map(()=> '50'):'50'})},
+  {id:'saia',n:'Saia em volta da peça',d:'Limpa o bico antes de começar a peça',ks:['skirt_loops'],ja:c=>num(c,'skirt_loops')>0,on:()=>({skirt_loops:'1'}),off:()=>({skirt_loops:'0'})},
+  {id:'balsa',n:'Balsa (raft) embaixo da peça',d:'Mesa difícil ou peça pequena · base descartável, gasta mais',ks:['raft_layers'],ja:c=>num(c,'raft_layers')>0,on:()=>({raft_layers:'2'}),off:()=>({raft_layers:'0'})}]},
+ {id:'acab',n:'Acabamento',tipo:'varios',ops:[
+  {id:'liso',n:'Topo mais liso',d:'Uma parede só no topo · a superfície de cima sai mais uniforme',ks:['top_one_wall_type','only_one_wall_top'],ja:c=>tem(c,'top_one_wall_type')?um(c.top_one_wall_type)!=='not apply':um(c.only_one_wall_top)==='1',on:c=>tem(c,'top_one_wall_type')?{top_one_wall_type:'all top'}:{only_one_wall_top:'1'},off:c=>tem(c,'top_one_wall_type')?{top_one_wall_type:'not apply'}:{only_one_wall_top:'0'}},
+  {id:'ferro',n:'Topo espelhado (passar ferro)',d:'Só para topos planos: chaveiros, placas, letreiros',ks:['ironing_type'],ja:c=>um(c.ironing_type)!=='no ironing',on:()=>({ironing_type:'top'}),off:()=>({ironing_type:'no ironing'})},
+  {id:'costura',n:'Costura discreta',d:'Esconde a linha vertical da emenda atrás da peça',ks:['seam_position'],ja:c=>um(c.seam_position)==='back',on:()=>({seam_position:'back'}),off:()=>({seam_position:'aligned'})},
+  {id:'finos',n:'Detalhes finos',d:'Letras pequenas, texturas e paredes finas saem melhor',ks:['wall_generator'],ja:c=>um(c.wall_generator)==='arachne',on:c=>({wall_generator:'arachne',...(tem(c,'detect_thin_wall')?{detect_thin_wall:'1'}:{})}),off:()=>({wall_generator:'classic'})},
+  {id:'fiapos',n:'Menos fiapos e marcas',d:'O bico desvia das paredes ao se deslocar',ks:['reduce_crossing_wall'],ja:c=>um(c.reduce_crossing_wall)==='1',on:()=>({reduce_crossing_wall:'1'}),off:()=>({reduce_crossing_wall:'0'})},
+  {id:'aspera',n:'Textura áspera nas laterais',d:'Esconde as linhas de camada · pegada firme',ks:['fuzzy_skin'],ja:c=>!['none',undefined].includes(um(c.fuzzy_skin)),on:()=>({fuzzy_skin:'external'}),off:()=>({fuzzy_skin:'none'})}]},
+ {id:'res',n:'Resistência',tipo:'varios',ops:[
+  {id:'forte',ex:'res',n:'Peça mais resistente',d:'4 paredes, topo e base reforçados, miolo 30%',ks:['wall_loops'],ja:c=>num(c,'wall_loops')>=4&&num(c,'sparse_infill_density')>=30,on:c=>({wall_loops:'4',...(tem(c,'top_shell_layers')?{top_shell_layers:'6'}:{}),...(tem(c,'bottom_shell_layers')?{bottom_shell_layers:'5'}:{}),...(tem(c,'sparse_infill_density')?{sparse_infill_density:'30%'}:{})})},
+  {id:'menos',ex:'res',n:'Gastar menos filamento',d:'Miolo mais vazio (10%) e 2 paredes',ks:['sparse_infill_density'],ja:c=>num(c,'sparse_infill_density')<=10&&num(c,'wall_loops')<=2,on:c=>({sparse_infill_density:'10%',...(tem(c,'wall_loops')?{wall_loops:'2'}:{})})},
+  {id:'topo',n:'Topo firme com miolo vazio',d:'Mais camadas sólidas em cima · para preenchimento de 0% a 10%',ks:['top_shell_layers'],ja:c=>num(c,'top_shell_layers')>=7,on:()=>({top_shell_layers:'7'})}]},
+ {id:'paredes',n:'Paredes',tipo:'um',ops:[[2,'Fina','2 linhas · leve e rápida'],[3,'Média','3 linhas · uso geral'],[4,'Grossa','4 linhas · aguenta esforço'],[5,'Extra grossa','5 linhas · peças mecânicas']].map(([v,n,d])=>({id:'p'+v,n,d,ks:['wall_loops'],ja:c=>num(c,'wall_loops')===v,on:()=>({wall_loops:String(v)})}))},
+ {id:'formato',n:'Formato do preenchimento',tipo:'um',ops:[['gyroid','Giroide','Resistente em todas as direções'],['cubic','Cúbico','Rígido e rápido de imprimir'],['adaptivecubic','Cúbico adaptativo','Mais denso perto da casca, economiza por dentro'],['grid','Grade','Comum e rápido · peças simples'],['lightning','Relâmpago','Mínimo, só segura o topo'],['line','Linhas','O mais rápido · rascunhos']].map(([v,n,d])=>({id:v,n,d,ks:['sparse_infill_pattern'],ja:c=>um(c.sparse_infill_pattern)===v,on:()=>({sparse_infill_pattern:v})}))},
+ {id:'preench',n:'Preenchimento interno',tipo:'um',ops:[[0,'Oco','Só as paredes e o topo · enfeites'],[5,'Extra leve','Peças grandes sem esforço'],[10,'Leve','Decoração e peças sem esforço'],[15,'Normal','O padrão da maioria dos perfis'],[20,'Firme','Uso do dia a dia com algum esforço'],[30,'Reforçado','Peças que sofrem esforço'],[50,'Quase sólido','Peças mecânicas · gasta bem mais'],[100,'Maciço','Peças pequenas que precisam ser muito fortes']].map(([v,n,d])=>({id:'i'+v,n:n+' · '+v+'%',d,ks:['sparse_infill_density'],ja:c=>num(c,'sparse_infill_density')===v,on:()=>({sparse_infill_density:v+'%'})}))},
+ {id:'vel',n:'Velocidade',tipo:'um',ops:[
+  {id:'max',n:'Máxima qualidade',d:'Muito lenta · o melhor acabamento possível',ks:VEL,ja:()=>false,on:velP({outer_wall_speed:.5,inner_wall_speed:.6,top_surface_speed:.6,sparse_infill_speed:.7,internal_solid_infill_speed:.7,gap_infill_speed:.7})},
+  {id:'cuidadosa',n:'Cuidadosa',d:'Mais lenta em tudo · acabamento caprichado',ks:VEL,ja:()=>false,on:vel(.75)},
+  {id:'equil',n:'Equilibrada',d:'Só a parede de fora mais lenta · bonita sem demorar',ks:['outer_wall_speed'],ja:()=>false,on:velP({outer_wall_speed:.75})},
+  {id:'rapida',n:'Rápida',d:'Miolo e paredes internas mais rápidos · o fatiador respeita o limite do filamento',ks:VEL,ja:()=>false,on:velP({inner_wall_speed:1.2,sparse_infill_speed:1.25,internal_solid_infill_speed:1.2})},
+  {id:'ultra',n:'Ultra rápida',d:'Tudo mais rápido · o fatiador respeita o limite do filamento',alerta:'Atenção: perde acabamento e resistência',ks:VEL,ja:()=>false,on:velP({outer_wall_speed:1.15,inner_wall_speed:1.35,sparse_infill_speed:1.4,internal_solid_infill_speed:1.35,top_surface_speed:1.15,gap_infill_speed:1.2})}]},
+ {id:'cores',n:'Várias cores',tipo:'varios',multicor:true,ops:[
+  {id:'miolo',n:'Menos desperdício na troca de cor',d:'A purga vai para dentro do preenchimento da peça',ks:['flush_into_infill'],ja:c=>um(c.flush_into_infill)==='1',on:()=>({flush_into_infill:'1'}),off:()=>({flush_into_infill:'0'})},
+  {id:'menos',n:'Purga reduzida',d:'Menos filamento em cada troca · teste em cores claras',ks:['flush_multiplier'],ja:c=>num(c,'flush_multiplier')<1,on:()=>({flush_multiplier:'0.8'}),off:()=>({flush_multiplier:'1'})},
+  {id:'torremenor',n:'Torre de purga mais econômica',d:'Torre mais estreita · sobra menos lixo colorido',ks:['prime_tower_width'],ja:c=>num(c,'prime_tower_width')<=40,on:()=>({prime_tower_width:'35'}),off:()=>({prime_tower_width:'60'})},
+  {id:'semtorre',n:'Sem torre de purga',d:'Economiza filamento',alerta:'Pode manchar as cores',ks:['enable_prime_tower'],ja:c=>um(c.enable_prime_tower)==='0',on:()=>({enable_prime_tower:'0'}),off:()=>({enable_prime_tower:'1'})}]},
+ {id:'especial',n:'Modos especiais',tipo:'varios',ops:[
+  {id:'vaso',n:'Modo vaso (uma parede só)',d:'Vasos e luminárias · sem topo, sem miolo, sem suporte',ks:['spiral_mode'],ja:c=>um(c.spiral_mode)==='1',on:()=>({spiral_mode:'1'}),off:()=>({spiral_mode:'0'})},
+  {id:'cada',n:'Uma peça de cada vez',d:'Várias peças pequenas · cada uma termina antes da próxima',ks:['print_sequence'],ja:c=>um(c.print_sequence)==='by object',on:()=>({print_sequence:'by object'}),off:()=>({print_sequence:'by layer'})}]}];
 const A=[
- {id:'detalhe',i:'lupa',n:'Peça super detalhada',d:'Camada ultra fina, costura escondida, topo reforçado. Demora bastante.',sel:{camada:'ultra',paredes:'p3',topo:'reforcado',preench:'i15',formato:'gyroid',acab:['costas'],vel:'lenta'}},
- {id:'boneco',i:'boneco',n:'Boneco ou estatueta',d:'Camada fina, suporte árvore fácil de tirar, bom acabamento.',sel:{camada:'fina',paredes:'p3',preench:'i10',formato:'gyroid',suporte:'arvore',acab:['costas']}},
- {id:'mini',i:'dado',n:'Miniatura de RPG',d:'Detalhe máximo em peça pequena, suporte árvore.',sel:{camada:'ultra',paredes:'p2',preench:'i15',suporte:'arvore',mesa:'auto',vel:'lenta'}},
- {id:'dia',i:'pena',n:'Uso do dia a dia',d:'Equilíbrio entre acabamento, tempo e material.',sel:{camada:'normal',paredes:'p2',topo:'normal',preench:'i15',formato:'grid'}},
- {id:'chaveiro',i:'chave',n:'Chaveiro ou placa',d:'Topo liso passado a ferro, base limpa sem borda.',sel:{camada:'fina',paredes:'p2',topo:'reforcado',preench:'i20',mesa:'sem',acab:['ferro']}},
- {id:'mecanica',i:'eng',n:'Peça mecânica',d:'Paredes grossas e miolo cúbico para encaixes e esforço.',sel:{camada:'normal',paredes:'p4',topo:'reforcado',preench:'i30',formato:'cubic'}},
- {id:'pesado',i:'escudo',n:'Uso pesado',d:'Suportes de parede, ganchos e peças que aguentam peso.',sel:{camada:'normal',paredes:'p6',topo:'reforcado',preench:'i50',formato:'gyroid'}},
- {id:'grande',i:'pena',n:'Peça grande e leve',d:'Cosplay e decoração grande: leve por dentro, rápida.',sel:{camada:'rapida',paredes:'p2',topo:'normal',preench:'i5',formato:'light'}},
- {id:'vaso',i:'vaso',n:'Vaso de uma parede',d:'Espiral contínua para vasos, luminárias e copos decorativos.',sel:{especial:'vaso',paredes:'p1',preench:'i0',suporte:'sem'}},
- {id:'rapido',i:'raio',n:'Rápido e econômico',d:'Camada alta e pouco miolo. Gasta menos filamento.',sel:{camada:'rapida',paredes:'p2',topo:'leve',preench:'i10',formato:'grid'}},
- {id:'rascunho',i:'rasc',n:'Rascunho',d:'Só para testar tamanho e encaixe.',alerta:'Perde acabamento e resistência.',sel:{camada:'rapida',paredes:'p1',topo:'leve',preench:'i5',formato:'line',suporte:'sem'}}];
-const NOMES={layer_height:'Altura de camada',wall_loops:'Paredes',top_shell_layers:'Camadas no topo',bottom_shell_layers:'Camadas na base',sparse_infill_density:'Preenchimento',sparse_infill_pattern:'Formato do preenchimento',enable_support:'Suporte',support_type:'Tipo de suporte',brim_type:'Borda na mesa',seam_position:'Posição da costura',ironing_type:'Passar ferro',enable_prime_tower:'Torre de purga',spiral_mode:'Modo vaso',outer_wall_speed:'Velocidade parede externa',inner_wall_speed:'Velocidade parede interna',sparse_infill_speed:'Velocidade do preenchimento',internal_solid_infill_speed:'Velocidade do miolo sólido',top_surface_speed:'Velocidade do topo',gap_infill_speed:'Velocidade de vãos'};
-const LEG={grid:'Grade',gyroid:'Giroide',cubic:'Cúbico',honeycomb:'Favo de mel',lightning:'Relâmpago',line:'Linhas','normal(auto)':'Normal','tree(auto)':'Árvore',auto_brim:'Automática',no_brim:'Sem borda',outer_only:'Por fora',back:'Atrás',aligned:'Alinhada',nearest:'Mais próxima',random:'Aleatória',top:'Topo','no ironing':'Não'};
-const bin=k=>['enable_support','enable_prime_tower','spiral_mode'].includes(k);
-const mostra=(k,v)=>{v=Array.isArray(v)?v[0]:v;if(v===undefined)return '—';if(bin(k))return String(v)==='1'?'Ligado':'Desligado';if(k==='layer_height')return String(v).replace('.',',')+' mm';if(VEL.includes(k))return v+' mm/s';return LEG[v]||String(v)};
+ {id:'detalhe',i:'lupa',n:'Peça super detalhada',d:'Camada mínima, costura escondida, topo liso. Demora bastante.',sel:{camada:'c08',paredes:'p3',formato:'gyroid',preench:'i15',vel:'cuidadosa',acab:['costura','finos','liso']}},
+ {id:'boneco',i:'boneco',n:'Boneco ou estatueta',d:'Camada fina, suporte árvore fácil de tirar, acabamento caprichado.',sel:{tipo:'organica',camada:'c12',paredes:'p3',formato:'gyroid',preench:'i10',suporte:['ligar','facil'],acab:['costura']}},
+ {id:'mini',i:'dado',n:'Miniatura de RPG',d:'Detalhe máximo, suporte só onde precisa.',sel:{tipo:'organica',camada:'c08',paredes:'p2',preench:'i15',vel:'cuidadosa',suporte:['ligar','facil','essencial'],acab:['finos']}},
+ {id:'dia',i:'pena',n:'Uso do dia a dia',d:'Equilíbrio entre acabamento, tempo e material.',sel:{camada:'c16',paredes:'p2',formato:'grid',preench:'i15'}},
+ {id:'chaveiro',i:'chave',n:'Chaveiro ou letreiro',d:'Topo espelhado, cores bem separadas, base sem aba.',sel:{tipo:'plana',camada:'c12',paredes:'p2',preench:'i20',mesa:['semaba'],acab:['ferro'],cores:['miolo']}},
+ {id:'mecanica',i:'eng',n:'Peça mecânica',d:'Paredes grossas, miolo cúbico, encaixes e furos na medida.',sel:{tipo:'plana',camada:'c20',formato:'cubic',res:['forte'],mesa:['pe','furos']}},
+ {id:'pesado',i:'escudo',n:'Uso pesado',d:'Ganchos e suportes de parede que aguentam peso.',sel:{tipo:'plana',camada:'c20',paredes:'p5',preench:'i50',formato:'gyroid',suporte:['firme']}},
+ {id:'grande',i:'pena',n:'Peça grande e leve',d:'Cosplay e decoração grande: leve por dentro, rápida.',sel:{camada:'c28',paredes:'p2',preench:'i5',formato:'adaptivecubic',res:['topo'],vel:'rapida'}},
+ {id:'vaso',i:'vaso',n:'Vaso de uma parede',d:'Espiral contínua para vasos, luminárias e copos decorativos.',sel:{preench:'i0',especial:['vaso']}},
+ {id:'rapido',i:'raio',n:'Rápido e econômico',d:'Camada alta, pouco miolo. Gasta menos filamento.',sel:{camada:'c28',formato:'grid',res:['menos'],vel:'rapida'}},
+ {id:'rascunho',i:'rasc',n:'Rascunho',d:'Só para testar tamanho e encaixe.',alerta:'Perde acabamento e resistência.',sel:{camada:'c28',paredes:'p2',preench:'i5',formato:'line',vel:'ultra'}}];
+const NOMES={layer_height:'Altura de camada',wall_loops:'Paredes',top_shell_layers:'Camadas no topo',bottom_shell_layers:'Camadas na base',sparse_infill_density:'Preenchimento',sparse_infill_pattern:'Formato do preenchimento',enable_support:'Suporte',support_type:'Tipo de suporte',support_top_z_distance:'Folga do suporte (mm)',support_on_build_plate_only:'Suporte só na mesa',support_base_pattern_spacing:'Espaçamento do suporte (mm)',support_threshold_angle:'Ângulo para suporte',brim_type:'Aba na mesa',brim_width:'Largura da aba (mm)',elefant_foot_compensation:'Correção do pé de elefante (mm)',xy_hole_compensation:'Correção de furos (mm)',initial_layer_speed:'Velocidade da 1ª camada',skirt_loops:'Voltas de saia',raft_layers:'Camadas de balsa',top_one_wall_type:'Parede única no topo',only_one_wall_top:'Parede única no topo',ironing_type:'Passar ferro',seam_position:'Posição da costura',wall_generator:'Gerador de paredes',detect_thin_wall:'Detectar paredes finas',reduce_crossing_wall:'Evitar cruzar paredes',fuzzy_skin:'Textura áspera',enable_prime_tower:'Torre de purga',flush_into_infill:'Purgar no preenchimento',flush_multiplier:'Multiplicador de purga',spiral_mode:'Modo vaso',print_sequence:'Ordem de impressão',prime_tower_width:'Largura da torre de purga (mm)',outer_wall_speed:'Velocidade parede externa',inner_wall_speed:'Velocidade parede interna',sparse_infill_speed:'Velocidade do preenchimento',internal_solid_infill_speed:'Velocidade do miolo sólido',top_surface_speed:'Velocidade do topo',gap_infill_speed:'Velocidade de vãos'};
+const LEG={grid:'Grade',gyroid:'Giroide',cubic:'Cúbico',honeycomb:'Favo de mel',lightning:'Relâmpago',line:'Linhas','normal(auto)':'Normal','tree(auto)':'Árvore',auto_brim:'Automática',no_brim:'Sem aba',outer_only:'Por fora',back:'Atrás',aligned:'Alinhada',nearest:'Mais próxima',random:'Aleatória',top:'Topo','no ironing':'Não',arachne:'Arachne (detalhes finos)',classic:'Clássico',external:'Só por fora','by object':'Uma peça de cada vez','by layer':'Todas juntas, camada por camada',adaptivecubic:'Cúbico adaptativo',none:'Não','all top':'Todo o topo','not apply':'Não',topmost:'Só o último topo'};
+const BIN=['enable_support','support_on_build_plate_only','enable_prime_tower','spiral_mode','detect_thin_wall','reduce_crossing_wall','flush_into_infill','only_one_wall_top'];
+const mostra=(k,v)=>{v=um(v);if(v===undefined)return '—';if(BIN.includes(k))return String(v)==='1'?'Ligado':'Desligado';if(k==='layer_height')return String(v).replace('.',',')+' mm';if(VEL.includes(k)||k==='initial_layer_speed')return v+' mm/s';if(k==='support_threshold_angle')return v+'°';return LEG[v]||String(v).replace('.',',')};
+const disp=o=>P&&o.ks.some(k=>k in P.cfg);
+const multicor=()=>P&&[].concat(P.cfg.filament_colour||[]).length>1;
+const bloq=g=>g.multicor&&!multicor();
 
-let P=null,escolha={},atalho=null;
-const bico=()=>{const n=P&&P.cfg.nozzle_diameter;return parseFloat(Array.isArray(n)?n[0]:n)||0.4};
-const valorDe=(k,alvo)=>{if(alvo&&typeof alvo==='object'&&'bico'in alvo){const v=Math.round(alvo.bico*bico()*100)/100;return String(Math.max(.04,v))}return alvo};
-function alvoDe(){const r={};for(const g of G){const sel=escolha[g.id];if(!sel)continue;const ids=Array.isArray(sel)?sel:[sel];for(const id of ids){const op=g.ops.find(o=>o.id===id);if(op)Object.assign(r,op.set)}}return r}
+let P=null,escolha={},marcados={},atalho=null;
+function detectados(){const r={};for(const g of G){if(g.tipo!=='varios')continue;r[g.id]=new Set(g.ops.filter(o=>P&&disp(o)&&o.ja(P.cfg)).map(o=>o.id))}return r}
+function alvo(){
+ if(!P)return {};const c=P.cfg,r={},det=detectados();
+ for(const g of G){
+  if(g.tipo==='um'){const o=g.ops.find(x=>x.id===escolha[g.id]);if(o&&disp(o)&&!o.ja(c))Object.assign(r,o.on(c))}
+  else if(bloq(g))continue
+  else{const m=marcados[g.id]||det[g.id];for(const o of g.ops){if(!disp(o))continue;const era=det[g.id].has(o.id),agora=m.has(o.id);if(agora&&!era)Object.assign(r,o.on(c));if(!agora&&era&&o.off)Object.assign(r,o.off(c))}}
+ }
+ return r;
+}
 function mudancas(){
- if(!P)return [];const alvo=alvoDe(),out=[];
- for(const [k,a] of Object.entries(alvo)){
-  if(k==='_vel'){for(const vk of VEL){if(!(vk in P.cfg))continue;const ant=P.cfg[vk];const conv=x=>String(Math.round(parseFloat(x)*a));const nov=Array.isArray(ant)?ant.map(conv):conv(ant);if(String(nov)!==String(ant))out.push({k:vk,ant,nov})}continue}
-  if(!(k in P.cfg)){out.push({k,falta:true});continue}
-  const ant=P.cfg[k],v=valorDe(k,a),nov=Array.isArray(ant)?ant.map(()=>v):v;
-  if(String(nov)!==String(ant))out.push({k,ant,nov});
+ if(!P)return [];const c=P.cfg,out=[];
+ for(const [k,v] of Object.entries(alvo())){
+  if(!(k in c))continue;
+  const ant=c[k],nov=Array.isArray(ant)&&!Array.isArray(v)?ant.map(()=>v):v;
+  if(JSON.stringify(nov)!==JSON.stringify(ant))out.push({k,ant,nov});
  }
  return out;
 }
+const openG=new Set();
+function resumo(g){
+ if(!P)return 'envie um projeto';
+ if(g.tipo==='um'){const o=g.ops.find(x=>x.id===escolha[g.id]);return o?o.n:'nenhuma escolhida'}
+ const det=detectados()[g.id],m=marcados[g.id]||det;
+ const lig=[...m].filter(id=>!det.has(id)).map(id=>g.ops.find(o=>o.id===id).n),des=[...det].filter(id=>!m.has(id)).map(id=>g.ops.find(o=>o.id===id).n);
+ return lig.length||des.length?[...lig.map(x=>'+ '+x),...des.map(x=>'− '+x)].join(' · '):'nada mudado';
+}
 function render(){
- const pronto=!!P;
- ['p2','p3','p4'].forEach(id=>$(id).classList.toggle('off',!pronto));
+ ['p2','p3','p4'].forEach(id=>$(id).classList.toggle('off',!P));
  $('atalhos').innerHTML=A.map(a=>`<button type="button" class="at" data-a="${a.id}" aria-pressed="${atalho===a.id}"><span class="ti">${svg(a.i)}<b>${esc(a.n)}</b></span><span>${esc(a.d)}</span>${a.alerta?`<span class="alerta">${esc(a.alerta)}</span>`:''}</button>`).join('');
+ const det=P?detectados():{};
  $('grupos').innerHTML=G.map(g=>{
-  const sel=escolha[g.id],ids=sel?(Array.isArray(sel)?sel:[sel]):[];
-  const nomes=g.ops.filter(o=>ids.includes(o.id)).map(o=>o.n);
-  const chaves=[...new Set(g.ops.flatMap(o=>Object.keys(o.set)))].filter(k=>k!=='_vel');
-  const atual=P?chaves.filter(k=>k in P.cfg).map(k=>`${NOMES[k]}: ${mostra(k,P.cfg[k])}`).join(' · '):'';
-  const dispon=!P||g.id==='vel'?VEL.some(k=>!P||k in P.cfg):chaves.some(k=>k in P.cfg);
-  return `<details class="gr" data-g="${g.id}"${openG.has(g.id)?' open':''}><summary>${esc(g.n)} <small class="${nomes.length?'sel':''}">${nomes.length?esc(nomes.join(' + ')):dispon?'manter como está':'não existe neste projeto'}</small></summary>${atual?`<p class="atual">No projeto agora: ${esc(atual)}</p>`:''}<div class="ops">${g.ops.map(o=>`<button type="button" class="op" data-g="${g.id}" data-o="${o.id}" aria-pressed="${ids.includes(o.id)}"${dispon?'':' disabled'}>${esc(o.n)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')}</div></details>`}).join('');
- const m=mudancas(),ok=m.filter(x=>!x.falta),falta=m.filter(x=>x.falta);
+  const ops=g.ops.filter(o=>!P||disp(o));if(P&&!ops.length)return '';
+  const r=resumo(g),mudou=!/^(nenhuma escolhida|nada mudado|envie)/.test(r);
+  const m=g.tipo==='varios'&&P?(marcados[g.id]||det[g.id]):new Set();
+  const dica=P&&bloq(g)?'Este projeto usa uma cor só. Estas opções valem para projetos com várias cores.':g.tipo==='um'?'Escolha uma opção. Clique de novo para desmarcar.':'Marque quantas quiser. O que o projeto já tem vem marcado: desmarque para desligar.';
+  return `<details class="gr" data-g="${g.id}"${openG.has(g.id)?' open':''}><summary>${esc(g.n)} <small class="${mudou?'sel':''}">${esc(r)}</small></summary><p class="atual">${dica}</p><div class="ops">${ops.map(o=>{
+   const ja=P&&o.ja(P.cfg);
+   if(g.tipo==='um'){const sel=escolha[g.id]===o.id;return `<button type="button" class="op um" data-g="${g.id}" data-o="${o.id}" aria-pressed="${sel}"${ja?' disabled':''}><i class="mk"></i><span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:''}${o.alerta?`<small class="al">${esc(o.alerta)}</small>`:''}</span>${ja?'<em class="ja">já está assim</em>':''}</button>`}
+   const on=m.has(o.id);if(P&&bloq(g))return `<button type="button" class="op cx" disabled><i class="mk"></i><span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:''}</span><em class="ja so">só multicor</em></button>`;return `<button type="button" class="op cx" data-g="${g.id}" data-o="${o.id}" aria-pressed="${on}"><i class="mk"></i><span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:''}${o.alerta?`<small class="al">${esc(o.alerta)}</small>`:''}</span>${ja?'<em class="ja">já está assim</em>':''}</button>`}).join('')}</div></details>`}).join('');
+ const ok=mudancas();
  $('mudancas').innerHTML=ok.length?`<table class="mud"><thead><tr><th>Configuração</th><th>Antes</th><th>Depois</th></tr></thead><tbody>${ok.map(x=>`<tr><td>${esc(NOMES[x.k]||x.k)}</td><td class="n">${esc(mostra(x.k,x.ant))}</td><td class="v">${esc(mostra(x.k,x.nov))}</td></tr>`).join('')}</tbody></table>`:'';
- if(falta.length)$('mudancas').innerHTML+=`<p class="aviso">Este projeto não tem: ${esc(falta.map(x=>NOMES[x.k]||x.k).join(', '))}. Esses itens não serão alterados.</p>`;
  const objs=P?P.objOverrides(ok.map(x=>x.k)):0;
  $('objL').hidden=!objs;$('objQtd').textContent=objs?`(${objs} ${objs>1?'objetos':'objeto'})`:'';
  $('baixar').disabled=!ok.length;
  $('obs').textContent=!P?'Envie um projeto e marque pelo menos uma melhoria.':ok.length?`${ok.length} ${ok.length>1?'configurações mudam':'configuração muda'}. Depois de baixar, abra no fatiador e fatie de novo para ver o tempo e o filamento novos.`:'Marque pelo menos uma melhoria que mude alguma configuração do projeto.';
 }
-const openG=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.gr')){d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g)}},true);
 $('atalhos').addEventListener('click',e=>{const b=e.target.closest('.at');if(!b||!P)return;const a=A.find(x=>x.id===b.dataset.a);
- if(atalho===a.id){atalho=null;escolha={}}else{atalho=a.id;escolha=JSON.parse(JSON.stringify(a.sel))}$('okMsg').textContent='';render()});
-$('grupos').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||b.disabled||!P)return;const g=G.find(x=>x.id===b.dataset.g),o=b.dataset.o;
- if(g.multi){let cur=escolha[g.id]||[];cur=Array.isArray(cur)?cur:[cur];
-  if(cur.includes(o))cur=cur.filter(x=>x!==o);else{const op=g.ops.find(x=>x.id===o),ks=Object.keys(op.set);cur=cur.filter(x=>!Object.keys(g.ops.find(y=>y.id===x).set).some(k=>ks.includes(k)));cur.push(o)}
-  if(cur.length)escolha[g.id]=cur;else delete escolha[g.id]}
- else{if(escolha[g.id]===o)delete escolha[g.id];else escolha[g.id]=o}
+ escolha={};marcados={};
+ if(atalho===a.id)atalho=null;else{atalho=a.id;const det=detectados();
+  for(const [gid,v] of Object.entries(a.sel)){const g=G.find(x=>x.id===gid);if(g.tipo==='um')escolha[gid]=v;else{const s=new Set(det[gid]);v.forEach(id=>{const o=g.ops.find(x=>x.id===id);if(o.ex)g.ops.filter(x=>x.ex===o.ex).forEach(x=>s.delete(x.id));s.add(id)});marcados[gid]=s}}}
  $('okMsg').textContent='';render()});
-$('limpar').addEventListener('click',()=>{escolha={};atalho=null;render()});
+$('grupos').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||b.disabled||!P)return;const g=G.find(x=>x.id===b.dataset.g),id=b.dataset.o;
+ if(g.tipo==='um'){if(escolha[g.id]===id)delete escolha[g.id];else escolha[g.id]=id}
+ else{const s=new Set(marcados[g.id]||detectados()[g.id]);if(s.has(id))s.delete(id);else{const o=g.ops.find(x=>x.id===id);if(o.ex)g.ops.filter(x=>x.ex===o.ex).forEach(x=>s.delete(x.id));s.add(id)}marcados[g.id]=s}
+ atalho=null;$('okMsg').textContent='';render()});
+$('limpar').addEventListener('click',()=>{escolha={};marcados={};atalho=null;render()});
+
+const bico=()=>P?BICO(P.cfg):0.4;
+
 
 /* ---- leitura do projeto ---- */
 async function abrir(file){
- const info=$('info');info.hidden=false;info.innerHTML='<p class="aviso" style="color:var(--mute)">Lendo o projeto…</p>';P=null;escolha={};atalho=null;render();
+ const info=$('info');info.hidden=false;info.innerHTML='<p class="aviso" style="color:var(--mute)">Lendo o projeto…</p>';P=null;escolha={};marcados={};atalho=null;render();
  try{
   if(!Zip3MF.suportado)throw new Error('Seu navegador não consegue abrir .3mf. Use o Chrome, o Edge ou o Safari atualizados.');
   if(!/\.3mf$/i.test(file.name))throw new Error('Envie um arquivo .3mf (projeto do fatiador).');
