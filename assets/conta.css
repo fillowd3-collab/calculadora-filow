@@ -31,3 +31,9 @@ dialog.dc::backdrop{background:rgba(0,0,0,.6)}
 .dc .dx{cursor:pointer;min-height:44px}
 .dc .lk{cursor:pointer}
 .dc [hidden]{display:none!important}
+
+.dc .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:50px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background .15s}
+.dc .gbtn:hover{background:#f2f2f2}.dc .gbtn:disabled{opacity:.6}
+.dc .gbtn svg{width:20px;height:20px;flex:none}
+.dc .gnota{margin:0;font-size:12.5px;color:var(--mute);text-align:center}.dc .gnota a{color:var(--co)}
+.dc .ou{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin-top:4px}.dc .ou::before,.dc .ou::after{content:"";flex:1;height:1px;background:var(--line)}

@@ -6,7 +6,7 @@ const SB_URL='https://pkdldbawbvvgkuwczlom.supabase.co',SB_KEY='sb_publishable__
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sb=null,usuario=null,modo='entrar',status='',dlg=null,pronto=false;const cbs=[];
-document.body.insertAdjacentHTML('beforeend',"<dialog class=\"dc\" id=\"dlgConta\" aria-labelledby=\"dcT\">\n <div class=\"dhd\"><h2 id=\"dcT\">Sua conta Filow</h2><button class=\"dx\" type=\"button\" data-fechar aria-label=\"Fechar\">×</button></div>\n <div class=\"dbd\">\n  <div class=\"abas\" role=\"tablist\" id=\"dcAbas\"><button type=\"button\" role=\"tab\" data-a=\"entrar\" aria-selected=\"true\">Entrar</button><button type=\"button\" role=\"tab\" data-a=\"criar\" aria-selected=\"false\">Criar conta</button></div>\n  <form id=\"dcForm\" novalidate style=\"display:grid;gap:16px\">\n   <label class=\"c\">E-mail<input type=\"email\" id=\"dcEmail\" autocomplete=\"email\" required></label>\n   <label class=\"c\" id=\"dcSenhaL\">Senha<input type=\"password\" id=\"dcSenha\" autocomplete=\"current-password\" minlength=\"6\" required></label>\n   <label class=\"ok-l\" id=\"dcAceiteL\" hidden><input type=\"checkbox\" id=\"dcAceite\"><span>Li e aceito a <a href=\"/privacidade.html\" target=\"_blank\" rel=\"noopener\">política de privacidade</a>. Entendo que a Filow usa estatísticas somadas, como modelos de impressora e tipos de filamento mais usados, para melhorar produtos e atendimento.</span></label>\n   <p class=\"msg\" id=\"dcMsg\" role=\"status\"></p>\n   <button class=\"pri full\" type=\"submit\" id=\"dcBtn\">Entrar</button>\n   <button class=\"lk\" type=\"button\" id=\"dcEsqueci\">Esqueci minha senha</button>\n  </form>\n  <p class=\"nota\" id=\"dcNota\">Com uma conta, suas impressoras, filamentos e projetos ficam salvos online e aparecem em qualquer aparelho. Sem conta, a calculadora continua funcionando e salva só neste navegador.</p>\n </div>\n</dialog>");
+document.body.insertAdjacentHTML('beforeend',"<dialog class=\"dc\" id=\"dlgConta\" aria-labelledby=\"dcT\">\n <div class=\"dhd\"><h2 id=\"dcT\">Sua conta Filow</h2><button class=\"dx\" type=\"button\" data-fechar aria-label=\"Fechar\">×</button></div>\n <div class=\"dbd\">\n  <div class=\"abas\" role=\"tablist\" id=\"dcAbas\"><button type=\"button\" role=\"tab\" data-a=\"entrar\" aria-selected=\"true\">Entrar</button><button type=\"button\" role=\"tab\" data-a=\"criar\" aria-selected=\"false\">Criar conta</button></div>\n  <div id=\"dcGoogleBox\" style=\"display:grid;gap:10px\"><button type=\"button\" class=\"gbtn\" id=\"dcGoogle\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#FFC107\" d=\"M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z\"/><path fill=\"#FF3D00\" d=\"m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z\"/><path fill=\"#4CAF50\" d=\"M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z\"/><path fill=\"#1976D2\" d=\"M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z\"/></svg><span>Continuar com Google</span></button><p class=\"gnota\">Ao continuar com o Google, você aceita a <a href=\"/privacidade.html\" target=\"_blank\" rel=\"noopener\">política de privacidade</a>.</p><div class=\"ou\"><span>ou com e-mail</span></div></div>\n  <form id=\"dcForm\" novalidate style=\"display:grid;gap:16px\">\n   <label class=\"c\">E-mail<input type=\"email\" id=\"dcEmail\" autocomplete=\"email\" required></label>\n   <label class=\"c\" id=\"dcSenhaL\">Senha<input type=\"password\" id=\"dcSenha\" autocomplete=\"current-password\" minlength=\"6\" required></label>\n   <label class=\"ok-l\" id=\"dcAceiteL\" hidden><input type=\"checkbox\" id=\"dcAceite\"><span>Li e aceito a <a href=\"/privacidade.html\" target=\"_blank\" rel=\"noopener\">política de privacidade</a>. Entendo que a Filow usa estatísticas somadas, como modelos de impressora e tipos de filamento mais usados, para melhorar produtos e atendimento.</span></label>\n   <p class=\"msg\" id=\"dcMsg\" role=\"status\"></p>\n   <button class=\"pri full\" type=\"submit\" id=\"dcBtn\">Entrar</button>\n   <button class=\"lk\" type=\"button\" id=\"dcEsqueci\">Esqueci minha senha</button>\n  </form>\n  <p class=\"nota\" id=\"dcNota\">Com uma conta, suas impressoras, filamentos e projetos ficam salvos online e aparecem em qualquer aparelho. Sem conta, a calculadora continua funcionando e salva só neste navegador.</p>\n </div>\n</dialog>");
 dlg=$('dlgConta');
 const msg=(t,tipo)=>{const m=$('dcMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'')};
 const ICU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',ICS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/></svg>';
@@ -28,6 +28,7 @@ function setModo(m){
  document.querySelectorAll('#dcAbas button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.a===m)));
  $('dcAbas').hidden=m==='recuperar'||m==='novaSenha';
  $('dcAceiteL').hidden=m!=='criar';
+ $('dcGoogleBox').hidden=m!=='entrar'&&m!=='criar';
  $('dcEmail').closest('label').hidden=m==='novaSenha';
  $('dcSenhaL').hidden=m==='recuperar';
  $('dcSenhaL').firstChild.textContent=m==='novaSenha'?'Nova senha':'Senha';
@@ -46,6 +47,7 @@ const traduz=e=>{const t=String(e&&e.message||e||'');
  if(/at least 6|Password should/i.test(t))return 'A senha precisa ter pelo menos 6 caracteres.';
  if(/rate limit|too many|seconds/i.test(t))return 'Muitas tentativas. Espere um pouco e tente de novo.';
  if(/invalid.*email|valid email/i.test(t))return 'Digite um e-mail válido.';
+ if(/provider is not enabled|Unsupported provider/i.test(t))return 'O login com Google ainda está sendo ativado. Use e-mail e senha por enquanto.';
  if(/Failed to fetch|NetworkError/i.test(t))return 'Sem conexão com o servidor. Verifique a internet.';
  return 'Não foi possível concluir: '+t};
 const voltar=()=>location.origin+location.pathname;
@@ -54,6 +56,9 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-criar]')){e.preventDefault();abrir('criar')}
  if(e.target.closest('[data-sair]')&&sb)await sb.auth.signOut();
 });
+$('dcGoogle').addEventListener('click',async()=>{if(!sb)return;const b=$('dcGoogle');b.disabled=true;msg('Abrindo o Google…');
+ try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:voltar(),queryParams:{prompt:'select_account'}}});if(error)throw error}
+ catch(err){msg(traduz(err),'er');b.disabled=false}});
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-fechar]')||e.target===dlg)fechar();const b=e.target.closest('#dcAbas button');if(b)setModo(b.dataset.a)});
 $('dcEsqueci').addEventListener('click',()=>setModo(modo==='recuperar'?'entrar':'recuperar'));
 $('dcForm').addEventListener('submit',async e=>{
@@ -77,6 +82,7 @@ function iniciar(){
  sb=window.supabase.createClient(SB_URL,SB_KEY);
  sb.auth.onAuthStateChange((ev,sess)=>{
   usuario=sess?sess.user:null;if(!usuario)status='';ui();
+  if(usuario&&ev==='SIGNED_IN'&&!(usuario.user_metadata||{}).aceite_privacidade&&(usuario.app_metadata||{}).provider==='google'){sb.auth.updateUser({data:{aceite_privacidade:true,aceite_em:new Date().toISOString(),aceite_via:'google'}}).catch(()=>{})}
   if(ev==='PASSWORD_RECOVERY')abrir('novaSenha');
   pronto=true;cbs.forEach(cb=>{try{cb(usuario,ev)}catch(err){console.error(err)}});
  });
