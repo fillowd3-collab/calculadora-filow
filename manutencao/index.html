@@ -88,6 +88,7 @@ main.wrap{max-width:1000px;padding-block:24px 60px;display:grid;gap:18px}
 .resp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:#8c9096;margin-top:4px}
 .resp button{background:none;border:0;color:#7dd3fc;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
 .chip.pendente{background:#ff5a4a26;color:#ff8a7a}.tf.pendente{border-color:#ff5a4a88;box-shadow:inset 3px 0 0 #ff5a4a}.tf.pendente .ico{background:#ff5a4a1a;color:#ff8a7a}
+.guia{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13.5px;font-weight:700;color:#7dd3fc;text-decoration:none}.guia:hover{text-decoration:underline}
 .hist{grid-column:2/-1;margin-top:4px}
 .hist summary{cursor:pointer;font-size:13.5px;color:#a1a5aa;font-weight:600}
 .hist summary:hover{color:var(--ink)}
@@ -123,7 +124,7 @@ main.wrap{max-width:1000px;padding-block:24px 60px;display:grid;gap:18px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=11"></script>
-<script src="/assets/manutencao.js?v=2"></script>
+<script src="/assets/manutencao.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id),C=()=>window.FilowConta,M=window.FilowManut;
@@ -161,7 +162,8 @@ function card(a,ri){const {t,K,st,prox,falta,naoFeitos,semResp,est,ponto}=a;cons
  const acoes=st==='pendente'?`<button class="b1 feito" type="button" data-fiz="${t.id}">Fiz</button>${a.atual==='n'?'':`<button class="b2 feito" type="button" data-nfiz="${t.id}">Não fiz</button>`}`:st==='breve'&&!a.adiant?`<button class="b2 feito" type="button" data-adi="${t.id}">Já fiz este</button>`:'';
  let hist='';if(K>=1){const pts=[];for(let k=1;k<=K;k++){const e=est(k),trav=k<=num(rt.base)&&!(rt.c&&rt.c[k]);pts.push(`<button type="button" class="pt ${e==='f'?'f':e==='n'?'n':'q'}" data-pt="${t.id}:${k}" title="${fh(k*t.h)} h: ${e==='f'?'feito':e==='n'?'não feito':'sem resposta'} (toque para mudar)">${fh(k*t.h)} h ${e==='f'?'✓':e==='n'?'✗':'?'}</button>`)}
   hist=`<details class="hist" data-h="${t.id}"${abertos.has(t.id)||(semResp.length&&ri.resp==='nao')?' open':''}><summary>Histórico: ${K} ${K>1?'pontos':'ponto'} até agora</summary><p class="leg">✓ feito · ✗ não feito · ? sem resposta. Toque em um ponto para mudar.</p><div class="pts">${pts.join('')}</div><div class="lote"><button class="b2" type="button" data-todos="${t.id}:f">Marcar todos como feitos</button><button class="b2" type="button" data-todos="${t.id}:n">Marcar todos como não feitos</button></div></details>`}
- return `<div class="tf ${st}"><span class="ico">${svg(t.i)}</span><div><b>${esc(t.n)}</b><p>${esc(t.d)}</p><div class="meta">${chip}<span>a cada ${fh(t.h)} h</span>${info}${extra}</div></div><div class="acoes">${acoes}</div>${hist}</div>`}
+ const gd=M.guia(imps.find(i=>i.id===sel).nome,t.id);
+ return `<div class="tf ${st}"><span class="ico">${svg(t.i)}</span><div><b>${esc(t.n)}</b><p>${esc(t.d)}</p><a class="guia" href="${esc(gd.url)}" target="_blank" rel="noopener">${esc(gd.rot)} <span aria-hidden="true">↗</span></a><div class="meta">${chip}<span>a cada ${fh(t.h)} h</span>${info}${extra}</div></div><div class="acoes">${acoes}</div>${hist}</div>`}
 
 async function carregar(){
  const c=C();$('carregando').hidden=false;$('app').hidden=true;$('vazio').hidden=true;

@@ -62,7 +62,42 @@ function resumo(imps,reg){const out=[];for(const imp of imps||[]){const H=num(im
  const itens=ts.map(t=>avalia(t,H,ri.t[t.id],ri.resp)).filter(a=>a.pend);if(itens.length)out.push({imp,pergunta:false,itens})}
  return out}
 
-window.FilowManut={perfil,tarefas,normaliza,avalia,precisaPergunta,resumo,num};
+
+/* ---- guias oficiais de cada fabricante (link "Como fazer") ---- */
+const BW='https://wiki.bambulab.com/en/';
+function guia(nome,id){const n=String(nome||'').toLowerCase();let fab='',g='',T={};
+ if(/bambu|\b(x1|p1s|p1p|p2s|a1|h2d|h2s|h2c|x2d|a2l)\b/.test(n)){fab='Bambu Lab';
+  const x1=/\bx1/.test(n),p1=/\bp1[sp]\b/.test(n),p2=/\bp2s\b/.test(n),am=/a1 ?mini/.test(n),a1=!am&&/\ba1\b/.test(n),h2d=/\bh2d\b/.test(n),h2s=/\bh2s\b/.test(n),h2c=/\bh2c\b/.test(n),x2d=/\bx2d\b/.test(n);
+  g=BW+(x1?'x1/maintenance/basic-maintenance':p1?'p1/maintenance/p1p-maintenance':p2?'p2s/maintenance/period-maintenance':am?'a1-mini/maintenance/period-maintenance':a1?'a1/maintenance/basic-maintenance':h2d?'h2/maintenance/period-maintenance':h2s?'h2s/maintenance/period-maintenance':h2c?'h2c/maintenance/period-maintenance':x2d?'x2d/maintenance/periodic-maintenance':'general/maintenance');
+  const xp=x1||p1||p2,h2=h2d||h2c;
+  T={mesa:BW+'filament-acc/acc/pei-plate-clean-guide',mesatroca:BW+'filament-acc/acc/plates',carbono:BW+'general/carbon-rods-clearance',fusoz:BW+'general/lead-screws-lubrication',
+   ptfe:BW+'filament-acc/acc/replacing-the-pneumatic-connector',multicor:BW+'ams/maintenance/basic-maintenance',
+   correias:xp?BW+'x1/maintenance/belt-tension':a1?BW+'a1/maintenance/belt_tension':am?BW+'A1-mini/maintenance/belt_tension':h2s?BW+'h2s/maintenance/belt-tension':'',
+   coldpull:x1?BW+'x1/maintenance/what-is-cold-pull-and-how-to-perform-it':p1||p2?BW+'p1/manual/p1s-cold-pull':h2?BW+'h2/maintenance/nozzl-cold-pull-maintenance-and-cleaning':h2s?BW+'h2s/maintenance/nozzle-cold-pull-maintenance-and-cleaning':BW+'knowledge-sharing/how_to_avoid_nozzle_clogs',
+   bicofora:xp?BW+'x1/troubleshooting/nozzle-clog':h2?BW+'h2/troubleshooting/unclogging':'',
+   extrusora:xp?BW+'p1/maintenance/extruder-cleaning-guide':'',wiper:xp?BW+'x1/maintenance/replace-nozzle-wiper':'',filtro:x1||p1?BW+'x1/maintenance/replace-carbon-filter':'',
+   bico:xp?BW+'x1/maintenance/replace-hotend':a1?BW+'a1/maintenance/replace-hotend':h2?BW+'h2/maintenance/replace-hotend':''}}
+ else if(/flashforge|ad5x|creator|adventurer/.test(n)){fab='Flashforge';const FF='https://wiki.flashforge.com/en/';
+  if(/creator/.test(n)){const C=FF+'creator-series/creator-5-series/';g=C+'maintenance/clean-and-lubricate-the-x-axis-linear-shaft';T={coldpull:C+'maintenance/nozzle-cold-pull-cleaning',guias:C+'maintenance/clean-and-lubricate-the-x-axis-linear-shaft',mesa:C+'manual/printing-on-the-build-plate',mesatroca:C+'manual/printing-on-the-build-plate'}}
+  else if(/ad5x/.test(n)){g=FF+'ad5x/maintenance';T={mesa:FF+'ad5x/manual/printing_on_the_build_plate',mesatroca:FF+'ad5x/manual/printing_on_the_build_plate'}}
+  else{g=FF+'adventurer-series/maintenance';T={guias:FF+'adventurer-series/maintenance/linear_guide_Maintenance_for_AD5M_Series'}}}
+ else if(/creality|\bk1|\bk2|ender|sparkx|\bhi\b/.test(n)){fab='Creality';const CR='https://wiki.creality.com/en/';
+  if(/k2 ?plus/.test(n)){g=CR+'k2-flagship-series/k2-plus/maintenance-tips';T={guias:CR+'k2-flagship-series/k2-plus/clean-x-axis-guide-rail'}}
+  else if(/k2 ?pro/.test(n)){g=CR+'k2-flagship-series/k2/maintenance-tips';T={guias:CR+'k2-flagship-series/k2-pro/motion-mechanism-lubrication',fusoz:CR+'k2-flagship-series/k2-pro/motion-mechanism-lubrication'}}
+  else if(/\bk2\b/.test(n))g=CR+'k2-flagship-series/k2/maintenance-tips';
+  else if(/k1c/.test(n))g=CR+'k1-flagship-series/k1c/maintenance-tips';
+  else if(/\bk1\b/.test(n))g=CR+'k1-flagship-series/k1/maintenance';
+  else g='https://wiki.creality.com/en/home'}
+ else if(/anycubic|kobra/.test(n)){fab='Anycubic';const AC='https://wiki.anycubic.com/en/fdm-3d-printer/';
+  g=/kobra ?4/.test(n)?AC+'kobra-4/maintenance-recommendations':/kobra ?s1 ?max/.test(n)?AC+'kobra-s1-max-combo/maintenance-recommendations':/kobra ?s1/.test(n)?AC+'kobra-s1-combo/maintenance-recommendations':/kobra ?3/.test(n)?AC+'kobra-3-combo/maintenance-recommendations':'https://wiki.anycubic.com/en/home'}
+ else if(/elegoo|centauri/.test(n)){fab='Elegoo';g=/carbon ?2|centauri ?2/.test(n)?'https://wiki.elegoo.com/en/centauri-carbon-2-combo':'https://wiki.elegoo.com/en/Centauri-carbon'}
+ else if(/snapmaker|\bu1\b/.test(n)){fab='Snapmaker';const SM='https://wiki.snapmaker.com/en/snapmaker_u1';g=SM+'/troubleshooting/Core_Components_Maintenance_Guide';T={mesa:SM+'/PEI_steel_sheet_cleaning',mesatroca:SM+'/PEI_steel_sheet_cleaning',correias:SM,coldpull:SM,extrusora:SM}}
+ else if(/qidi|q1 ?pro|\bq2|x-plus|x-max|plus ?[45]|max ?4/.test(n)){fab='Qidi';const QD='https://wiki.qidi3d.com/en/';
+  g=/x-plus ?4|plus ?4/.test(n)?QD+'X-Plus4/Manual/Maintenance-Manual':/\bq2/.test(n)?QD+'Q2/Maintenance-Manual':/q1/.test(n)?QD+'Q1-Pro':QD+'home';T={mesa:QD+'Memo/build-plate-clean-guide',mesatroca:QD+'Memo/build-plate-clean-guide'}}
+ if(!fab)return {url:'https://help.prusa3d.com/article/regular-printer-maintenance-mk3-5-s_727198',rot:'Guia geral de manutenção (Prusa)'};
+ const u=T[id]||g;return {url:u,rot:T[id]?`Como fazer: guia oficial ${fab}`:`Guia de manutenção ${fab}`}}
+
+window.FilowManut={perfil,tarefas,normaliza,avalia,precisaPergunta,resumo,num,guia};
 
 /* ---- alerta fixo em todas as páginas ---- */
 const naPagina=/^\/manutencao\/?/.test(location.pathname);

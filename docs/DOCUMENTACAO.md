@@ -257,6 +257,12 @@
   - bico 1.000 h; wiper 300 h; filtro de carvão 700 h; multicor e sílica 300 h;
   - placa 2.000 h; correias 4.000 h.
   - Base: wikis da Bambu Lab, guias da Prusa e da Qidi e prática de oficina.
+- **Links "Como fazer":**
+  - cada tarefa tem um link para o guia **oficial do fabricante**, escolhido pela função `guia(nomeImpressora, idTarefa)` em `assets/manutencao.js`;
+  - para a Bambu Lab há guia por tarefa: limpeza da placa, hastes de carbono, correias, cold pull, fuso Z, extrusora, wiper, filtro, PTFE, AMS e troca de hotend;
+  - para as outras marcas (Flashforge, Creality, Anycubic, Elegoo, Snapmaker, Qidi), aponta para a página de manutenção do modelo e, quando existe, para o guia específico;
+  - sem fabricante reconhecido (por exemplo, WonderMaker), usa o guia geral da Prusa;
+  - os links foram conferidos em 08/12/2026; se um fabricante mudar o endereço, ajuste em `guia()`.
 - **Atualizar horas:** grava `usadas` na impressora dentro de `dados_usuario.impressoras`.
 
 ### 5.7 Configurações (`configuracoes/index.html`)

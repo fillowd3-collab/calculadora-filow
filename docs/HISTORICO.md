@@ -7,6 +7,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, tarde
 
+- **Manutenção: link "Como fazer" em cada tarefa.** Cada tarefa leva ao guia oficial do fabricante da impressora (Bambu Lab por tarefa; Flashforge, Creality, Anycubic, Elegoo, Snapmaker e Qidi por modelo).
 - **Manutenção com pontos fixos e alerta.**
   - Cada tarefa vence em múltiplos do intervalo (50 h, 100 h…).
   - Revisão inicial para impressoras com muitas horas: "fiz todas" faz o site avisar só das próximas; "não" mostra cada ponto passado para marcar feito ou não feito.
