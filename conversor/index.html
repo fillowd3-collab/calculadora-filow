@@ -110,6 +110,27 @@ main{padding:26px 0 60px}
 </style>
 <style>
 .dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cat3{display:grid;gap:10px;margin-bottom:14px}
+.marca{border:1px solid #1d2023;border-radius:14px;background:#101113;overflow:hidden}
+.marca>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;cursor:pointer;font-weight:700;font-size:16px}
+.marca>summary::-webkit-details-marker{display:none}
+.marca>summary:hover{background:#141518}
+.marca .pt{width:10px;height:10px;border-radius:50%;flex:none}
+.marca .qt{font-weight:500;font-size:14px;color:var(--mute)}
+.marca .sel{font-size:12.5px;font-weight:700;color:var(--g);margin-left:6px}
+.marca .chev{margin-left:auto;width:16px;height:16px;color:var(--mute);transition:transform .2s;flex:none}
+.marca[open] .chev{transform:rotate(180deg)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:4px 14px 14px}
+.mod{display:grid;gap:2px;text-align:left;background:#0c0d0f;border:1px solid #23262a;border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:62px}
+.mod:hover{border-color:color-mix(in srgb,var(--c) 55%,#23262a)}
+.mod[aria-pressed=true]{border-color:var(--g);background:#0f1f18;box-shadow:inset 0 0 0 1px var(--g)}
+.mod b{font-size:15px}.mod small{font-size:12.5px;color:var(--mute)}
+.mod:disabled{opacity:.45;cursor:not-allowed}
+.mod.carrega{opacity:.6}
+.avanc{margin-top:6px;border-top:1px solid #1d2023;padding-top:12px}
+.avanc>summary{cursor:pointer;color:var(--mute);font-size:14.5px;font-weight:600}
+.avanc>summary:hover{color:var(--ink)}
+.avanc .drop{padding:22px 16px}
 .dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px}
 .dc2{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#121416;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:70px;color:var(--ink);font:inherit;cursor:pointer}
 .dc2:hover{border-color:#3c4a42}
@@ -149,16 +170,19 @@ main{padding:26px 0 60px}
 </div></section>
 
 <section class="passo off" id="p2"><span class="num">2</span><div>
- <h2>Impressora de destino</h2>
+ <h2>Impressora de destino<small>toque na marca e escolha o modelo</small></h2>
  <div class="caixa">
-  <p class="sub">SUAS IMPRESSORAS SALVAS <span>· escolha uma, ou adicione outra logo abaixo</span></p>
-  <div id="salvas"></div>
-  <p class="sub">ADICIONAR IMPRESSORA <span>· feito uma vez só para cada impressora</span></p>
-  <label class="drop" id="drop2"><input type="file" id="arq2" accept=".3mf" hidden>
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6v4l-3 3-3-3z"/><path d="M5 20h14"/></svg>
-   <b>Envie um projeto modelo da impressora de destino</b>
-   <span>No fatiador, escolha a impressora de destino (com o bico certo), crie um projeto novo, salve (Arquivo → Salvar projeto) e envie aqui. Pode ser um projeto vazio ou com qualquer peça. A impressora fica guardada neste navegador para as próximas vezes.</span>
-  </label>
+  <div id="salvasBox" hidden><p class="sub">SUAS IMPRESSORAS SALVAS</p><div id="salvas"></div></div>
+  <p class="sub">CATÁLOGO DE MODELOS <span>· perfis oficiais do Bambu Studio e do OrcaSlicer, bico 0,4 mm</span></p>
+  <div class="cat3" id="cat3"></div>
+  <p class="aviso erro" id="erroCat" hidden></p>
+  <details class="avanc"><summary>Minha impressora não está na lista, ou uso outro bico</summary>
+   <p class="obs" style="text-align:left;margin:8px 0 12px">Envie um projeto modelo da impressora de destino: no fatiador, escolha a impressora (com o bico certo), crie um projeto novo, salve (Arquivo → Salvar projeto) e envie aqui. Ela fica salva neste navegador.</p>
+   <label class="drop" id="drop2"><input type="file" id="arq2" accept=".3mf" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6v4l-3 3-3-3z"/><path d="M5 20h14"/></svg>
+    <b>Enviar projeto modelo da impressora</b>
+   </label>
+  </details>
   <p class="aviso erro" id="erro2" hidden></p>
  </div>
 </div></section>
@@ -234,14 +258,43 @@ function salvarDestino(cfg,app){
  const d={id:Date.now().toString(36),nome:nomeImp(cfg),app,bico:bico(cfg),extr:extr(cfg),mesa:mesa(cfg),altura:um(cfg.printable_height),maq};
  destinos=destinos.filter(x=>x.nome!==d.nome);destinos.unshift(d);
  if(!store.set('filow_destinos',destinos))$('erro2').hidden=false,$('erro2').textContent='Não foi possível guardar a impressora neste navegador, mas ela vale para esta conversão.';
- escolhido=d.id;
+ escolhido=d.id;catSlug=null;catDest=null;
 }
+
+const CATALOGO=[["Bambu Lab","#22c55e",["A1","A1 mini","A2L","P1S","P2S","X1 Carbon","X2D","H2S","H2D","H2C"]],["WonderMaker","#f97316",["ZR Ultra S","ZR Ultra","ZR"]],["Flashforge","#3b82f6",["Creator 5 Pro","Creator 5","AD5X","Adventurer 5M"]],["Anycubic","#eab308",["Kobra 3","Kobra 3 V2","Kobra 3 Max","Kobra 3 Max V2","Kobra 4","Kobra X","Kobra S1","Kobra S1 Max"]],["Creality","#e11d48",["Hi","K1","K1C","K2","K2 Pro","K2 Plus","SPARKX i7","Ender-3","Ender-3 S1","Ender-3 V3","Ender-3 V3 SE","Ender-3 V3 KE","Ender-3 V4"]],["Elegoo","#14b8a6",["Centauri","Centauri 2","Centauri Carbon","Centauri Carbon 2"]],["Snapmaker","#a855f7",["U1"]],["Qidi","#ec4899",["Q1 Pro","Q2","Q2C","X-Plus 4","X-Max 4","X-Plus 5"]]];
+const slugOf=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let INDICE={},catDest=null,catSlug=null;
+const abertas=new Set();
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function renderCat(){
+ const el=$('cat3');if(!el)return;
+ el.querySelectorAll('details.marca').forEach(d=>{d.open?abertas.add(d.dataset.m):abertas.delete(d.dataset.m)});
+ el.innerHTML=CATALOGO.map(([marca,cor,ms])=>{const sel=ms.find(m=>slugOf(marca+' '+m)===catSlug);
+  return `<details class="marca" data-m="${esc(marca)}" style="--c:${cor}"${sel||abertas.has(marca)?' open':''}><summary><span class="pt" style="background:${cor}"></span>${esc(marca)} <span class="qt">${ms.length} ${ms.length>1?'impressoras':'impressora'}</span>${sel?`<span class="sel">✓ ${esc(sel)}</span>`:''}${CHEV}</summary><div class="mods">${ms.map(m=>{const sl=slugOf(marca+' '+m),i=INDICE[sl]||{},tem=i.bs||i.orca;
+   return `<button type="button" class="mod" data-s="${sl}" data-n="${esc(marca+' '+m)}" aria-pressed="${sl===catSlug}"${tem?'':' disabled'}><b>${esc(m)}</b><small>${tem?(i.m?`mesa ${i.m[0]}×${i.m[1]} mm`:'')+(i.b>1?` · ${i.b} bicos`:''):'sem perfil nos fatiadores'}</small></button>`}).join('')}</div></details>`}).join('');
+}
+fetch('/assets/perfis/indice.json?v=1').then(r=>r.json()).then(j=>{INDICE=j;renderCat()}).catch(()=>{renderCat();$('erroCat').hidden=false;$('erroCat').textContent='Não foi possível carregar o catálogo. Verifique a internet e recarregue a página.'});
+const ehBambu=a=>/bambu/i.test(String(a||''));
+async function escolherCat(sl,nome){
+ const i=INDICE[sl]||{};const ordem=ehBambu(O&&O.app)?['bs','orca']:['orca','bs'];const rep=ordem.find(r=>i[r]);if(!rep)return;
+ $('erroCat').hidden=true;const btn=document.querySelector(`.mod[data-s="${sl}"]`);if(btn)btn.classList.add('carrega');
+ try{const p=await fetch(`/assets/perfis/${rep}/${sl}.json?v=1`).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const maq={};for(const [k,v] of Object.entries(p))if(k!=='inherits_sistema'&&!NAO(k))maq[k]=v;
+  maq.__perfil_sistema=i[rep];
+  catDest={id:'cat:'+sl,nome:nome||i[rep],app:rep==='bs'?'BambuStudio':'OrcaSlicer',bico:bico(p),extr:extr(p),mesa:mesa(p),altura:um(p.printable_height),maq,rep};
+  catSlug=sl;escolhido=catDest.id;$('okMsg').textContent='';render();
+  if(O)$('p3').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){$('erroCat').hidden=false;$('erroCat').textContent='Não foi possível carregar o perfil dessa impressora. Tente de novo.'}
+ if(btn)btn.classList.remove('carrega');
+}
+$('cat3').addEventListener('click',e=>{const b=e.target.closest('.mod');if(!b||b.disabled)return;if(catDest&&catSlug===b.dataset.s&&escolhido===catDest.id){catSlug=null;catDest=null;escolhido=null;render();return}escolherCat(b.dataset.s,b.dataset.n)});
+const destAtual=()=>escolhido&&String(escolhido).startsWith('cat:')?catDest:destinos.find(x=>x.id===escolhido);
 function renderSalvas(){
- $('salvas').innerHTML=destinos.length?`<div class="dest">${destinos.map(d=>`<button type="button" class="dc2" data-d="${esc(d.id)}" aria-pressed="${d.id===escolhido}">${IMP}<span><b>${esc(d.nome)}</b><small>bico ${mm(d.bico)} mm${d.extr>1?' · '+d.extr+' bicos':''}${d.mesa?` · mesa ${Math.round(d.mesa.w)}×${Math.round(d.mesa.h)} mm`:''}</small></span><span class="rm" role="button" tabindex="0" data-rm="${esc(d.id)}" aria-label="Remover ${esc(d.nome)}" title="Remover">×</span></button>`).join('')}</div>`:'<div class="vazio2">Nenhuma impressora salva ainda. Envie um projeto modelo da impressora de destino logo abaixo.</div>';
+ $('salvas').innerHTML=destinos.length?`<div class="dest">${destinos.map(d=>`<button type="button" class="dc2" data-d="${esc(d.id)}" aria-pressed="${d.id===escolhido}">${IMP}<span><b>${esc(d.nome)}</b><small>bico ${mm(d.bico)} mm${d.extr>1?' · '+d.extr+' bicos':''}${d.mesa?` · mesa ${Math.round(d.mesa.w)}×${Math.round(d.mesa.h)} mm`:''}</small></span><span class="rm" role="button" tabindex="0" data-rm="${esc(d.id)}" aria-label="Remover ${esc(d.nome)}" title="Remover">×</span></button>`).join('')}</div>`:'';$('salvasBox').hidden=!destinos.length;
 }
 function render(){
- renderSalvas();
- const d=destinos.find(x=>x.id===escolhido);
+ renderSalvas();renderCat();
+ const d=destAtual();
  $('p2').classList.toggle('off',!O);$('p3').classList.toggle('off',!(O&&d));$('p4').classList.toggle('off',!(O&&d));
  const al=[];
  if(O&&d){
@@ -265,7 +318,7 @@ async function abrir1(file){
  const info=$('info1');info.hidden=false;info.innerHTML='<p class="aviso" style="color:var(--mute)">Lendo o projeto…</p>';O=null;$('okMsg').textContent='';render();
  try{O=await lerProjeto(file);const c=O.cfg,m=mesa(c);
   info.innerHTML=`<div class="arq"><b>${esc(file.name)}</b><button type="button" class="btn2" data-trocar="1">Trocar arquivo</button></div><div class="res"><div><small>Impressora atual</small><b>${esc(nomeImp(c))}</b></div><div><small>Bico</small><b>${mm(bico(c))} mm</b></div><div><small>Mesa</small><b>${m?Math.round(m.w)+'×'+Math.round(m.h)+' mm':'—'}</b></div><div><small>Placas</small><b>${O.placas}</b></div><div><small>Perfil de impressão</small><b>${esc(c.print_settings_id||'—')}</b></div><div><small>Fatiador</small><b>${esc(O.app?O.app.split('-')[0]:'Bambu / Orca')}</b></div></div>`;
-  render();$('p2').scrollIntoView({behavior:'smooth',block:'start'});
+  render();if(catSlug)escolherCat(catSlug,catDest&&catDest.nome);$('p2').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(err){O=null;info.innerHTML=`<p class="aviso erro">${esc(err&&err.message&&!/^(naozip|cd|metodo)$/.test(err.message)?err.message:'Não foi possível ler este arquivo. Verifique se é um projeto .3mf salvo no fatiador.')}</p>`;render()}
 }
 async function abrir2(file){
@@ -278,20 +331,23 @@ function soltar(dropId,inpId,fn){const d=$(dropId);$(inpId).addEventListener('ch
 soltar('drop1','arq1',abrir1);soltar('drop2','arq2',abrir2);
 $('info1').addEventListener('click',e=>{if(e.target.dataset.trocar)$('arq1').click()});
 $('salvas').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){e.stopPropagation();destinos=destinos.filter(x=>x.id!==rm.dataset.rm);store.set('filow_destinos',destinos);if(escolhido===rm.dataset.rm)escolhido=null;render();return}
- const b=e.target.closest('.dc2');if(b){escolhido=escolhido===b.dataset.d?null:b.dataset.d;$('okMsg').textContent='';render()}});
+ const b=e.target.closest('.dc2');if(b){catSlug=null;catDest=null;escolhido=escolhido===b.dataset.d?null:b.dataset.d;$('okMsg').textContent='';render()}});
 $('salvas').addEventListener('keydown',e=>{const rm=e.target.closest('[data-rm]');if(rm&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rm.click()}});
 
 /* ---- conversão ---- */
 function ajustaTamanho(v,n){if(!Array.isArray(v))return v;if(v.length===n)return v;if(v.length>n)return v.slice(0,n);return v.concat(Array(n-v.length).fill(v[v.length-1]))}
 $('baixar').addEventListener('click',async()=>{
- const d=destinos.find(x=>x.id===escolhido);if(!O||!d)return;
+ const d=destAtual();if(!O||!d)return;
  const b=$('baixar');b.disabled=true;b.textContent='Convertendo…';$('okMsg').textContent='';
  try{
   const src=O.cfg,eo=extr(src),ed=d.extr,cfg={};
   for(const [k,v] of Object.entries(src)){if(maquina(k))continue;cfg[k]=(Array.isArray(v)&&eo!==ed&&v.length===eo&&!/^filament_/.test(k))?ajustaTamanho(v,ed):v}
   for(const [k,v] of Object.entries(d.maq)){if(!k.startsWith('__'))cfg[k]=v}
   if(Array.isArray(cfg.filament_map)&&ed===1)cfg.filament_map=cfg.filament_map.map(()=> '1');
-  if(Array.isArray(src.inherits_group)&&Array.isArray(d.maq.__inherits_group)){const g=src.inherits_group.slice();g[g.length-1]=d.maq.__inherits_group[d.maq.__inherits_group.length-1];cfg.inherits_group=g}
+  if(d.maq.__perfil_sistema){if(Array.isArray(src.inherits_group)&&src.inherits_group.length){const g=src.inherits_group.slice();g[g.length-1]=d.maq.__perfil_sistema;cfg.inherits_group=g}
+   if(Array.isArray(src.different_settings_to_system)&&src.different_settings_to_system.length){const g=src.different_settings_to_system.slice();g[g.length-1]='';cfg.different_settings_to_system=g}
+   cfg.printer_settings_id=d.maq.__perfil_sistema;}
+  else if(Array.isArray(src.inherits_group)&&Array.isArray(d.maq.__inherits_group)){const g=src.inherits_group.slice();g[g.length-1]=d.maq.__inherits_group[d.maq.__inherits_group.length-1];cfg.inherits_group=g}
   if(Array.isArray(src.different_settings_to_system)&&Array.isArray(d.maq.__different_settings_to_system)){const g=src.different_settings_to_system.slice();g[g.length-1]=d.maq.__different_settings_to_system[d.maq.__different_settings_to_system.length-1];cfg.different_settings_to_system=g}
   if(Array.isArray(cfg.flush_volumes_matrix)&&eo!==ed){const n=[].concat(src.filament_colour||[]).length||1,bloco=cfg.flush_volumes_matrix.slice(0,n*n);cfg.flush_volumes_matrix=Array.from({length:ed},()=>bloco).flat()}
   const ajustes=[];
