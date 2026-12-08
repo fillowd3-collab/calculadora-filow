@@ -37,3 +37,6 @@ dialog.dc::backdrop{background:rgba(0,0,0,.6)}
 .dc .gbtn svg{width:20px;height:20px;flex:none}
 .dc .gnota{margin:0;font-size:12.5px;color:var(--mute);text-align:center}.dc .gnota a{color:var(--co)}
 .dc .ou{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin-top:4px}.dc .ou::before,.dc .ou::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.dc .gsi{display:flex;justify-content:center;min-height:44px;color-scheme:light}
+.dc .gsi iframe{color-scheme:light}
