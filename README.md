@@ -1,4 +1,8 @@
-# Calculadora de Impressão 3D
+# Ferramentas Filow
+
+Ferramentas gratuitas para quem imprime em 3D. A página inicial lista as ferramentas; a calculadora fica em `/calculadora/`.
+
+## Calculadora de preço
 
 Calculadora gratuita para descobrir quanto cobrar por peças impressas em 3D.
 
