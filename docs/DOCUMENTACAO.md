@@ -21,7 +21,7 @@
 **Ferramentas no ar:**
 
 1. **Minha oficina** (só com conta): Minhas impressoras, Meus filamentos, Manutenção.
-2. **Precificação:** Calculadora de preço e Arquivo fatiado (modo avançado da calculadora).
+2. **Precificação:** Calculadora de preço (o modo "Avançado: arquivo fatiado" fica dentro dela). Novos itens desse grupo entram no fim da lista.
 3. **Ferramentas 3D:** Otimizador de projetos 3MF e Conversor de 3MF.
 4. **Utilidades:** Conversor de medidas e Combinação de cores, ambos "em breve" (ainda não existem).
 5. **Configurações:** perfil com foto, conta, preferências, plano e pagamento, dados (LGPD).

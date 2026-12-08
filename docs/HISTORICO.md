@@ -7,6 +7,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, tarde
 
+- **Precificação com um item só.** Saiu o item "Arquivo fatiado" do menu, porque era a mesma calculadora; o modo avançado continua dentro dela. O grupo fica pronto para receber novos itens no fim.
 - **Documentação.**
   - Criada a pasta `docs/`, com esta documentação técnica e o histórico.
   - Os SQL do banco foram para `supabase/` e o script de perfis para `ferramentas/`.

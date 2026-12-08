@@ -10,8 +10,8 @@ const CATS=[
   {n:'Meus filamentos',d:'Preço por kg de cada carretel',h:'/calculadora/#filamentos',i:'spool',cor:'#f59e0b',conta:1},
   {n:'Manutenção',d:'O que limpar, lubrificar, regular ou trocar pelas horas de uso',h:'/manutencao/',i:'manut',cor:'#38bdf8',conta:1,novo:1}]},
  {id:'impressao',n:'Precificação',c:'#00e485',i:'tag',t:[
-  {n:'Calculadora de preço',d:'Custo, tempo e lucro de cada peça',h:'/calculadora/#calculadora',i:'calc',cor:'#00b86b'},
-  {n:'Arquivo fatiado',d:'Mande o .gcode ou .3mf e calcule na hora',h:'/calculadora/#avancado',i:'file',cor:'#0ea5e9'}]},
+  {n:'Calculadora de preço',d:'Custo, tempo e lucro de cada peça, à mão ou pelo arquivo fatiado (.gcode/.3mf)',h:'/calculadora/#calculadora',i:'calc',cor:'#00b86b'}
+  /* novos itens de Precificação entram aqui, depois da calculadora */]},
  {id:'ferr3d',n:'Ferramentas 3D',c:'#fb7185',i:'tools',t:[
   {n:'Otimizador de projetos',d:'Ajuste o 3MF por tipo de peça e baixe pronto para fatiar',h:'/otimizador/',i:'opt',cor:'#f97316',novo:1},
   {n:'Conversor de 3MF',d:'Leve o projeto para outra impressora sem perder as configurações',h:'/conversor/',i:'swap',cor:'#e11d48',novo:1}]},
