@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Caixas · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Caixas com tampa e divisórias sob medida para imprimir em 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=13">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+<link rel="stylesheet" href="/assets/gerador.css?v=1">
+</head>
+<body>
+<script src="/assets/menu.js?v=14"></script>
+<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
+<header><div class="wrap"><h1>Gerador de Caixas</h1><p>Informe as medidas internas e baixe uma caixa sob medida, com tampa de encaixe e divisórias, pronta para fatiar.</p></div></header>
+<main class="gen"><div class="painel">
+<section class="bloco"><h2><span class="n">1</span>Medidas por dentro</h2>
+<div class="cps"><label class="cp"><span>Largura</span><div class="in"><input id="larg" type="number" min="10" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Profundidade</span><div class="in"><input id="prof" type="number" min="10" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura</span><div class="in"><input id="alt" type="number" min="5" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Cantos arredondados</span><div class="in"><input id="raio" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Parede</span><div class="in"><input id="parede" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Fundo</span><div class="in"><input id="fundo" type="number" min="0.6" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<p class="dica">Paredes de 1,6 a 2 mm são resistentes com bico 0,4 mm (4 a 5 linhas).</p></section>
+<section class="bloco"><h2><span class="n">2</span>Divisórias</h2>
+<div class="cps"><label class="cp"><span>Colunas</span><div class="in"><input id="dx" type="number" min="1" step="1" inputmode="decimal"><span class="u"></span></div></label><label class="cp"><span>Linhas</span><div class="in"><input id="dy" type="number" min="1" step="1" inputmode="decimal"><span class="u"></span></div></label><label class="cp"><span>Espessura</span><div class="in"><input id="ediv" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura das divisórias</span><div class="in"><input id="hdiv" type="number" min="10" step="5" inputmode="decimal"><span class="u">%</span></div></label></div></section>
+<section class="bloco"><h2><span class="n">3</span>Tampa e cores</h2>
+<div class="cp"><span>Tampa</span><div class="seg" data-k="tampa"><button type="button" data-v="encaixe">Tampa de encaixe</button><button type="button" data-v="nao">Sem tampa</button></div></div>
+<div class="cps" id="tampaCps" style="margin-top:12px"><label class="cp"><span>Folga do encaixe</span><div class="in"><input id="folga" type="number" min="0" step="0.05" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Espessura da tampa</span><div class="in"><input id="tt" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura do encaixe</span><div class="in"><input id="encaixe" type="number" min="1" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Cor da caixa</span><div class="in"><input id="cor1" type="color"></div></label><label class="cp"><span>Cor da tampa</span><div class="in"><input id="cor2" type="color"></div></label></div>
+<p class="dica">A tampa vem ao lado da caixa, já virada para imprimir sem suporte. Se ficar apertada, aumente a folga (0,3 a 0,4 mm costuma ser ideal).</p></section>
+</div><div class="vis3d"><div class="tela" id="tela"></div><div class="rod"><div class="med" id="med"></div><p class="aviso2" id="aviso" role="status"></p>
+<div class="bts"><button class="bx1" type="button" id="b3mf" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar 3MF (cores separadas)</button><button class="bx2" type="button" id="bstl" disabled>Baixar STL</button></div><p class="leg3d">Imprima a caixa com a abertura para cima e a tampa com o encaixe para cima.</p></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script src="/assets/lib/clipper.js?v=1"></script>
+<script src="/assets/zip3mf.js?v=5"></script>
+<script type="module" src="/assets/caixa3d.js?v=1"></script>
+</body>
+</html>

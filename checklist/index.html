@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist de Impressão 3D · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Checklist para imprimir em 3D sem erro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=13">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+<link rel="stylesheet" href="/assets/gerador.css?v=1">
+</head>
+<body>
+<script src="/assets/menu.js?v=14"></script>
+<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
+<header><div class="wrap"><h1>Checklist de Impressão 3D</h1><p>O passo a passo para conferir antes, durante e depois de cada impressão e evitar as falhas mais comuns.</p></div></header>
+<style>.abas3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.abas3 button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:12px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.abas3 button[aria-selected=true]{background:#00e485;color:#04110a;border-color:#00e485}
+.res4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.res4 div{background:#0c0d0f;border:1px solid #1d2023;border-radius:14px;padding:14px}.res4 small{display:block;color:#8c9096;font-size:13px}.res4 b{font-size:24px;font-weight:800}.res4 .dest b{color:var(--g)}
+.copiar{border:1px solid #2a2d31;background:none;color:#c9ccca;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}.copiar:hover{color:#fff}</style><style>.ck{display:grid;gap:8px}.ck label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#0c0d0f;border:1px solid #1d2023;cursor:pointer;font-size:15px;line-height:1.45}.ck label:hover{border-color:#2a2d31}.ck input{width:20px;height:20px;margin-top:1px;accent-color:#00e485;flex:none}.ck label:has(input:checked){border-color:#00e48555;background:#0d1a14}.ck label:has(input:checked) span{color:#8c9096;text-decoration:line-through}.ck small{display:block;color:#6e7378;font-size:13px;text-decoration:none!important;margin-top:2px}
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.prog .barra{flex:1;min-width:180px;height:10px;border-radius:99px;background:#1d2023;overflow:hidden}.prog .barra i{display:block;height:100%;background:#00e485;border-radius:99px;transition:width .2s}</style>
+<main class="gen um"><div class="painel"><section class="bloco"><div class="prog"><b id="pt">0 de 0</b><div class="barra"><i id="pb"></i></div><button type="button" class="bx2" id="zerar">Começar de novo</button></div><p class="dica">Fica salvo neste navegador. Use antes de cada impressão importante.</p></section><div id="grupos" style="display:grid;gap:16px"></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{const G=[['Antes de imprimir',[['Mesa limpa','Lave a placa com água e detergente ou passe álcool isopropílico. Nada de dedos na área de impressão.'],['Filamento seco','PETG, TPU e nylon absorvem umidade: estalos e fios indicam que precisa secar.'],['Filamento certo no fatiador','Tipo e marca do filamento iguais aos que estão na impressora.'],['Placa certa no fatiador','Textura, lisa ou de alta temperatura: a temperatura da mesa muda.'],['Bico certo no fatiador','0,4 mm, 0,2 mm… o diâmetro precisa bater com o instalado.'],['Peça bem apoiada','Maior face plana na mesa, suportes onde há balanço acima de 45°.'],['Brim ou aba para peças altas e finas','Evita que a peça descole ou tombe.'],['Carretel livre','Sem nós, sem enroscar no suporte, com filamento suficiente para a peça toda.']]],
+['Primeiros minutos',[['Primeira camada bem espalhada','Linhas levemente achatadas e coladas umas nas outras, sem falhas.'],['Nada descolando nos cantos','Se levantar, pare e limpe a mesa ou aumente a temperatura dela.'],['Sem barulho de engrenagem pulando','Estalos na extrusora indicam entupimento ou temperatura baixa.']]],
+['Depois de imprimir',[['Esperar a mesa esfriar','As peças soltam sozinhas com a mesa fria, sem forçar a placa.'],['Limpar restos da mesa e do bico','Deixa tudo pronto para a próxima.'],['Guardar o filamento','Em saco com sílica ou caixa seca, principalmente PETG e TPU.'],['Anotar as horas de impressão','Mantém a Manutenção em dia (Minha oficina → Manutenção).']]]];
+const $=id=>document.getElementById(id);let st={};try{st=JSON.parse(localStorage.getItem('filow_checklist')||'{}')}catch(e){}
+$('grupos').innerHTML=G.map(([t,it],gi)=>`<section class="bloco"><h2><span class="n">${gi+1}</span>${t}</h2><div class="ck">${it.map(([a,b],i)=>`<label><input type="checkbox" data-k="${gi}-${i}"${st[gi+'-'+i]?' checked':''}><span>${a}<small>${b}</small></span></label>`).join('')}</div></section>`).join('');
+function prog(){const c=[...document.querySelectorAll('[data-k]')],k=c.filter(x=>x.checked).length;$('pt').textContent=k+' de '+c.length+(k===c.length?' · tudo certo!':'');$('pb').style.width=(k/c.length*100)+'%'}
+document.addEventListener('change',e=>{if(!e.target.dataset.k)return;st[e.target.dataset.k]=e.target.checked;try{localStorage.setItem('filow_checklist',JSON.stringify(st))}catch(_){}prog()});
+$('zerar').addEventListener('click',()=>{st={};try{localStorage.removeItem('filow_checklist')}catch(_){}document.querySelectorAll('[data-k]').forEach(x=>x.checked=false);prog()});prog();}
+</script>
+</body>
+</html>

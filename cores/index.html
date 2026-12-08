@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinação de Cores · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Combine cores de filamento e misture tintas para peças 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=13">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+<link rel="stylesheet" href="/assets/gerador.css?v=1">
+</head>
+<body>
+<script src="/assets/menu.js?v=14"></script>
+<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
+<header><div class="wrap"><h1>Combinação de Cores</h1><p>Monte paletas que combinam para peças multicor, veja o filamento mais parecido com cada cor e simule misturas de tinta para pintar suas peças.</p></div></header>
+<style>.abas3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.abas3 button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:12px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.abas3 button[aria-selected=true]{background:#00e485;color:#04110a;border-color:#00e485}
+.res4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.res4 div{background:#0c0d0f;border:1px solid #1d2023;border-radius:14px;padding:14px}.res4 small{display:block;color:#8c9096;font-size:13px}.res4 b{font-size:24px;font-weight:800}.res4 .dest b{color:var(--g)}
+.copiar{border:1px solid #2a2d31;background:none;color:#c9ccca;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}.copiar:hover{color:#fff}</style><style>.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}.sw2{border-radius:14px;overflow:hidden;border:1px solid #1d2023;background:#0c0d0f}.sw2 i{display:block;height:84px}.sw2 div{padding:10px 12px;font-size:13px;display:grid;gap:2px}.sw2 b{font-size:14px}.sw2 span{color:#8c9096}
+.fils{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fils button{width:34px;height:34px;border-radius:50%;border:2px solid #2a2d31;cursor:pointer}.fils button:hover{transform:scale(1.1)}
+.mix{display:grid;gap:10px}.mixl{display:grid;grid-template-columns:56px minmax(0,1fr) 90px 40px;gap:10px;align-items:center}.mixl input[type=color]{width:56px;height:44px;border:0;background:none;cursor:pointer}.mixl .in{min-height:44px}.res5{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}.res5 i{width:120px;height:120px;border-radius:18px;border:1px solid #2a2d31}</style>
+<main class="gen um"><div class="painel">
+<div class="abas3" role="tablist"><button type="button" role="tab" data-a="comb" aria-selected="true">Combinar cores</button><button type="button" role="tab" data-a="mist" aria-selected="false">Misturador de tintas</button></div>
+<section class="bloco" data-p="comb"><h2>Escolha a cor principal</h2>
+<div class="cps"><label class="cp"><span>Cor principal</span><div class="in"><input type="color" id="cbase" value="#00e485"><span class="u" id="cnome"></span></div></label><div class="cp"><span>Tipo de combinação</span><div class="seg" id="harm"><button type="button" data-v="comp" aria-pressed="true">Complementar</button><button type="button" data-v="ana" aria-pressed="false">Análoga</button><button type="button" data-v="tri" aria-pressed="false">Tríade</button><button type="button" data-v="mono" aria-pressed="false">Tons da mesma cor</button><button type="button" data-v="neutro" aria-pressed="false">Com neutros</button></div></div></div>
+<p class="dica" style="margin-top:12px">Ou comece por uma cor comum de filamento:</p><div class="fils" id="fils"></div>
+<div class="sws" id="sws"></div><p class="dica">Cada cor mostra o filamento comum mais parecido. Cores na tela variam um pouco do filamento real.</p></section>
+<section class="bloco" data-p="mist" hidden><h2>Misture tintas e veja a cor final</h2><div class="mix" id="mix"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="bx2" id="madd">+ Adicionar tinta</button></div>
+<div class="res5"><i id="mres"></i><div><b style="font-size:20px" id="mhex"></b><p class="dica" id="mtxt" style="margin:4px 0 0"></p></div></div>
+<p class="dica">Simulação aproximada de mistura de tintas (subtrativa), como acrílica para pintar peças. Sempre teste uma amostra pequena antes.</p></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{const $=id=>document.getElementById(id);
+const FIL=[['Branco','#f4f4f2'],['Preto','#1d1d1f'],['Cinza','#8e9089'],['Prata','#a6a9aa'],['Vermelho','#c12e1f'],['Laranja','#ff6a13'],['Amarelo','#f4d53f'],['Verde','#00ae42'],['Verde menta','#a6e3c5'],['Azul','#0a2989'],['Azul céu','#56b7e6'],['Ciano','#0086d6'],['Roxo','#5e43b7'],['Lilás','#ae96d4'],['Rosa','#f55a74'],['Rosa claro','#f7c0d0'],['Marrom','#7d6556'],['Bege','#d3c5a3'],['Dourado','#e4bd68'],['Bronze','#847d48'],['Vinho','#6a1b29'],['Turquesa','#00b1b7'],['Verde oliva','#6f7a3d'],['Verde limão','#8ec641'],['Verde escuro','#1e5b3a'],['Azul marinho','#1b2a4a'],['Magenta','#c2338f'],['Pêssego','#f4a988'],['Areia','#e5d3b3'],['Verde neon Filow','#00e485']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),toH=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+function hsl(h){let[r,g,b]=hx(h).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=0,H=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,s,l]}
+function deHsl(H,s,l){H=((H%360)+360)%360;const k=n=>(n+H/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return toH([f(0),f(8),f(4)].map(v=>v*255))}
+function lab(h){const l=hx(h).map(v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92});let x=(l[0]*.4124+l[1]*.3576+l[2]*.1805)/.95047,y=l[0]*.2126+l[1]*.7152+l[2]*.0722,z=(l[0]*.0193+l[1]*.1192+l[2]*.9505)/1.08883;const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=f(x);y=f(y);z=f(z);return[116*y-16,500*(x-y),200*(y-z)]}
+const FL=FIL.map(([n,x])=>[n,lab(x)]);
+function perto(h){const c=lab(h);let m=null,d=1e9;for(const[n,q]of FL){const e=(c[0]-q[0])**2+(c[1]-q[1])**2+(c[2]-q[2])**2;if(e<d){d=e;m=n}}return m}
+let harm='comp';
+function comb(){const b=$('cbase').value,[H,S,L]=hsl(b);$('cnome').textContent=perto(b);let L2=[];
+ if(harm==='comp')L2=[b,deHsl(H+180,S,L),deHsl(H,S,Math.min(.92,L+.3)),deHsl(H+180,S,Math.max(.12,L-.2))];
+ if(harm==='ana')L2=[deHsl(H-30,S,L),b,deHsl(H+30,S,L),deHsl(H+60,S*.8,L)];
+ if(harm==='tri')L2=[b,deHsl(H+120,S,L),deHsl(H+240,S,L)];
+ if(harm==='mono')L2=[deHsl(H,S,Math.max(.1,L-.3)),deHsl(H,S,Math.max(.15,L-.15)),b,deHsl(H,S,Math.min(.9,L+.15)),deHsl(H,S,Math.min(.95,L+.3))];
+ if(harm==='neutro')L2=[b,'#1d1d1f','#f4f4f2','#8e9089'];
+ $('sws').innerHTML=L2.map(c=>`<div class="sw2"><i style="background:${c}"></i><div><b>${perto(c)}</b><span>${c.toUpperCase()}</span></div></div>`).join('')}
+$('fils').innerHTML=FIL.map(([n,c])=>`<button type="button" title="${n}" style="background:${c}" data-c="${c}"></button>`).join('');
+$('fils').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('cbase').value=b.dataset.c;comb()});
+$('cbase').addEventListener('input',comb);
+$('harm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;harm=b.dataset.v;$('harm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));comb()});
+document.querySelector('.abas3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.abas3 button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.a)});
+let tintas=[['#f4d53f',1],['#0a2989',1]];
+function rmix(){$('mix').innerHTML=tintas.map(([c,p],i)=>`<div class="mixl"><input type="color" value="${c}" data-i="${i}" data-k="c" aria-label="Cor da tinta ${i+1}"><span>${perto(c)}</span><label class="cp"><div class="in"><input type="number" min="0" step="1" value="${p}" data-i="${i}" data-k="p" aria-label="Partes"><span class="u">partes</span></div></label>${tintas.length>2?`<button type="button" class="copiar" data-rm="${i}" aria-label="Remover">×</button>`:'<span></span>'}</div>`).join('');calc()}
+/* mistura no espaço RYB (vermelho, amarelo, azul), como tinta: amarelo + azul = verde */
+function rgb2ryb([r,g,b]){const w=Math.min(r,g,b);r-=w;g-=w;b-=w;const mg=Math.max(r,g,b);let y=Math.min(r,g);r-=y;g-=y;if(b&&g){b/=2;g/=2}y+=g;b+=g;const my=Math.max(r,y,b);if(my){const n=mg/my;r*=n;y*=n;b*=n}return[r+w,y+w,b+w]}
+function ryb2rgb([r,y,b]){const w=Math.min(r,y,b);r-=w;y-=w;b-=w;const my=Math.max(r,y,b);let g=Math.min(y,b);y-=g;b-=g;if(b&&g){b*=2;g*=2}r+=y;g+=y;const mg=Math.max(r,g,b);if(mg){const n=my/mg;r*=n;g*=n;b*=n}return[r+w,g+w,b+w]}
+function calc(){const tot=tintas.reduce((s,[,p])=>s+(+p||0),0)||1;let acc=[0,0,0],esc=0;
+ for(const[c,p]of tintas){const w=(+p||0)/tot,q=rgb2ryb(hx(c)),k=hx(c);acc=acc.map((a,i)=>a+w*q[i]);esc+=w*(1-Math.max(...k)/255)}
+ let rgb=ryb2rgb(acc);const m=Math.max(...rgb)||1,alvo=255*(1-esc);rgb=rgb.map(v=>v*Math.min(1.6,alvo/m));
+ const res=toH(rgb);$('mres').style.background=res;$('mhex').textContent=res.toUpperCase();$('mtxt').textContent='Parecido com: '+perto(res)+' · '+tintas.map(([c,p])=>`${p} ${p==1?'parte':'partes'} de ${perto(c).toLowerCase()}`).join(' + ')}
+$('mix').addEventListener('input',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;if(e.target.dataset.k==='c'){tintas[i][0]=e.target.value;e.target.nextElementSibling.textContent=perto(e.target.value)}else tintas[i][1]=Math.max(0,+e.target.value||0);calc()});
+$('mix').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;tintas.splice(+b.dataset.rm,1);rmix()});
+$('madd').addEventListener('click',()=>{if(tintas.length<6){tintas.push(['#f4f4f2',1]);rmix()}});
+comb();rmix();}
+</script>
+</body>
+</html>

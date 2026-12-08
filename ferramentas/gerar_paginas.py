@@ -1,0 +1,204 @@
+"""Gera as páginas dos geradores 3D e utilidades a partir de um molde comum.
+Rodar: python3 ferramentas/gerar_paginas.py (na raiz do repositório)."""
+import re, os
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+base = open(os.path.join(RAIZ, 'manutencao/index.html'), encoding='utf-8').read()
+HEAD = base.split('<body>')[0]
+HEAD = re.sub(r'<style>\n\s*/\*.*?</style>\n', '', HEAD, flags=re.S) if False else HEAD
+def head(titulo, desc):
+    h = re.sub(r'<title>.*?</title>', f'<title>{titulo} · Ferramentas Filow</title>', HEAD)
+    h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">', h)
+    return h.replace('</head>', '<link rel="stylesheet" href="/assets/gerador.css?v=1">\n</head>')
+RODAPE = '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+'''
+CSSH = '''<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>'''
+def pagina(pasta, titulo, desc, sub, corpo, scripts, tipo=''):
+    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}>\n<script src="/assets/menu.js?v=14"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
+    os.makedirs(os.path.join(RAIZ, pasta), exist_ok=True)
+    open(os.path.join(RAIZ, pasta, 'index.html'), 'w', encoding='utf-8').write(html)
+
+DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>'
+def visor(nota):
+    return f'''<div class="vis3d"><div class="tela" id="tela"></div><div class="rod"><div class="med" id="med"></div><p class="aviso2" id="aviso" role="status"></p>
+<div class="bts"><button class="bx1" type="button" id="b3mf" disabled>{DL}Baixar 3MF (cores separadas)</button><button class="bx2" type="button" id="bstl" disabled>Baixar STL</button></div><p class="leg3d">{nota}</p></div></div>'''
+SC3D = '<script src="/assets/lib/clipper.js?v=1"></script>\n<script src="/assets/zip3mf.js?v=5"></script>\n'
+def cp(rot, inner, id_=None, hidden=False):
+    return f'<label class="cp"{" id=" + chr(34) + id_ + chr(34) if id_ else ""}{" hidden" if hidden else ""}><span>{rot}</span><div class="in">{inner}</div></label>'
+num = lambda i, u, mn=0, st='any': f'<input id="{i}" type="number" min="{mn}" step="{st}" inputmode="decimal"><span class="u">{u}</span>'
+def seg(k, ops): return f'<div class="seg" data-k="{k}">' + ''.join(f'<button type="button" data-v="{v}">{t}</button>' for v, t in ops) + '</div>'
+
+# ---------- Chaveiro / Letreiro ----------
+for tipo, pasta, titulo, sub in [
+  ('chaveiro', 'chaveiro', 'Gerador de Chaveiros', 'Escreva um nome ou palavra, escolha a fonte e baixe o chaveiro pronto para imprimir, com a argola e as letras em outra cor.'),
+  ('letreiro', 'letreiro', 'Gerador de Letreiros', 'Crie placas e letreiros com uma ou mais linhas de texto, para parede, porta ou balcão. Letras em relevo e em outra cor.')]:
+    argola = '' if tipo == 'letreiro' else f'<div class="cp"><span>Argola</span>{seg("argola", [("esq","Na esquerda"),("topo","No topo"),("nao","Sem argola")])}</div>'
+    furos = '' if tipo == 'chaveiro' else '<label class="tg2" id="furosCp"><input type="checkbox" id="furos"> Furos para pendurar na parede</label>'
+    corpo = f'''<main class="gen"><div class="painel">
+<section class="bloco"><h2><span class="n">1</span>Texto</h2><div class="cps" style="grid-template-columns:1fr">
+{cp("Texto (uma linha por linha do " + tipo + ")", '<textarea id="texto" rows="3" maxlength="80"></textarea>')}</div>
+<div class="cps" style="margin-top:12px">{cp("Fonte", '<select id="fonte"></select>')}{cp("Altura das letras", num("altura","mm",3))}{cp("Espaço entre letras", '<input id="esp" type="range" min="-5" max="30" step="1">')}</div>
+<div class="cp" style="margin-top:12px"><span>Alinhamento</span>{seg("alinhar", [("esq","Esquerda"),("centro","Centro"),("dir","Direita")])}</div></section>
+<section class="bloco"><h2><span class="n">2</span>Base</h2>
+<div class="cp"><span>Formato</span>{seg("formato", [("contorno","Contorno das letras"),("ret","Retângulo")])}</div>
+<div class="cps" style="margin-top:12px">{cp("Margem em volta", num("margem","mm",0.8))}{cp("Espessura da base", num("base","mm",1))}{cp("Cantos arredondados", num("raio","mm",0), "raioCp")}{cp("Diâmetro do furo", num("furo","mm",3), "furoCp")}</div>
+<div style="margin-top:12px;display:grid;gap:12px">{argola}{furos}</div></section>
+<section class="bloco"><h2><span class="n">3</span>Letras e cores</h2>
+<div class="cp"><span>Estilo das letras</span>{seg("modo", [("relevo","Em relevo"),("rente","Rente à base (2 cores)")])}</div>
+<div class="cps" style="margin-top:12px"><label class="cp" id="relevoCp"><span>Altura do relevo</span><div class="in">{num("relevo","mm",0.4)}</div></label>{cp("Cor da base", '<input id="cor1" type="color">')}{cp("Cor das letras", '<input id="cor2" type="color">')}</div>
+<p class="dica">As cores servem para a prévia. No 3MF a base e as letras vêm como peças separadas: no Bambu Studio ou Orca, escolha o filamento de cada uma. "Rente à base" deixa a superfície lisa, ótimo para troca de cor por camada.</p></section>
+</div>{visor("Arraste para girar, use a roda do mouse ou dois dedos para aproximar.")}</main>'''
+    pagina(pasta, titulo, f'Gerador de {tipo}s 3D personalizados para imprimir.', sub, corpo, SC3D + '<script type="module" src="/assets/texto3d.js?v=1"></script>\n', tipo)
+
+# ---------- QR Code ----------
+corpo = f'''<main class="gen"><div class="painel">
+<section class="bloco"><h2><span class="n">1</span>Conteúdo</h2>
+<div class="cp"><span>O QR code abre</span>{seg("tipo", [("link","Um link"),("zap","WhatsApp"),("wifi","Wi-Fi")])}</div>
+<div class="cps" style="margin-top:12px;grid-template-columns:1fr">
+<label class="cp" data-t="link"><span>Link ou texto</span><div class="in"><input id="link" type="text" placeholder="https://..."></div></label>
+<label class="cp" data-t="zap"><span>Número do WhatsApp com DDD</span><div class="in"><input id="zap" type="tel" placeholder="84 99999-9999"></div></label>
+<label class="cp" data-t="zap"><span>Mensagem pronta (opcional)</span><div class="in"><input id="msg" type="text" placeholder="Olá! Vim pelo QR code"></div></label>
+<label class="cp" data-t="wifi"><span>Nome da rede</span><div class="in"><input id="rede" type="text" autocomplete="off"></div></label>
+<label class="cp" data-t="wifi"><span>Senha</span><div class="in"><input id="senha" type="text" autocomplete="off"></div></label>
+<label class="cp" data-t="wifi"><span>Segurança</span><div class="in"><select id="seg"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">Sem senha</option></select></div></label>
+</div><p class="dica" data-t="wifi">Wi-Fi: quem escanear conecta direto, sem digitar a senha. Ótimo para lojas e balcões.</p></section>
+<section class="bloco"><h2><span class="n">2</span>Formato</h2>
+<div class="cp"><span>Peça</span>{seg("formato", [("placa","Placa"),("chaveiro","Chaveiro")])}</div>
+<div class="cps" style="margin-top:12px">{cp("Tamanho do QR", num("tam","mm",15))}{cp("Margem (em quadradinhos)", num("borda","",0,"1"))}{cp("Espessura da base", num("base","mm",1))}{cp("Cantos arredondados", num("raio","mm",0))}</div>
+<div class="cps" style="margin-top:12px;grid-template-columns:1fr">{cp("Texto embaixo (opcional)", '<input id="legenda" type="text" maxlength="30">')}</div></section>
+<section class="bloco"><h2><span class="n">3</span>Relevo e cores</h2>
+<div class="cp"><span>Estilo</span>{seg("modo", [("relevo","Em relevo"),("rente","Rente à base (2 cores)")])}</div>
+<div class="cps" style="margin-top:12px">{cp("Altura do relevo", num("rel","mm",0.4))}{cp("Cor da base", '<input id="cor1" type="color">')}{cp("Cor do QR", '<input id="cor2" type="color">')}</div>
+<p class="dica">Para ler bem, o QR precisa de contraste: base clara e quadradinhos escuros. Teste com a câmera do celular na prévia antes de imprimir.</p></section>
+</div>{visor("A leitura impressa funciona melhor com cada quadradinho maior que 1,2 mm.")}</main>'''
+pagina('qrcode', 'Gerador de QR Code 3D', 'QR code 3D para imprimir: link, WhatsApp ou Wi-Fi.', 'Transforme um link, seu WhatsApp ou a senha do Wi-Fi em uma placa ou chaveiro com QR code para imprimir em duas cores.', corpo, SC3D + '<script src="/assets/lib/qrcode.js?v=1"></script>\n<script type="module" src="/assets/qr3d.js?v=1"></script>\n')
+
+# ---------- Caixas ----------
+corpo = f'''<main class="gen"><div class="painel">
+<section class="bloco"><h2><span class="n">1</span>Medidas por dentro</h2>
+<div class="cps">{cp("Largura", num("larg","mm",10))}{cp("Profundidade", num("prof","mm",10))}{cp("Altura", num("alt","mm",5))}{cp("Cantos arredondados", num("raio","mm",0))}</div>
+<div class="cps" style="margin-top:12px">{cp("Parede", num("parede","mm",0.8))}{cp("Fundo", num("fundo","mm",0.6))}</div>
+<p class="dica">Paredes de 1,6 a 2 mm são resistentes com bico 0,4 mm (4 a 5 linhas).</p></section>
+<section class="bloco"><h2><span class="n">2</span>Divisórias</h2>
+<div class="cps">{cp("Colunas", num("dx","",1,"1"))}{cp("Linhas", num("dy","",1,"1"))}{cp("Espessura", num("ediv","mm",0.8))}{cp("Altura das divisórias", num("hdiv","%",10,"5"))}</div></section>
+<section class="bloco"><h2><span class="n">3</span>Tampa e cores</h2>
+<div class="cp"><span>Tampa</span>{seg("tampa", [("encaixe","Tampa de encaixe"),("nao","Sem tampa")])}</div>
+<div class="cps" id="tampaCps" style="margin-top:12px">{cp("Folga do encaixe", num("folga","mm",0,"0.05"))}{cp("Espessura da tampa", num("tt","mm",0.8))}{cp("Altura do encaixe", num("encaixe","mm",1))}</div>
+<div class="cps" style="margin-top:12px">{cp("Cor da caixa", '<input id="cor1" type="color">')}{cp("Cor da tampa", '<input id="cor2" type="color">')}</div>
+<p class="dica">A tampa vem ao lado da caixa, já virada para imprimir sem suporte. Se ficar apertada, aumente a folga (0,3 a 0,4 mm costuma ser ideal).</p></section>
+</div>{visor("Imprima a caixa com a abertura para cima e a tampa com o encaixe para cima.")}</main>'''
+pagina('caixas', 'Gerador de Caixas', 'Caixas com tampa e divisórias sob medida para imprimir em 3D.', 'Informe as medidas internas e baixe uma caixa sob medida, com tampa de encaixe e divisórias, pronta para fatiar.', corpo, SC3D + '<script type="module" src="/assets/caixa3d.js?v=1"></script>\n')
+print('ok')
+
+# ---------- Calculadora de Escala ----------
+CSSU = '''<style>.abas3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.abas3 button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:12px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.abas3 button[aria-selected=true]{background:#00e485;color:#04110a;border-color:#00e485}
+.res4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.res4 div{background:#0c0d0f;border:1px solid #1d2023;border-radius:14px;padding:14px}.res4 small{display:block;color:#8c9096;font-size:13px}.res4 b{font-size:24px;font-weight:800}.res4 .dest b{color:var(--g)}
+.copiar{border:1px solid #2a2d31;background:none;color:#c9ccca;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}.copiar:hover{color:#fff}</style>'''
+corpo = CSSU + f'''<main class="gen um"><div class="painel">
+<div class="abas3" role="tablist"><button type="button" role="tab" data-a="medida" aria-selected="true">Por medida</button><button type="button" role="tab" data-a="mini" aria-selected="false">Escala de miniatura</button><button type="button" role="tab" data-a="pct" aria-selected="false">Por porcentagem</button><button type="button" role="tab" data-a="fil" aria-selected="false">Filamento: metros ↔ gramas</button></div>
+<section class="bloco" data-p="medida"><h2>Quero que a peça tenha uma medida certa</h2>
+<div class="cps">{cp("Largura atual (X)", num("mx","mm",0))}{cp("Profundidade atual (Y)", num("my","mm",0))}{cp("Altura atual (Z)", num("mz","mm",0))}</div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Medida que vou fixar</span><div class="in"><select id="meixo"><option value="z">Altura (Z)</option><option value="x">Largura (X)</option><option value="y">Profundidade (Y)</option></select></div></label>{cp("Nova medida", num("mnova","mm",0))}</div>
+<div class="res4" id="rmedida"></div><p class="dica">As medidas atuais aparecem no fatiador quando você seleciona a peça. Coloque a escala em porcentagem (%) no campo de escala do fatiador, com as proporções travadas.</p></section>
+<section class="bloco" data-p="mini" hidden><h2>Miniaturas e colecionáveis</h2>
+<div class="cps">{cp("Tamanho real", num("rreal","cm",0))}<label class="cp"><span>Escala</span><div class="in"><select id="resc"><option value="6">1:6 (action figure 30 cm)</option><option value="8">1:8</option><option value="10">1:10</option><option value="12" selected>1:12 (action figure 15 cm)</option><option value="18">1:18</option><option value="24">1:24</option><option value="35">1:35 (militar)</option><option value="43">1:43 (carrinhos)</option><option value="50">32 mm (~1:50, RPG)</option><option value="56">28 mm (~1:56, RPG)</option><option value="64">1:64 (Hot Wheels)</option><option value="72">1:72</option></select></div></label>{cp("Altura atual no fatiador (opcional)", num("ratual","mm",0))}</div>
+<div class="res4" id="rmini"></div><p class="dica">Ex.: um personagem de 1,80 m em 1:12 fica com 15 cm. Para pessoas, use a altura da pessoa; para carros, o comprimento.</p></section>
+<section class="bloco" data-p="pct" hidden><h2>Aplicar uma porcentagem</h2>
+<div class="cps">{cp("Largura (X)", num("px","mm",0))}{cp("Profundidade (Y)", num("py","mm",0))}{cp("Altura (Z)", num("pz","mm",0))}{cp("Escala", num("pp","%",0))}</div><div class="res4" id="rpct"></div></section>
+<section class="bloco" data-p="fil" hidden><h2>Quanto filamento é isso?</h2>
+<div class="cps"><label class="cp"><span>Material</span><div class="in"><select id="fmat"><option value="1.24">PLA (1,24 g/cm³)</option><option value="1.27">PETG (1,27 g/cm³)</option><option value="1.04">ABS (1,04 g/cm³)</option><option value="1.07">ASA (1,07 g/cm³)</option><option value="1.21">TPU (1,21 g/cm³)</option><option value="1.14">Nylon/PA (1,14 g/cm³)</option><option value="1.20">PC (1,20 g/cm³)</option><option value="1.30">PLA-CF (1,30 g/cm³)</option></select></div></label><label class="cp"><span>Diâmetro</span><div class="in"><select id="fdia"><option value="1.75">1,75 mm</option><option value="2.85">2,85 mm</option></select></div></label>{cp("Metros", num("fm","m",0))}{cp("Gramas", num("fg","g",0))}</div>
+<div class="res4" id="rfil"></div><p class="dica">Preencha metros <b>ou</b> gramas: o outro campo é calculado. O fatiador costuma mostrar os dois, mas aqui você confere quanto sobra no carretel.</p></section>
+</div></main>'''
+JS_ESC = r'''<script>
+{const $=id=>document.getElementById(id),n=v=>parseFloat(String(v).replace(',','.'))||0,f=(v,d=1)=>(isFinite(v)?v:0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const box=(t,v,dest,cp)=>`<div class="${dest?'dest':''}"><small>${t}</small><b>${v}</b>${cp?`<br><button type="button" class="copiar" data-cp="${cp}">Copiar</button>`:''}</div>`;
+document.querySelector('.abas3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.abas3 button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.a)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1500)});
+function medida(){const d={x:n($('mx').value),y:n($('my').value),z:n($('mz').value)},e=$('meixo').value,nv=n($('mnova').value);
+ if(!d[e]||!nv){$('rmedida').innerHTML='<p class="dica">Preencha a medida atual do eixo escolhido e a nova medida.</p>';return}
+ const k=nv/d[e],pct=k*100;$('rmedida').innerHTML=box('Escala no fatiador',f(pct,2)+' %',1,pct.toFixed(2))+['x','y','z'].filter(a=>d[a]).map(a=>box({x:'Nova largura',y:'Nova profundidade',z:'Nova altura'}[a],f(d[a]*k)+' mm')).join('')}
+function mini(){const r=n($('rreal').value),e=+$('resc').value,a=n($('ratual').value);if(!r){$('rmini').innerHTML='';return}const mm=r*10/e;
+ $('rmini').innerHTML=box('Tamanho do modelo',f(mm)+' mm',1)+box('Em centímetros',f(mm/10)+' cm')+(a?box('Escala no fatiador',f(mm/a*100,2)+' %',1,(mm/a*100).toFixed(2)):'')}
+function pct(){const p=n($('pp').value)/100;if(!p){$('rpct').innerHTML='';return}$('rpct').innerHTML=[['px','Nova largura'],['py','Nova profundidade'],['pz','Nova altura']].filter(([i])=>n($(i).value)).map(([i,t])=>box(t,f(n($(i).value)*p)+' mm',1)).join('')||'<p class="dica">Preencha ao menos uma medida.</p>'}
+let ult='fm';function fil(){const den=+$('fmat').value,dia=+$('fdia').value,area=Math.PI*(dia/20)**2,gpm=area*100*den;
+ if(ult==='fm'){$('fg').value=n($('fm').value)?(n($('fm').value)*gpm).toFixed(1):''}else{$('fm').value=n($('fg').value)?(n($('fg').value)/gpm).toFixed(2):''}
+ const g=n($('fg').value),m=n($('fm').value);$('rfil').innerHTML=box('1 metro pesa',f(gpm,2)+' g')+box('Carretel de 1 kg tem',f(1000/gpm,0)+' m')+(g?box('Do carretel de 1 kg',f(g/10,1)+' %',1)+box('Sobra no carretel',f(Math.max(0,1000-g),0)+' g'):'')}
+['mx','my','mz','meixo','mnova'].forEach(i=>$(i).addEventListener('input',medida));['rreal','resc','ratual'].forEach(i=>$(i).addEventListener('input',mini));['px','py','pz','pp'].forEach(i=>$(i).addEventListener('input',pct));
+$('fm').addEventListener('input',()=>{ult='fm';fil()});$('fg').addEventListener('input',()=>{ult='fg';fil()});['fmat','fdia'].forEach(i=>$(i).addEventListener('input',fil));
+$('rreal').value=180;$('pp').value=100;medida();mini();pct();fil();}
+</script>
+'''
+pagina('escala', 'Calculadora de Escala', 'Calcule a escala de peças 3D, miniaturas e quanto filamento usar.', 'Descubra a porcentagem certa para a peça ficar do tamanho que você quer, o tamanho de miniaturas em escala e quantos metros ou gramas de filamento um trabalho usa.', corpo, JS_ESC)
+
+# ---------- Checklist ----------
+corpo = CSSU + '''<style>.ck{display:grid;gap:8px}.ck label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#0c0d0f;border:1px solid #1d2023;cursor:pointer;font-size:15px;line-height:1.45}.ck label:hover{border-color:#2a2d31}.ck input{width:20px;height:20px;margin-top:1px;accent-color:#00e485;flex:none}.ck label:has(input:checked){border-color:#00e48555;background:#0d1a14}.ck label:has(input:checked) span{color:#8c9096;text-decoration:line-through}.ck small{display:block;color:#6e7378;font-size:13px;text-decoration:none!important;margin-top:2px}
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.prog .barra{flex:1;min-width:180px;height:10px;border-radius:99px;background:#1d2023;overflow:hidden}.prog .barra i{display:block;height:100%;background:#00e485;border-radius:99px;transition:width .2s}</style>
+<main class="gen um"><div class="painel"><section class="bloco"><div class="prog"><b id="pt">0 de 0</b><div class="barra"><i id="pb"></i></div><button type="button" class="bx2" id="zerar">Começar de novo</button></div><p class="dica">Fica salvo neste navegador. Use antes de cada impressão importante.</p></section><div id="grupos" style="display:grid;gap:16px"></div></div></main>'''
+JS_CK = r'''<script>
+{const G=[['Antes de imprimir',[['Mesa limpa','Lave a placa com água e detergente ou passe álcool isopropílico. Nada de dedos na área de impressão.'],['Filamento seco','PETG, TPU e nylon absorvem umidade: estalos e fios indicam que precisa secar.'],['Filamento certo no fatiador','Tipo e marca do filamento iguais aos que estão na impressora.'],['Placa certa no fatiador','Textura, lisa ou de alta temperatura: a temperatura da mesa muda.'],['Bico certo no fatiador','0,4 mm, 0,2 mm… o diâmetro precisa bater com o instalado.'],['Peça bem apoiada','Maior face plana na mesa, suportes onde há balanço acima de 45°.'],['Brim ou aba para peças altas e finas','Evita que a peça descole ou tombe.'],['Carretel livre','Sem nós, sem enroscar no suporte, com filamento suficiente para a peça toda.']]],
+['Primeiros minutos',[['Primeira camada bem espalhada','Linhas levemente achatadas e coladas umas nas outras, sem falhas.'],['Nada descolando nos cantos','Se levantar, pare e limpe a mesa ou aumente a temperatura dela.'],['Sem barulho de engrenagem pulando','Estalos na extrusora indicam entupimento ou temperatura baixa.']]],
+['Depois de imprimir',[['Esperar a mesa esfriar','As peças soltam sozinhas com a mesa fria, sem forçar a placa.'],['Limpar restos da mesa e do bico','Deixa tudo pronto para a próxima.'],['Guardar o filamento','Em saco com sílica ou caixa seca, principalmente PETG e TPU.'],['Anotar as horas de impressão','Mantém a Manutenção em dia (Minha oficina → Manutenção).']]]];
+const $=id=>document.getElementById(id);let st={};try{st=JSON.parse(localStorage.getItem('filow_checklist')||'{}')}catch(e){}
+$('grupos').innerHTML=G.map(([t,it],gi)=>`<section class="bloco"><h2><span class="n">${gi+1}</span>${t}</h2><div class="ck">${it.map(([a,b],i)=>`<label><input type="checkbox" data-k="${gi}-${i}"${st[gi+'-'+i]?' checked':''}><span>${a}<small>${b}</small></span></label>`).join('')}</div></section>`).join('');
+function prog(){const c=[...document.querySelectorAll('[data-k]')],k=c.filter(x=>x.checked).length;$('pt').textContent=k+' de '+c.length+(k===c.length?' · tudo certo!':'');$('pb').style.width=(k/c.length*100)+'%'}
+document.addEventListener('change',e=>{if(!e.target.dataset.k)return;st[e.target.dataset.k]=e.target.checked;try{localStorage.setItem('filow_checklist',JSON.stringify(st))}catch(_){}prog()});
+$('zerar').addEventListener('click',()=>{st={};try{localStorage.removeItem('filow_checklist')}catch(_){}document.querySelectorAll('[data-k]').forEach(x=>x.checked=false);prog()});prog();}
+</script>
+'''
+pagina('checklist', 'Checklist de Impressão 3D', 'Checklist para imprimir em 3D sem erro.', 'O passo a passo para conferir antes, durante e depois de cada impressão e evitar as falhas mais comuns.', corpo, JS_CK)
+
+# ---------- Combinação de cores ----------
+corpo = CSSU + '''<style>.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}.sw2{border-radius:14px;overflow:hidden;border:1px solid #1d2023;background:#0c0d0f}.sw2 i{display:block;height:84px}.sw2 div{padding:10px 12px;font-size:13px;display:grid;gap:2px}.sw2 b{font-size:14px}.sw2 span{color:#8c9096}
+.fils{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fils button{width:34px;height:34px;border-radius:50%;border:2px solid #2a2d31;cursor:pointer}.fils button:hover{transform:scale(1.1)}
+.mix{display:grid;gap:10px}.mixl{display:grid;grid-template-columns:56px minmax(0,1fr) 90px 40px;gap:10px;align-items:center}.mixl input[type=color]{width:56px;height:44px;border:0;background:none;cursor:pointer}.mixl .in{min-height:44px}.res5{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}.res5 i{width:120px;height:120px;border-radius:18px;border:1px solid #2a2d31}</style>
+<main class="gen um"><div class="painel">
+<div class="abas3" role="tablist"><button type="button" role="tab" data-a="comb" aria-selected="true">Combinar cores</button><button type="button" role="tab" data-a="mist" aria-selected="false">Misturador de tintas</button></div>
+<section class="bloco" data-p="comb"><h2>Escolha a cor principal</h2>
+<div class="cps"><label class="cp"><span>Cor principal</span><div class="in"><input type="color" id="cbase" value="#00e485"><span class="u" id="cnome"></span></div></label><div class="cp"><span>Tipo de combinação</span><div class="seg" id="harm"><button type="button" data-v="comp" aria-pressed="true">Complementar</button><button type="button" data-v="ana" aria-pressed="false">Análoga</button><button type="button" data-v="tri" aria-pressed="false">Tríade</button><button type="button" data-v="mono" aria-pressed="false">Tons da mesma cor</button><button type="button" data-v="neutro" aria-pressed="false">Com neutros</button></div></div></div>
+<p class="dica" style="margin-top:12px">Ou comece por uma cor comum de filamento:</p><div class="fils" id="fils"></div>
+<div class="sws" id="sws"></div><p class="dica">Cada cor mostra o filamento comum mais parecido. Cores na tela variam um pouco do filamento real.</p></section>
+<section class="bloco" data-p="mist" hidden><h2>Misture tintas e veja a cor final</h2><div class="mix" id="mix"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="bx2" id="madd">+ Adicionar tinta</button></div>
+<div class="res5"><i id="mres"></i><div><b style="font-size:20px" id="mhex"></b><p class="dica" id="mtxt" style="margin:4px 0 0"></p></div></div>
+<p class="dica">Simulação aproximada de mistura de tintas (subtrativa), como acrílica para pintar peças. Sempre teste uma amostra pequena antes.</p></section>
+</div></main>'''
+JS_COR = r'''<script>
+{const $=id=>document.getElementById(id);
+const FIL=[['Branco','#f4f4f2'],['Preto','#1d1d1f'],['Cinza','#8e9089'],['Prata','#a6a9aa'],['Vermelho','#c12e1f'],['Laranja','#ff6a13'],['Amarelo','#f4d53f'],['Verde','#00ae42'],['Verde menta','#a6e3c5'],['Azul','#0a2989'],['Azul céu','#56b7e6'],['Ciano','#0086d6'],['Roxo','#5e43b7'],['Lilás','#ae96d4'],['Rosa','#f55a74'],['Rosa claro','#f7c0d0'],['Marrom','#7d6556'],['Bege','#d3c5a3'],['Dourado','#e4bd68'],['Bronze','#847d48'],['Vinho','#6a1b29'],['Turquesa','#00b1b7'],['Verde oliva','#6f7a3d'],['Verde limão','#8ec641'],['Verde escuro','#1e5b3a'],['Azul marinho','#1b2a4a'],['Magenta','#c2338f'],['Pêssego','#f4a988'],['Areia','#e5d3b3'],['Verde neon Filow','#00e485']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),toH=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+function hsl(h){let[r,g,b]=hx(h).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=0,H=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,s,l]}
+function deHsl(H,s,l){H=((H%360)+360)%360;const k=n=>(n+H/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return toH([f(0),f(8),f(4)].map(v=>v*255))}
+function lab(h){const l=hx(h).map(v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92});let x=(l[0]*.4124+l[1]*.3576+l[2]*.1805)/.95047,y=l[0]*.2126+l[1]*.7152+l[2]*.0722,z=(l[0]*.0193+l[1]*.1192+l[2]*.9505)/1.08883;const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=f(x);y=f(y);z=f(z);return[116*y-16,500*(x-y),200*(y-z)]}
+const FL=FIL.map(([n,x])=>[n,lab(x)]);
+function perto(h){const c=lab(h);let m=null,d=1e9;for(const[n,q]of FL){const e=(c[0]-q[0])**2+(c[1]-q[1])**2+(c[2]-q[2])**2;if(e<d){d=e;m=n}}return m}
+let harm='comp';
+function comb(){const b=$('cbase').value,[H,S,L]=hsl(b);$('cnome').textContent=perto(b);let L2=[];
+ if(harm==='comp')L2=[b,deHsl(H+180,S,L),deHsl(H,S,Math.min(.92,L+.3)),deHsl(H+180,S,Math.max(.12,L-.2))];
+ if(harm==='ana')L2=[deHsl(H-30,S,L),b,deHsl(H+30,S,L),deHsl(H+60,S*.8,L)];
+ if(harm==='tri')L2=[b,deHsl(H+120,S,L),deHsl(H+240,S,L)];
+ if(harm==='mono')L2=[deHsl(H,S,Math.max(.1,L-.3)),deHsl(H,S,Math.max(.15,L-.15)),b,deHsl(H,S,Math.min(.9,L+.15)),deHsl(H,S,Math.min(.95,L+.3))];
+ if(harm==='neutro')L2=[b,'#1d1d1f','#f4f4f2','#8e9089'];
+ $('sws').innerHTML=L2.map(c=>`<div class="sw2"><i style="background:${c}"></i><div><b>${perto(c)}</b><span>${c.toUpperCase()}</span></div></div>`).join('')}
+$('fils').innerHTML=FIL.map(([n,c])=>`<button type="button" title="${n}" style="background:${c}" data-c="${c}"></button>`).join('');
+$('fils').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('cbase').value=b.dataset.c;comb()});
+$('cbase').addEventListener('input',comb);
+$('harm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;harm=b.dataset.v;$('harm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));comb()});
+document.querySelector('.abas3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.abas3 button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.a)});
+let tintas=[['#f4d53f',1],['#0a2989',1]];
+function rmix(){$('mix').innerHTML=tintas.map(([c,p],i)=>`<div class="mixl"><input type="color" value="${c}" data-i="${i}" data-k="c" aria-label="Cor da tinta ${i+1}"><span>${perto(c)}</span><label class="cp"><div class="in"><input type="number" min="0" step="1" value="${p}" data-i="${i}" data-k="p" aria-label="Partes"><span class="u">partes</span></div></label>${tintas.length>2?`<button type="button" class="copiar" data-rm="${i}" aria-label="Remover">×</button>`:'<span></span>'}</div>`).join('');calc()}
+/* mistura no espaço RYB (vermelho, amarelo, azul), como tinta: amarelo + azul = verde */
+function rgb2ryb([r,g,b]){const w=Math.min(r,g,b);r-=w;g-=w;b-=w;const mg=Math.max(r,g,b);let y=Math.min(r,g);r-=y;g-=y;if(b&&g){b/=2;g/=2}y+=g;b+=g;const my=Math.max(r,y,b);if(my){const n=mg/my;r*=n;y*=n;b*=n}return[r+w,y+w,b+w]}
+function ryb2rgb([r,y,b]){const w=Math.min(r,y,b);r-=w;y-=w;b-=w;const my=Math.max(r,y,b);let g=Math.min(y,b);y-=g;b-=g;if(b&&g){b*=2;g*=2}r+=y;g+=y;const mg=Math.max(r,g,b);if(mg){const n=my/mg;r*=n;g*=n;b*=n}return[r+w,g+w,b+w]}
+function calc(){const tot=tintas.reduce((s,[,p])=>s+(+p||0),0)||1;let acc=[0,0,0],esc=0;
+ for(const[c,p]of tintas){const w=(+p||0)/tot,q=rgb2ryb(hx(c)),k=hx(c);acc=acc.map((a,i)=>a+w*q[i]);esc+=w*(1-Math.max(...k)/255)}
+ let rgb=ryb2rgb(acc);const m=Math.max(...rgb)||1,alvo=255*(1-esc);rgb=rgb.map(v=>v*Math.min(1.6,alvo/m));
+ const res=toH(rgb);$('mres').style.background=res;$('mhex').textContent=res.toUpperCase();$('mtxt').textContent='Parecido com: '+perto(res)+' · '+tintas.map(([c,p])=>`${p} ${p==1?'parte':'partes'} de ${perto(c).toLowerCase()}`).join(' + ')}
+$('mix').addEventListener('input',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;if(e.target.dataset.k==='c'){tintas[i][0]=e.target.value;e.target.nextElementSibling.textContent=perto(e.target.value)}else tintas[i][1]=Math.max(0,+e.target.value||0);calc()});
+$('mix').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;tintas.splice(+b.dataset.rm,1);rmix()});
+$('madd').addEventListener('click',()=>{if(tintas.length<6){tintas.push(['#f4f4f2',1]);rmix()}});
+comb();rmix();}
+</script>
+'''
+pagina('cores', 'Combinação de Cores', 'Combine cores de filamento e misture tintas para peças 3D.', 'Monte paletas que combinam para peças multicor, veja o filamento mais parecido com cada cor e simule misturas de tinta para pintar suas peças.', corpo, JS_COR)
+print('ok2')

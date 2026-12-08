@@ -7,6 +7,11 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, tarde
 
+- **Novas ferramentas: Gerador 3D e Utilidades.**
+  - Novo grupo **Gerador 3D** no menu: **Chaveiros**, **Letreiros**, **QR Code 3D** (link, WhatsApp ou Wi-Fi) e **Caixas** (tampa de encaixe e divisórias). Cada um mostra a peça em 3D e baixa 3MF (cores separadas) ou STL.
+  - **Utilidades** agora tem **Calculadora de escala** (com metros ↔ gramas de filamento), **Combinação de cores** (com misturador de tintas) e **Checklist de impressão**; saíram os itens "em breve".
+  - Motor 3D em `assets/gerador3d.js`; bibliotecas e fontes hospedadas em `assets/lib/`; páginas geradas por `ferramentas/gerar_paginas.py`.
+  - Página inicial: etiquetas "Com conta" e "Novo" lado a lado nos cards.
 - **Manutenção: link "Como fazer" em cada tarefa.** Cada tarefa leva ao guia oficial do fabricante da impressora (Bambu Lab por tarefa; Flashforge, Creality, Anycubic, Elegoo, Snapmaker e Qidi por modelo).
 - **Manutenção com pontos fixos e alerta.**
   - Cada tarefa vence em múltiplos do intervalo (50 h, 100 h…).

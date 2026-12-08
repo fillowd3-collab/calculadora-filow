@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Escala · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Calcule a escala de peças 3D, miniaturas e quanto filamento usar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=13">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+<link rel="stylesheet" href="/assets/gerador.css?v=1">
+</head>
+<body>
+<script src="/assets/menu.js?v=14"></script>
+<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
+<header><div class="wrap"><h1>Calculadora de Escala</h1><p>Descubra a porcentagem certa para a peça ficar do tamanho que você quer, o tamanho de miniaturas em escala e quantos metros ou gramas de filamento um trabalho usa.</p></div></header>
+<style>.abas3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.abas3 button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:12px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.abas3 button[aria-selected=true]{background:#00e485;color:#04110a;border-color:#00e485}
+.res4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.res4 div{background:#0c0d0f;border:1px solid #1d2023;border-radius:14px;padding:14px}.res4 small{display:block;color:#8c9096;font-size:13px}.res4 b{font-size:24px;font-weight:800}.res4 .dest b{color:var(--g)}
+.copiar{border:1px solid #2a2d31;background:none;color:#c9ccca;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}.copiar:hover{color:#fff}</style><main class="gen um"><div class="painel">
+<div class="abas3" role="tablist"><button type="button" role="tab" data-a="medida" aria-selected="true">Por medida</button><button type="button" role="tab" data-a="mini" aria-selected="false">Escala de miniatura</button><button type="button" role="tab" data-a="pct" aria-selected="false">Por porcentagem</button><button type="button" role="tab" data-a="fil" aria-selected="false">Filamento: metros ↔ gramas</button></div>
+<section class="bloco" data-p="medida"><h2>Quero que a peça tenha uma medida certa</h2>
+<div class="cps"><label class="cp"><span>Largura atual (X)</span><div class="in"><input id="mx" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Profundidade atual (Y)</span><div class="in"><input id="my" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura atual (Z)</span><div class="in"><input id="mz" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Medida que vou fixar</span><div class="in"><select id="meixo"><option value="z">Altura (Z)</option><option value="x">Largura (X)</option><option value="y">Profundidade (Y)</option></select></div></label><label class="cp"><span>Nova medida</span><div class="in"><input id="mnova" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="res4" id="rmedida"></div><p class="dica">As medidas atuais aparecem no fatiador quando você seleciona a peça. Coloque a escala em porcentagem (%) no campo de escala do fatiador, com as proporções travadas.</p></section>
+<section class="bloco" data-p="mini" hidden><h2>Miniaturas e colecionáveis</h2>
+<div class="cps"><label class="cp"><span>Tamanho real</span><div class="in"><input id="rreal" type="number" min="0" step="any" inputmode="decimal"><span class="u">cm</span></div></label><label class="cp"><span>Escala</span><div class="in"><select id="resc"><option value="6">1:6 (action figure 30 cm)</option><option value="8">1:8</option><option value="10">1:10</option><option value="12" selected>1:12 (action figure 15 cm)</option><option value="18">1:18</option><option value="24">1:24</option><option value="35">1:35 (militar)</option><option value="43">1:43 (carrinhos)</option><option value="50">32 mm (~1:50, RPG)</option><option value="56">28 mm (~1:56, RPG)</option><option value="64">1:64 (Hot Wheels)</option><option value="72">1:72</option></select></div></label><label class="cp"><span>Altura atual no fatiador (opcional)</span><div class="in"><input id="ratual" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="res4" id="rmini"></div><p class="dica">Ex.: um personagem de 1,80 m em 1:12 fica com 15 cm. Para pessoas, use a altura da pessoa; para carros, o comprimento.</p></section>
+<section class="bloco" data-p="pct" hidden><h2>Aplicar uma porcentagem</h2>
+<div class="cps"><label class="cp"><span>Largura (X)</span><div class="in"><input id="px" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Profundidade (Y)</span><div class="in"><input id="py" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura (Z)</span><div class="in"><input id="pz" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Escala</span><div class="in"><input id="pp" type="number" min="0" step="any" inputmode="decimal"><span class="u">%</span></div></label></div><div class="res4" id="rpct"></div></section>
+<section class="bloco" data-p="fil" hidden><h2>Quanto filamento é isso?</h2>
+<div class="cps"><label class="cp"><span>Material</span><div class="in"><select id="fmat"><option value="1.24">PLA (1,24 g/cm³)</option><option value="1.27">PETG (1,27 g/cm³)</option><option value="1.04">ABS (1,04 g/cm³)</option><option value="1.07">ASA (1,07 g/cm³)</option><option value="1.21">TPU (1,21 g/cm³)</option><option value="1.14">Nylon/PA (1,14 g/cm³)</option><option value="1.20">PC (1,20 g/cm³)</option><option value="1.30">PLA-CF (1,30 g/cm³)</option></select></div></label><label class="cp"><span>Diâmetro</span><div class="in"><select id="fdia"><option value="1.75">1,75 mm</option><option value="2.85">2,85 mm</option></select></div></label><label class="cp"><span>Metros</span><div class="in"><input id="fm" type="number" min="0" step="any" inputmode="decimal"><span class="u">m</span></div></label><label class="cp"><span>Gramas</span><div class="in"><input id="fg" type="number" min="0" step="any" inputmode="decimal"><span class="u">g</span></div></label></div>
+<div class="res4" id="rfil"></div><p class="dica">Preencha metros <b>ou</b> gramas: o outro campo é calculado. O fatiador costuma mostrar os dois, mas aqui você confere quanto sobra no carretel.</p></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{const $=id=>document.getElementById(id),n=v=>parseFloat(String(v).replace(',','.'))||0,f=(v,d=1)=>(isFinite(v)?v:0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const box=(t,v,dest,cp)=>`<div class="${dest?'dest':''}"><small>${t}</small><b>${v}</b>${cp?`<br><button type="button" class="copiar" data-cp="${cp}">Copiar</button>`:''}</div>`;
+document.querySelector('.abas3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.abas3 button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.a)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1500)});
+function medida(){const d={x:n($('mx').value),y:n($('my').value),z:n($('mz').value)},e=$('meixo').value,nv=n($('mnova').value);
+ if(!d[e]||!nv){$('rmedida').innerHTML='<p class="dica">Preencha a medida atual do eixo escolhido e a nova medida.</p>';return}
+ const k=nv/d[e],pct=k*100;$('rmedida').innerHTML=box('Escala no fatiador',f(pct,2)+' %',1,pct.toFixed(2))+['x','y','z'].filter(a=>d[a]).map(a=>box({x:'Nova largura',y:'Nova profundidade',z:'Nova altura'}[a],f(d[a]*k)+' mm')).join('')}
+function mini(){const r=n($('rreal').value),e=+$('resc').value,a=n($('ratual').value);if(!r){$('rmini').innerHTML='';return}const mm=r*10/e;
+ $('rmini').innerHTML=box('Tamanho do modelo',f(mm)+' mm',1)+box('Em centímetros',f(mm/10)+' cm')+(a?box('Escala no fatiador',f(mm/a*100,2)+' %',1,(mm/a*100).toFixed(2)):'')}
+function pct(){const p=n($('pp').value)/100;if(!p){$('rpct').innerHTML='';return}$('rpct').innerHTML=[['px','Nova largura'],['py','Nova profundidade'],['pz','Nova altura']].filter(([i])=>n($(i).value)).map(([i,t])=>box(t,f(n($(i).value)*p)+' mm',1)).join('')||'<p class="dica">Preencha ao menos uma medida.</p>'}
+let ult='fm';function fil(){const den=+$('fmat').value,dia=+$('fdia').value,area=Math.PI*(dia/20)**2,gpm=area*100*den;
+ if(ult==='fm'){$('fg').value=n($('fm').value)?(n($('fm').value)*gpm).toFixed(1):''}else{$('fm').value=n($('fg').value)?(n($('fg').value)/gpm).toFixed(2):''}
+ const g=n($('fg').value),m=n($('fm').value);$('rfil').innerHTML=box('1 metro pesa',f(gpm,2)+' g')+box('Carretel de 1 kg tem',f(1000/gpm,0)+' m')+(g?box('Do carretel de 1 kg',f(g/10,1)+' %',1)+box('Sobra no carretel',f(Math.max(0,1000-g),0)+' g'):'')}
+['mx','my','mz','meixo','mnova'].forEach(i=>$(i).addEventListener('input',medida));['rreal','resc','ratual'].forEach(i=>$(i).addEventListener('input',mini));['px','py','pz','pp'].forEach(i=>$(i).addEventListener('input',pct));
+$('fm').addEventListener('input',()=>{ult='fm';fil()});$('fg').addEventListener('input',()=>{ult='fg';fil()});['fmat','fdia'].forEach(i=>$(i).addEventListener('input',fil));
+$('rreal').value=180;$('pp').value=100;medida();mini();pct();fil();}
+</script>
+</body>
+</html>

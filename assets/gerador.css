@@ -1,0 +1,40 @@
+/* Layout comum dos geradores 3D e utilidades */
+.gen{max-width:1240px;margin:0 auto;padding:24px clamp(14px,3vw,40px) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.gen.um{grid-template-columns:minmax(0,1fr);max-width:980px}
+@media(max-width:960px){.gen{grid-template-columns:minmax(0,1fr)}}
+.painel{display:grid;gap:16px}
+.bloco{background:var(--card);border:1px solid #1a1c1f;border-radius:18px;padding:clamp(16px,2.2vw,22px)}
+.bloco h2{font-size:17px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.bloco h2 .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#00e48522;color:var(--g);font-size:13px}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cp{display:grid;gap:6px;font-size:13.5px;color:#a1a5aa}
+.cp .in{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--fld);padding:0 12px;min-height:46px}
+.cp .in:focus-within{border-color:var(--g)}
+.cp input,.cp select,.cp textarea{flex:1;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;min-height:44px}
+.cp textarea{min-height:76px;padding:10px 0;resize:vertical}
+.cp select option{background:#15171a}
+.cp .u{color:#6e7378;margin-left:6px;font-size:14px}
+.cp input[type=color]{min-height:34px;padding:0;cursor:pointer;flex:0 0 52px}
+.cp input[type=range]{accent-color:#00e485}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:10px;min-height:42px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--g);background:#0f1f18;color:#fff;box-shadow:inset 0 0 0 1px var(--g)}
+.tg2{display:flex;align-items:center;gap:10px;font-size:14.5px;cursor:pointer;min-height:40px}
+.tg2 input{width:20px;height:20px;accent-color:#00e485}
+.dica{font-size:13px;color:#6e7378;margin:8px 0 0;line-height:1.45}
+.vis3d{position:sticky;top:16px;background:radial-gradient(120% 100% at 50% 0%,#12201a,#0b0c0e 70%);border:1px solid #1d2023;border-radius:18px;overflow:hidden;display:grid;grid-template-rows:minmax(320px,56vh) auto}
+@media(max-width:960px){.vis3d{position:static;grid-template-rows:minmax(280px,46vh) auto}}
+.vis3d .tela{position:relative;min-height:0;touch-action:none}
+.vis3d .tela canvas{display:block;width:100%!important;height:100%!important}
+.vis3d .tela .carreg{position:absolute;inset:0;display:grid;place-items:center;color:#8c9096;font-size:14px}
+.vis3d .rod{display:grid;gap:12px;padding:16px;border-top:1px solid #1d2023;background:#0d0e10}
+.vis3d .med{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#a1a5aa}
+.vis3d .med b{color:var(--ink)}
+.vis3d .bts{display:flex;gap:8px;flex-wrap:wrap}
+.bx1,.bx2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font:inherit;font-weight:800;border:0;cursor:pointer;text-decoration:none}
+.bx1{background:var(--g);color:#04110a;flex:1}.bx1:hover{background:#19f095}
+.bx2{background:none;border:1px solid #2a2d31;color:var(--ink)}.bx2:hover{background:#15171a}
+.bx1:disabled,.bx2:disabled{opacity:.5;cursor:not-allowed}
+.bx1 svg,.bx2 svg{width:18px;height:18px}
+.aviso2{font-size:13.5px;color:#f5b942;margin:0}
+.leg3d{font-size:12.5px;color:#6e7378;margin:0}

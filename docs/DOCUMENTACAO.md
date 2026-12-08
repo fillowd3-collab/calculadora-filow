@@ -23,8 +23,9 @@
 1. **Minha oficina** (só com conta): Minhas impressoras, Meus filamentos, Manutenção.
 2. **Precificação:** Calculadora de preço (o modo "Avançado: arquivo fatiado" fica dentro dela). Novos itens desse grupo entram no fim da lista.
 3. **Ferramentas 3D:** Otimizador de projetos 3MF e Conversor de 3MF.
-4. **Utilidades:** Conversor de medidas e Combinação de cores, ambos "em breve" (ainda não existem).
-5. **Configurações:** perfil com foto, conta, preferências, plano e pagamento, dados (LGPD).
+4. **Gerador 3D:** Chaveiros, Letreiros, QR Code 3D e Caixas (geram arquivos 3MF/STL no navegador).
+5. **Utilidades:** Calculadora de escala (inclui metros ↔ gramas de filamento), Combinação de cores (com misturador de tintas) e Checklist de impressão.
+6. **Configurações:** perfil com foto, conta, preferências, plano e pagamento, dados (LGPD).
 
 **Tecnologia:**
 
@@ -70,6 +71,11 @@
 │   ├── conta.js / conta.css   Login/cadastro comum (Supabase + Google), janela de conta
 │   ├── tema.css               Ajustes do tema visual comuns (grade no fundo, cabeçalhos)
 │   ├── zip3mf.js              Leitor/gravador de ZIP (3MF) no navegador
+│   ├── manutencao.js          Lógica da manutenção + alerta fixo em todas as páginas
+│   ├── gerador3d.js           Motor 3D dos geradores (texto → polígonos → peças → 3MF/STL)
+│   ├── texto3d.js / qr3d.js / caixa3d.js   Lógica de cada gerador
+│   ├── gerador.css            Layout comum dos geradores e utilidades
+│   ├── lib/                   Bibliotecas hospedadas no próprio site (ver §5.10)
 │   └── perfis/                Perfis de máquina das impressoras (usados pelo Conversor)
 │       ├── indice.json        Índice: modelo → nome do perfil no Bambu Studio (bs) / Orca (orca), mesa, altura, nº de bicos
 │       ├── bs/<modelo>.json   Perfil "achatado" do Bambu Studio
@@ -78,10 +84,13 @@
 ├── otimizador/index.html      Otimizador de projetos 3MF
 ├── conversor/index.html       Conversor de 3MF entre impressoras
 ├── manutencao/index.html      Sugestão de manutenção por horas de uso
+├── chaveiro/ letreiro/ qrcode/ caixas/   Geradores 3D (páginas geradas por ferramentas/gerar_paginas.py)
+├── escala/ cores/ checklist/  Utilidades (também geradas por ferramentas/gerar_paginas.py)
 ├── configuracoes/index.html   Configurações da conta
 ├── previa/a|b|c|d/            Prévias de visual (não aparecem no menu; podem ser apagadas)
 ├── supabase/                  SQL para recriar o banco (rodar em ordem: 01, 02, 03)
 ├── ferramentas/gerar_perfis_impressoras.py   Script que gera assets/perfis a partir dos repositórios dos fatiadores
+├── ferramentas/gerar_paginas.py   Gera as páginas dos geradores 3D e utilidades a partir de um molde comum
 └── docs/                      Esta documentação + histórico
 ```
 
@@ -121,7 +130,7 @@
 
 - A lista de ferramentas fica na constante **`CATS`**, que é a mesma lista usada nos cards da página inicial. Formato de cada grupo: `{id, n:nome, c:cor, i:ícone, conta?:1, t:[itens]}`.
 - **Item:** `{n, d:descrição, h:link, i:ícone, cor, novo?, breve?, conta?}`.
-- **Ordem atual:** Minha oficina, Precificação, Ferramentas 3D, Utilidades. Depois vêm o link fixo "Configurações", a área da conta no rodapé e os links Privacidade e Instagram.
+- **Ordem atual:** Minha oficina, Precificação, Ferramentas 3D, Gerador 3D, Utilidades. Depois vêm o link fixo "Configurações", a área da conta no rodapé e os links Privacidade e Instagram.
 - **Comportamento:**
   - no computador, o menu pode ser recolhido (`filow_menu_mini`);
   - no celular, vira uma barra no topo com gaveta "Menu";
@@ -290,6 +299,35 @@
 
 ---
 
+### 5.10 Gerador 3D (Chaveiros, Letreiros, QR Code 3D, Caixas)
+
+- **Como funciona:** tudo no navegador, sem servidor. As páginas são geradas por `ferramentas/gerar_paginas.py` (edite o script e rode de novo, não edite o HTML na mão).
+- **Motor comum (`assets/gerador3d.js`, módulo ES):**
+  - fontes TTF lidas com **opentype.js** → contornos achatados (curvas em segmentos) → polígonos limpos e unidos com **Clipper** (escala 1 mm = 1000);
+  - funções de polígono: `uniao`, `bool('menos'|'uniao'|'inter')`, `offset` (contorno em volta das letras), `semFuros`, `retArred`, `circulo`, `mover`, `limites`;
+  - `extrudar(polígonos, z0, altura)` → peça 3D com **three.js** (`ExtrudeGeometry`); `caixa()` para blocos;
+  - `cena(elemento)` → prévia 3D girável (OrbitControls);
+  - `baixar3MF(objetos, nome)` → 3MF com **um objeto por cor** (ex.: base e letras), centralizado em (100, 100); `baixarSTL` → STL binário com tudo junto.
+- **Chaveiros e Letreiros (`assets/texto3d.js`):** a página define `data-tipo` (chaveiro/letreiro) e o script ajusta os valores iniciais. Opções:
+  - texto em várias linhas, 6 fontes, altura das letras, espaçamento, alinhamento;
+  - base em contorno das letras (offset) ou retângulo arredondado; espessura e margem;
+  - chaveiro: argola à esquerda, no topo ou sem; letreiro: furos para pendurar;
+  - letras em relevo ou rentes à base (para troca de cor).
+- **QR Code 3D (`assets/qr3d.js`):** usa `assets/lib/qrcode.js` (correção de erro M, UTF-8). Conteúdo: link, WhatsApp (`wa.me`, adiciona 55 se o número tiver até 11 dígitos) ou Wi-Fi (`WIFI:T:…;S:…;P:…;`). Placa ou chaveiro, legenda opcional, aviso quando cada quadradinho fica menor que 1,2 mm.
+- **Caixas (`assets/caixa3d.js`):** medidas internas, parede, fundo, cantos, divisórias (colunas × linhas, altura em %), tampa de encaixe com folga ajustável; a tampa sai ao lado da caixa, já virada para imprimir.
+- **Bibliotecas em `assets/lib/`** (hospedadas no site, sem depender de CDN):
+  - three.js (`three/three.module.js`, `three.core.js`, `OrbitControls.js`) — licença MIT;
+  - opentype.js 1.3.4 (`opentype.module.js`) — MIT;
+  - Clipper 6.4.2 (`clipper.js`, global `ClipperLib`) — Boost;
+  - qrcode-generator (`qrcode.js`, global `qrcode`) — MIT;
+  - fontes do Google Fonts (`fontes/*.ttf`: Archivo Black, Fredoka, Baloo 2, Bebas Neue, Rubik Mono One, Pacifico) — licença SIL Open Font License, uso livre, inclusive comercial.
+
+### 5.11 Utilidades
+
+- **Calculadora de escala (`/escala/`):** quatro abas — por medida (fixa um eixo e calcula a %), escala de miniatura (1:6 a 1:72, 28 mm e 32 mm), por porcentagem e filamento metros ↔ gramas (densidades: PLA 1,24; PETG 1,27; ABS 1,04; ASA 1,07; TPU 1,21; PA 1,14; PC 1,20; PLA-CF 1,30 g/cm³).
+- **Combinação de cores (`/cores/`):** harmonias (complementar, análoga, tríade, tons, com neutros) a partir de uma cor ou de uma lista de cores comuns de filamento; o nome da cor mais parecida usa distância no espaço Lab. O **misturador de tintas** mistura no espaço RYB (como tinta: amarelo + azul = verde) e escurece conforme as tintas escuras; é uma aproximação.
+- **Checklist de impressão (`/checklist/`):** 15 itens em três etapas, salvos no navegador (`filow_checklist`).
+
 ## 6. Banco de dados e autenticação (Supabase)
 
 Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.sql`, `02-fotos-e-exclusao-de-conta.sql` e `03-manutencao.sql`.
@@ -331,6 +369,7 @@ Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.
 | `calc3d_cad_v` | Versão do cadastro inicial |
 | `filow_destinos` | Impressoras de destino salvas no Conversor (modo avançado) |
 | `filow_menu_mini`, `filow_menu_abertos`, `filow_aviso_otim` | Preferências de interface |
+| `filow_checklist` | Itens marcados na Checklist de impressão |
 | `sb-pkdldbawbvvgkuwczlom-auth-token` | Sessão do Supabase |
 
 ---
@@ -388,6 +427,7 @@ git push origin main:gh-pages
 - [ ] **Plano Pro e cobrança:** definir preço e benefícios; recomendação de cobrança: Asaas (Pix, boleto, cartão recorrente), com o Mercado Pago como alternativa. Integração ainda não feita.
 - [ ] **Apagar as duas chaves secretas** sem uso no Google Cloud.
 - [ ] **Testar com arquivos 3MF reais** no Otimizador e no Conversor (até agora, só testes com projetos de exemplo).
-- [ ] **Construir** o Conversor de medidas e a Combinação de cores ("em breve").
+- [ ] **Próximos geradores possíveis:** Logo 3D (SVG/PNG → peça), Jarros, Troféus e medalhas, Coleira pet — reaproveitam o motor `gerador3d.js`.
+- [ ] **Testar** os arquivos dos geradores no Bambu Studio / Orca com impressões reais.
 - [ ] **Ideia:** ao salvar um projeto na calculadora, somar as horas à impressora, para a Manutenção andar sozinha.
 - [ ] **Limpeza:** apagar a pasta `previa/`, que não é mais usada.
