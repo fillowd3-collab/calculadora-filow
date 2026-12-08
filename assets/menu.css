@@ -2,7 +2,7 @@
 :root{--lado:264px;--lado-mini:76px}
 .lado{position:fixed;inset:0 auto 0 0;width:var(--lado);z-index:40;background:#111214;border-right:1px solid #24272a;display:flex;flex-direction:column;color:#eef0ee;font-family:Archivo,system-ui,sans-serif;transition:width .2s ease}
 .lado-topo{position:relative;display:flex;align-items:center;justify-content:center;padding:22px 16px 18px;border-bottom:1px solid #24272a;min-height:78px}
-.lado .lado-logo{height:36px;width:100px;color:#fff;display:block}
+.lado .lado-logo{height:40px;width:90px;color:#fff;display:block}
 .lado-rec{position:absolute;right:-15px;top:26px;width:30px;height:30px;border-radius:50%;border:1px solid #33383a;background:#16181a;color:#c9ccca;display:grid;place-items:center;cursor:pointer;z-index:2}
 .lado-rec svg{width:16px;height:16px;transition:transform .2s}
 .lado-fechar{display:none;position:absolute;right:8px;top:14px;background:none;border:0;color:#9ba19d;font-size:30px;width:44px;height:44px;cursor:pointer}
@@ -51,7 +51,7 @@
  body.lado-mini{padding-left:var(--lado-mini)}
  body.lado-mini .lado{width:var(--lado-mini)}
  body.lado-mini .lado-rec svg{transform:rotate(180deg)}
- body.lado-mini .lado .lado-logo{width:44px;height:16px}
+ body.lado-mini .lado .lado-logo{width:46px;height:21px}
  body.lado-mini .lado .tx,body.lado-mini .lado .tag,body.lado-mini .gp>button .sv,body.lado-mini .gp>button .nm,body.lado-mini .gp .lista,body.lado-mini .lado-links,body.lado-mini .lado-conta .eu span,body.lado-mini .lado-conta .st{display:none}
  body.lado-mini .lado .it,body.lado-mini .gp>button{justify-content:center;padding:0}
  body.lado-mini .lado-conta .entrar span{display:none}
