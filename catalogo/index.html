@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Catálogo da Filow: impressões 3D, impressoras, filamentos, materiais, ferramentas e itens TCG. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<meta name="theme-color" content="#0d0e10">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<link rel="stylesheet" href="/assets/menu.css?v=14">
+<style>
+/* VOICE: a vitrine da FILOW à noite — grafite premium, organizada, com brilho neon
+   IDEA: a mesa de impressão — cada produto é uma peça na grade, cada categoria tem sua cor de filamento
+   PICTURE: impressora 3D desenhando uma peça verde camada por camada, sobre o grafite
+   COLOUR and TYPE: grafite Filow #0c0d0e, verde neon #00e485, uma cor por categoria; Manrope
+   LAYOUT: topo com logo, destaque com título e ilustração, busca e filtros fixos, grade por categoria, faixa da loja */
+:root{color-scheme:dark;--bg:#0c0d0e;--card:#16181a;--fld:#101214;--ink:#eef0ee;--mut:#9ba19d;--line:#24272a;--g:#00e485}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:32px 32px}
+::selection{background:#00e48540}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+a{color:inherit}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+html{scroll-padding-top:150px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-livre>
+<script src="/assets/menu.js?v=17"></script>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:#0d0e10}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap;padding-block:10px}
+.logo{display:block;text-decoration:none;line-height:0}
+.logo svg{height:38px;width:auto}
+.tag{color:var(--mut);font-size:15px;font-weight:600;flex:1 1 200px}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--g);color:#04110a;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 0 16px -8px #00e48566;transition:background .15s,box-shadow .15s}
+.wa:hover{background:#19f095;box-shadow:0 0 20px -6px #00e48580}
+.ig{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #2a2d31;color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
+.ig:hover{border-color:#3a3e43;background:#121316}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="tag">Colecione, Crie, Explore</div>
+    <div class="links">
+    <a class="ig" href="https://www.instagram.com/filow.lab/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @filow.lab</a>
+    <a class="wa" href="https://wa.me/558486489133?text=Ol%C3%A1%2C%20FILOW!%20Vi%20o%20cat%C3%A1logo%20e%20quero%20saber%20mais." target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>
+      (84) 8648-9133
+    </a>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{margin-top:24px}
+.hero .box{position:relative;overflow:hidden;border-radius:22px;border:1px solid #00e48526;background:radial-gradient(120% 140% at 100% 0%,#0c3a26 0%,#0d0e10 55%);box-shadow:0 0 50px -30px #00e48533 inset;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero small{color:var(--g);font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;letter-spacing:-.025em;margin:10px 0 14px}
+.hero h1 span{color:var(--g);text-shadow:0 0 18px #00e48533}
+.hero p{font-size:17px;max-width:46ch;margin:0;color:#a1a5aa}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.stats a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #2a2d31;background:#0d0e10;text-decoration:none;font-weight:600;font-size:14px;color:#d6d9d6;transition:border-color .15s,color .15s}
+.stats a i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.stats a:hover{border-color:var(--c);color:#fff}
+.art{aspect-ratio:5/4;width:100%}
+.art svg{width:100%;height:100%;display:block}
+.layer{animation:grow 6s ease-in-out infinite alternate;transform-origin:bottom;transform-box:fill-box}
+@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@media(max-width:800px){.hero .box{grid-template-columns:1fr}.art{max-width:420px}}
+</style>
+<section class="hero wrap" id="inicio">
+  <div class="box">
+    <div>
+      <small>Catálogo FILOW</small>
+      <h1>Colecione, Crie, <span>Explore.</span></h1>
+      <p>Peças prontas, impressoras, filamentos, materiais, ferramentas e cartas TCG. Escolha, toque em “Pedir” e fale direto com a loja no WhatsApp.</p>
+      <nav class="stats" id="heroCats" aria-label="Categorias"></nav>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 500 400">
+        <defs>
+          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e485"/><stop offset="1" stop-color="#00b86b"/></linearGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <ellipse cx="240" cy="372" rx="210" ry="14" fill="#000" opacity=".5"/>
+        <rect x="70" y="40" width="20" height="320" rx="4" fill="#24272a"/>
+        <rect x="320" y="40" width="20" height="320" rx="4" fill="#24272a"/>
+        <rect x="60" y="30" width="290" height="24" rx="6" fill="#2e3236"/>
+        <rect x="60" y="330" width="290" height="34" rx="8" fill="#2e3236"/>
+        <rect x="60" y="356" width="290" height="8" rx="3" fill="#1a1c1f"/>
+        <rect x="90" y="118" width="230" height="10" rx="4" fill="#3a3e43"/>
+        <rect x="168" y="96" width="62" height="44" rx="8" fill="#16181a" stroke="#3a3e43" stroke-width="2"/>
+        <rect x="176" y="104" width="46" height="6" rx="3" fill="#00e485" opacity=".8"/>
+        <path d="M190 140h18l-6 16h-6z" fill="#00e485"/>
+        <rect x="128" y="318" width="154" height="12" rx="3" fill="#1a1c1f"/>
+        <ellipse cx="205" cy="300" rx="70" ry="30" fill="#00e485" opacity=".35" filter="url(#glow)"/>
+        <g class="layer">
+          <path d="M150 318 L150 250 Q150 200 205 192 Q260 200 260 250 L260 318 Z" fill="url(#gv)"/>
+          <path d="M160 318 L160 252 Q162 212 205 204" fill="none" stroke="#b8ffe0" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <g stroke="#007a47" stroke-width="2" opacity=".6">
+            <line x1="150" y1="300" x2="260" y2="300"/><line x1="150" y1="284" x2="260" y2="284"/><line x1="150" y1="268" x2="260" y2="268"/><line x1="150" y1="252" x2="260" y2="252"/><line x1="156" y1="236" x2="254" y2="236"/><line x1="168" y1="220" x2="242" y2="220"/>
+          </g>
+        </g>
+        <g transform="translate(415 250)">
+          <circle r="60" fill="#16181a" stroke="#2e3236" stroke-width="3"/>
+          <circle r="48" fill="none" stroke="#00e485" stroke-width="16" opacity=".9"/>
+          <circle r="16" fill="#0c0d0e" stroke="#3a3e43" stroke-width="3"/>
+        </g>
+        <path d="M415 190 C385 120 300 70 230 100" fill="none" stroke="#00e485" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);margin-top:18px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:12px}
+.search{flex:1 1 100%;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:54px;transition:border-color .15s}
+.search:focus-within{border-color:var(--g)}
+.search svg{color:#6e7378;flex:none}
+.search input{flex:1;background:none;border:0;outline:none;color:var(--ink);font-size:16px;min-height:50px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid #2a2d31;background:#0d0e10;color:#c9ccc9;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;transition:border-color .15s}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--g))}
+.chip:hover{border-color:#3a3e43}
+.chip[aria-pressed=true]{background:var(--g);color:#04110a;border-color:var(--g)}
+.chip[aria-pressed=true] i{background:#04110a}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <label class="search"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar produto</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar: PLA, bico, sleeves, chaveiro…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+  </div>
+</div>
+
+<style>
+.cat{--c:var(--g);padding-block:clamp(22px,3vw,36px)}
+.cat-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.ci svg{width:22px;height:22px}
+.cat h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.015em}
+.cat-head p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.cat-head>div{flex:1 1 260px}
+.count{color:#6e7378;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid #1a1c1f;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+.item:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 14px 30px -16px color-mix(in srgb,var(--c) 30%,transparent)}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(80% 80% at 50% 40%,color-mix(in srgb,var(--c) 16%,#101214),#0f1012);color:var(--c);position:relative;border-bottom:1px solid #1a1c1f}
+.ph svg{width:38%;height:auto}
+.ph small{position:absolute;left:12px;bottom:8px;font-size:12px;color:#6e7378}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:17px;font-weight:700;color:#fff}
+.item p{margin:0;color:#8c9096;font-size:14px;line-height:1.45}
+.foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-weight:800;font-size:19px;white-space:nowrap;color:#fff}
+.price.ask{font-size:14px;color:var(--mut);font-weight:600}
+.pedir{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;transition:background .15s}
+.pedir:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.empty{padding:60px 0;text-align:center;color:var(--mut)}
+.empty button{margin-top:12px}
+.note{font-size:13px;color:#6e7378;padding-top:10px;margin:0}
+</style>
+<main class="wrap" id="lista" aria-live="polite">
+  <p class="note">Produtos e descrições de exemplo — troque pelos itens, fotos e preços reais da loja.</p>
+</main>
+
+<style>
+.loja{margin-top:clamp(28px,4vw,48px)}
+.loja .box{border-radius:22px;border:1px solid #00e48526;background:radial-gradient(120% 160% at 0% 100%,#0c3a26 0%,#0d0e10 60%);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding:clamp(24px,4vw,44px)}
+.loja h2{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+.loja h3{font-size:15px;margin-bottom:6px;color:var(--g);font-weight:700}
+.loja p{margin:0;color:#a1a5aa}
+.loja .wa{margin-top:16px}
+.rodape{padding-block:26px;font-size:13px;color:#6e7378;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="loja wrap" id="loja">
+  <div class="box">
+    <div>
+      <h2>Venha conhecer a loja</h2>
+      <p style="margin-top:12px">Atendimento presencial e pelo WhatsApp. Fazemos peças em 3D sob encomenda.</p>
+    </div>
+    <div>
+      <h3>Endereço</h3>
+      <p>Partage Norte Shopping, Piso L2, em frente ao cinema<br>Natal/RN</p>
+    </div>
+    <div>
+      <h3>Fale com a gente</h3>
+      <p>WhatsApp: (84) 8648-9133<br>Instagram: @filow.lab</p>
+      <div class="links" style="margin-top:16px"><a class="wa" href="https://wa.me/558486489133" target="_blank" rel="noopener" style="margin-top:0">Chamar no WhatsApp</a><a class="ig" href="https://www.instagram.com/filow.lab/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Seguir no Instagram</a></div>
+    </div>
+  </div>
+</section>
+<footer class="wrap rodape">
+  <span>© FILOW — Colecione, Crie, Explore</span>
+  <span>Preços e disponibilidade sujeitos a alteração. Confirme na loja ou pelo WhatsApp.</span>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-impressos" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M24 6 40 15v18L24 42 8 33V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></symbol>
+  <symbol id="i-impressoras" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 14h36"/><rect x="19" y="14" width="10" height="7" rx="1"/><path d="M24 21v4"/><rect x="16" y="32" width="16" height="6"/><path d="M12 38h24"/></symbol>
+  <symbol id="i-filamentos" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4"/><path d="M41 24c4 0 5 6 2 10"/></symbol>
+  <symbol id="i-materiais" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M18 5h12v6l4 6v24a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V17l4-6z"/><path d="M14 26h20"/><path d="M18 11h12"/></symbol>
+  <symbol id="i-ferramentas" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 2-4-4z"/></symbol>
+  <symbol id="i-tcg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="10" width="22" height="32" rx="3" transform="rotate(-10 19 26)"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="22" r="5"/></symbol>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=12"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{
+const CATS=[
+ {id:'impressos',cor:'#00e485',nome:'Impressões 3D',curto:'Impressões 3D',txt:'Peças prontas e personalizadas, feitas na nossa impressora.'},
+ {id:'impressoras',cor:'#4da3ff',nome:'Impressoras',curto:'Impressoras',txt:'Impressoras 3D para quem está começando ou quer produzir mais.'},
+ {id:'filamentos',cor:'#ff9f43',nome:'Filamentos',curto:'Filamentos',txt:'Rolos de 1 kg em 1,75 mm, à pronta entrega.'},
+ {id:'materiais',cor:'#b58cff',nome:'Materiais 3D',curto:'Materiais 3D',txt:'Resinas, colas, tintas e tudo para o acabamento das peças.'},
+ {id:'ferramentas',cor:'#ffd43b',nome:'Ferramentas e manutenção',curto:'Ferramentas',txt:'Peças de reposição e ferramentas para manter a impressora em dia.'},
+ {id:'tcg',cor:'#ff6b9d',nome:'Itens TCG',curto:'TCG',txt:'Boosters, decks e acessórios para proteger e jogar suas cartas.'}
+];
+const P=[
+ ['impressos','Action figure personalizada','Personagem ou miniatura sua, impressa e pintada à mão.',null],
+ ['impressos','Chaveiro com nome','Nome, logo ou personagem, na cor que você escolher.',null],
+ ['impressos','Luminária lithophane','Sua foto aparece quando a luz acende. Base com LED.',null],
+ ['impressos','Suporte para headset','Para mesa gamer, com encaixe firme e acabamento liso.',null],
+ ['impressos','Suporte para controle','Para controles de videogame, um ou dois lugares.',null],
+ ['impressos','Peça sob medida','Reposição, protótipo ou peça técnica a partir do seu desenho.',null],
+ ['impressoras','Impressora 3D multicor','Imprime várias cores na mesma peça. Ideal para miniaturas.',null],
+ ['impressoras','Impressora 3D de entrada','Fácil de usar, ótima para aprender e para o dia a dia.',null],
+ ['impressoras','Impressora 3D alta velocidade','Estrutura CoreXY para produzir mais rápido.',null],
+ ['impressoras','Impressora de resina','Detalhe fino para miniaturas, joias e colecionáveis.',null],
+ ['impressoras','Instalação e configuração','Montagem, calibração e primeira impressão com a gente.',null],
+ ['filamentos','PLA','O mais fácil de imprimir. Várias cores.',null],
+ ['filamentos','PLA Silk','Brilho acetinado, ótimo para peças decorativas.',null],
+ ['filamentos','PLA Matte','Acabamento fosco que esconde as camadas.',null],
+ ['filamentos','PETG','Mais resistente ao calor e a impacto.',null],
+ ['filamentos','ABS','Para peças técnicas e que aguentam temperatura.',null],
+ ['filamentos','TPU flexível','Borrachudo, para capinhas, pés e amortecedores.',null],
+ ['materiais','Resina padrão','Para impressoras de resina. Diversas cores.',null],
+ ['materiais','Resina lavável em água','Limpeza mais simples, sem álcool.',null],
+ ['materiais','Álcool isopropílico','Para lavar peças de resina e limpar a mesa.',null],
+ ['materiais','Adesivo para mesa','Ajuda a primeira camada a grudar e soltar no fim.',null],
+ ['materiais','Primer e massa de acabamento','Prepara a peça para pintura e esconde as camadas.',null],
+ ['materiais','Kit de tintas acrílicas','Para pintar miniaturas e action figures.',null],
+ ['ferramentas','Bico (nozzle) 0,4 mm','Reposição em latão para a maioria das impressoras.',null],
+ ['ferramentas','Agulhas de limpeza de bico','Desentope o bico sem desmontar.',null],
+ ['ferramentas','Mesa magnética PEI','Peças soltam fácil: é só flexionar a chapa.',null],
+ ['ferramentas','Kit de espátulas','Para remover peças sem riscar a mesa.',null],
+ ['ferramentas','Alicate de corte rente','Remove suportes e rebarbas com precisão.',null],
+ ['ferramentas','Tubo PTFE','Guia o filamento até o bico. Vendido por metro.',null],
+ ['ferramentas','Lubrificante para eixos','Mantém os movimentos suaves e silenciosos.',null],
+ ['tcg','Boosters','Pacotes lacrados para abrir e completar a coleção.',null],
+ ['tcg','Decks pré-montados','Prontos para jogar, bons para começar.',null],
+ ['tcg','Sleeves (protetores)','Protegem as cartas no jogo e na coleção.',null],
+ ['tcg','Deck box','Caixa para levar o deck. Temos versões impressas em 3D.',null],
+ ['tcg','Fichário para cartas','Organiza e mostra a coleção.',null],
+ ['tcg','Playmat','Tapete de jogo com base emborrachada.',null],
+ ['tcg','Cartas avulsas','Consulte as cartas disponíveis na loja.',null]
+].map(([cat,nome,desc,preco],i)=>({i,cat,nome,desc,preco}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const wa=n=>'https://wa.me/558486489133?text='+encodeURIComponent('Olá, FILOW! Tenho interesse em: '+n+'. Pode me passar preço e disponibilidade?');
+
+let filtro=(location.hash||'').slice(1);
+if(!CATS.some(c=>c.id===filtro))filtro='';
+const q=document.getElementById('q'),lista=document.getElementById('lista'),chips=document.getElementById('chips');
+const nota=lista.querySelector('.note').outerHTML;
+
+document.getElementById('heroCats').innerHTML=CATS.map(c=>`<a href="#${c.id}" style="--c:${c.cor}"><i></i>${esc(c.curto)}</a>`).join('');
+
+const COR=Object.fromEntries(CATS.map(c=>[c.id,c.cor]));
+function card(p){
+  const preco=p.preco==null?'<span class="price ask">Consulte o preço</span>':`<span class="price">${brl(p.preco)}</span>`;
+  return `<article class="item" style="--c:${COR[p.cat]}"><div class="ph"><svg aria-hidden="true"><use href="#i-${p.cat}"/></svg><small>Foto do produto</small></div>
+  <div class="body"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+  <div class="foot">${preco}<a class="pedir" href="${wa(p.nome)}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nome)} pelo WhatsApp">Pedir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div></div></article>`;
+}
+function render(){
+  chips.innerHTML=[{id:'',curto:'Todos',cor:'#00e485'},...CATS].map(c=>`<button class="chip" type="button" data-c="${c.id}" style="--c:${c.cor}" aria-pressed="${c.id===filtro}"><i></i>${esc(c.curto)}</button>`).join('');
+  const t=norm(q.value.trim());
+  const cats=filtro?CATS.filter(c=>c.id===filtro):CATS;
+  let html='',total=0;
+  for(const c of cats){
+    const itens=P.filter(p=>p.cat===c.id&&(!t||norm(p.nome+' '+p.desc).includes(t)));
+    if(!itens.length)continue;
+    total+=itens.length;
+    html+=`<section class="cat" id="${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#i-${c.id}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${itens.length} ${itens.length===1?'item':'itens'}</span></div><div class="grid">${itens.map(card).join('')}</div></section>`;
+  }
+  if(!total)html=`<div class="empty"><p>Nenhum produto encontrado para “${esc(q.value)}”.</p><p>Talvez a gente tenha na loja — pergunte pelo WhatsApp.</p><button class="chip" type="button" id="limpar">Limpar busca</button></div>`;
+  lista.innerHTML=nota+html;
+}
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  filtro=b.dataset.c;
+  history.replaceState(null,'',filtro?'#'+filtro:location.pathname+location.search);
+  render();
+  document.querySelector('.bar').scrollIntoView({behavior:'smooth'});
+});
+lista.addEventListener('click',e=>{if(e.target.id==='limpar'){q.value='';render();q.focus()}});
+q.addEventListener('input',render);
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.slice(1);
+  if(CATS.some(c=>c.id===h)){filtro=h;render();document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}
+  else if(h==='inicio'||!h){}
+});
+render();
+}
+</script>
+</body>
+</html>

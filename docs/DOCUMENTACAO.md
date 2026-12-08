@@ -62,7 +62,8 @@
 
 ```
 /
-├── index.html                 Página inicial (destaque + busca + cards por categoria)
+├── index.html                 Página inicial (portal: slogan, porta "Catálogo", porta "Ferramentas", loja física)
+├── catalogo/index.html        Catálogo de produtos da loja (filtro por categoria, busca, pedido pelo WhatsApp)
 ├── privacidade.html           Política de privacidade (LGPD)
 ├── CNAME                      Domínio do GitHub Pages
 ├── favicon.svg / favicon.ico / favicon-48.png / apple-touch-icon.png
@@ -91,6 +92,7 @@
 ├── configuracoes/index.html   Configurações da conta
 ├── previa/a|b|c|d/            Prévias de visual (não aparecem no menu; podem ser apagadas)
 ├── supabase/                  SQL para recriar o banco (rodar em ordem: 01, 02, 03)
+├── ferramentas/index.html     Lista de todas as ferramentas (destaque + busca + cards por categoria; era a página inicial até 08/12/2026)
 ├── ferramentas/gerar_perfis_impressoras.py   Script que gera assets/perfis a partir dos repositórios dos fatiadores
 ├── ferramentas/gerar_paginas.py   Gera as páginas dos geradores 3D e utilidades a partir de um molde comum
 └── docs/                      Esta documentação + histórico
@@ -118,10 +120,12 @@
 - **Fonte:** Manrope (Google Fonts), pesos 400 a 800.
 - **Logo:** "filow" (sem ".lab"), em SVG embutido. O viewBox correto é `306 185 940 420`; um viewBox menor corta o "f". O logo sempre leva para `/`.
 - **Fundo:** grade suave de 32 px (em `tema.css`).
-- **Página inicial:**
+- **Página inicial (`/`):** título "Colecione, Crie, **Explore.**" e duas portas: Catálogo (azul `#4da3ff`) e Ferramentas (verde).
+- **Lista de ferramentas (`/ferramentas/`):**
   - etiqueta "Colecione · Crie · Explore";
   - título "Calcule. Imprima. **Lucre.**";
   - etiquetas de marcas de impressora.
+- **Cores das categorias do catálogo:** Impressões 3D `#00e485`, Impressoras `#4da3ff`, Filamentos `#ff9f43`, Materiais 3D `#b58cff`, Ferramentas `#ffd43b`, TCG `#ff6b9d`.
 - **Tom dos textos:** português do Brasil, direto, sem jargão.
 
 ---
@@ -289,10 +293,12 @@
   - "Baixar meus dados" gera um JSON;
   - "Excluir conta" pede que a pessoa digite EXCLUIR, apaga as fotos e chama `rpc('excluir_minha_conta')`.
 
-### 5.8 Página inicial (`index.html`)
+### 5.8 Página inicial (`index.html`), lista de ferramentas (`ferramentas/index.html`) e catálogo (`catalogo/index.html`)
 
-- Mostra o destaque (hero), a busca (atalho de teclado "/") e os cards gerados a partir de `window.FilowMenu.CATS`.
-- Cards com `conta:1` mostram a etiqueta "Com conta" para visitantes.
+- **Página inicial (portal):** slogan, botão "Entrar ou criar conta" (`data-entrar`, some quando a pessoa já entrou, via `FilowConta.onUser`), duas portas grandes (Catálogo → `/catalogo/`, Ferramentas → `/ferramentas/`) e a faixa da loja física (endereço, WhatsApp, Instagram). Página livre (`data-livre`).
+- **Lista de ferramentas (`/ferramentas/`):** o destaque (hero), a busca (atalho de teclado "/") e os cards gerados a partir de `window.FilowMenu.CATS`. Cards com `conta:1` mostram a etiqueta "Com conta" para visitantes. A pasta `ferramentas/` também guarda os scripts Python (não aparecem no site).
+- **Catálogo (`/catalogo/`):** produtos na constante `P` (`[categoria, nome, descrição, preço]`; preço `null` mostra "Consulte o preço") e categorias em `CATS` (`id`, `cor`, `nome`, `curto`, `txt`). Filtro por categoria (também por âncora, ex. `/catalogo/#filamentos`), busca sem acento, botão "Pedir" que abre o WhatsApp (84 8648-9133) com o nome do produto. **Os produtos atuais são exemplos**: trocar pelos reais, com preço (exigência do Procon) e foto. Página livre (`data-livre`).
+- **Menu:** logo abaixo de "Início" ficam os links fixos "Catálogo" e "Ferramentas".
 
 ### 5.9 Privacidade (`privacidade.html`)
 
@@ -448,7 +454,8 @@ git push origin main:gh-pages
 - Quantidade de peças: tempo e gramas informados são do **projeto inteiro** e o total é dividido pelas peças.
 - Mão de obra em horas **e** minutos. Energia, falhas e mão de obra têm botão de liga/desliga.
 - Barra de custos com cores sólidas. Pensado primeiro para o celular.
-- Logo só "filow" (sem ".lab"). Slogan "Colecione, Crie, Explore". Título "Calcule. Imprima. Lucre.".
+- Logo só "filow" (sem ".lab"). Slogan "Colecione, Crie, Explore". Título da lista de ferramentas "Calcule. Imprima. Lucre.".
+- A página inicial é um portal com duas portas (Catálogo e Ferramentas); as ferramentas ficam em `/ferramentas/`, e cada ferramenta continua no seu endereço (`/calculadora/` etc.).
 - A versão pública **não leva** os dados pessoais do dono.
 
 ---

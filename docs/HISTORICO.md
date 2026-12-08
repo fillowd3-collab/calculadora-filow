@@ -5,6 +5,13 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ---
 
+## 08/12/2026, noite (portal e catálogo)
+
+- **Página inicial nova (portal).** O endereço principal agora mostra "Colecione, Crie, Explore." e duas portas: **Catálogo** (produtos da loja) e **Ferramentas**. Tem o botão "Entrar ou criar conta" e a faixa da loja física (Partage Norte, WhatsApp, Instagram). Motivo: o site atende dois públicos, o cliente da loja e quem imprime em 3D.
+- **Lista de ferramentas mudou para `/ferramentas/`.** É a antiga página inicial, sem mudanças. Cada ferramenta continua no mesmo endereço (`/calculadora/`, `/otimizador/`…), então nenhum link antigo quebrou.
+- **Catálogo em `/catalogo/`.** Seis categorias (Impressões 3D, Impressoras, Filamentos, Materiais 3D, Ferramentas e manutenção, Itens TCG), busca, filtro e botão "Pedir" pelo WhatsApp. Os produtos ainda são **exemplos**, sem preço ("Consulte o preço").
+- **Menu:** novos links "Catálogo" e "Ferramentas" logo abaixo de "Início"; a barra do celular diz "Filow". `menu.js` passou para `?v=17` em todas as páginas (e em `ferramentas/gerar_paginas.py`).
+
 ## 08/12/2026, noite
 
 - **Administrador definido:** a conta do dono (emanuelthalysson2@gmail.com) entrou em `public.admins` (acesso total, Painel Filow e Cupons).

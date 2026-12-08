@@ -16,7 +16,7 @@ RODAPE = '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.11
 '''
 CSSH = '''<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>'''
 def pagina(pasta, titulo, desc, sub, corpo, scripts, tipo='', livre=False):
-    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}{" data-livre" if livre else ""}>\n<script src="/assets/menu.js?v=16"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
+    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}{" data-livre" if livre else ""}>\n<script src="/assets/menu.js?v=17"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
     os.makedirs(os.path.join(RAIZ, pasta), exist_ok=True)
     open(os.path.join(RAIZ, pasta, 'index.html'), 'w', encoding='utf-8').write(html)
 

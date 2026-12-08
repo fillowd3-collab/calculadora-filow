@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+<meta name="description" content="Ferramentas gratuitas da Filow para quem trabalha com impressão 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=10">
+<link rel="stylesheet" href="/assets/menu.css?v=14">
+<style>
+/* VOICE: painel de controle da oficina, escuro e organizado
+   IDEA: a parede de ferramentas: cada categoria é um quadro com suas ferramentas penduradas
+   PICTURE: blocos de categoria com borda colorida e ícones em quadrados coloridos
+   COLOUR and TYPE: grafite Filow, verde neon #00e485 e uma cor por categoria (as mesmas do menu); Archivo
+   LAYOUT: título Início, aviso em destaque, busca, categorias em faixas */
+:root{color-scheme:dark;--bg:#0c0d0e;--card:#16181a;--ink:#eef0ee;--mute:#9ba19d;--line:#24272a;--g:#00e485;--fld:#101214;--co:#00e485;--warn:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.pg{max-width:1340px;margin:0 auto;padding:30px clamp(16px,3vw,44px) 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/assets/menu.js?v=17"></script>
+<style>
+.hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid #00e48526;background:radial-gradient(120% 140% at 100% 0%,#0c3a26 0%,#0d0e10 55%);box-shadow:0 0 50px -30px #00e48533 inset;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:20px}
+.hero small{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.025em;margin:10px 0 12px;font-weight:800}
+.hero h1 span{color:var(--g);text-shadow:0 0 18px #00e48533}
+.hero p{color:#a1a5aa;margin:0 0 22px;max-width:48ch;font-size:17px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:background .15s,box-shadow .15s,border-color .15s}
+.b1{background:var(--g);color:#04110a;box-shadow:0 0 16px -8px #00e48566}.b1:hover{background:#19f095;box-shadow:0 0 20px -6px #00e48580}
+.b2{border:1px solid #2a2d31;color:var(--ink)}.b2:hover{border-color:#3a3e43;background:#121316}
+.b1 svg{width:18px;height:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chips span{font-size:12.5px;border:1px solid #1f2225;border-radius:999px;padding:4px 11px;color:#8c9096;background:#0d0e10}
+.vis{position:relative;height:220px}.vis span{position:absolute;left:50%;transform:translateX(-50%);height:16px;border-radius:5px;background:linear-gradient(90deg,#00e485,#00b86b);box-shadow:0 0 24px #00e48540}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.vis{display:none}}
+.busca{position:sticky;top:0;z-index:5;padding:4px 0 6px;background:linear-gradient(var(--bg) 80%,transparent)}
+@media(max-width:999px){.busca{top:61px}}
+.busca label{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:54px;transition:border-color .15s}
+.busca label:focus-within{border-color:var(--g)}
+.busca svg{width:20px;height:20px;color:#6e7378;flex:none}
+.busca input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:16px;min-height:50px}
+.busca kbd{font:12px Manrope,sans-serif;color:#6e7378;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.cat{--c:#00e485;margin-top:30px}
+.cat header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat h2{font-size:19px;font-weight:700}
+.cat header small{margin-left:auto;font-size:13px;color:#5f6368}
+.ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.ci svg{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{position:relative;display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:var(--card);border:1px solid #1a1c1f;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 12%,#0f1012);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);transition:background .18s}
+.card .ic svg{width:22px;height:22px}
+.card .tx{display:grid;gap:3px;flex:1}
+.card b{font-size:16px;color:#fff}
+.card .tx span{font-size:13.5px;line-height:1.4;color:#8c9096}
+.card .go{width:20px;height:20px;flex:none;color:#fff;opacity:.5;transition:transform .18s,opacity .18s,color .18s}.card .go svg{width:20px;height:20px}
+a.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 14px 30px -16px color-mix(in srgb,var(--c) 28%,transparent)}
+a.card:hover .go{opacity:1;transform:translateX(3px);color:var(--c)}
+a.card:hover .ic{background:color-mix(in srgb,var(--c) 22%,#0f1012)}
+.card .tags{position:absolute;top:12px;right:14px;display:flex;gap:6px}.card em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.card em.cta{display:none;background:#00e48522;color:#00e485}body.sem-pro .card em.cta{display:inline-block}.card em.lv{background:#38bdf826;color:#7dd3fc}
+.card em.nv{background:var(--g);color:#04110a}.card em.br{background:#17191c;color:#6e7378}
+.card.off{opacity:.55;cursor:default}.card.off .go{display:none}
+.vazio{text-align:center;color:var(--mute);padding:40px 0}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+</style>
+<main class="pg">
+ <section class="hero"><div><small>Colecione · Crie · Explore</small><h1>Calcule. Imprima. <span>Lucre.</span></h1><p>Calcule o preço real de cada peça, otimize projetos 3MF e troque de impressora sem perder configuração.</p><div class="btns"><a class="b1" href="/calculadora/">Abrir calculadora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><a class="b2" href="/assinar/">Conheça o Filow Pro</a></div><div class="chips"><span>Bambu Lab</span><span>Flashforge</span><span>Creality</span><span>Snapmaker</span><span>Anycubic</span><span>Elegoo</span></div></div><div class="vis" aria-hidden="true"><span style="bottom:20px;width:108px;opacity:0.35"></span><span style="bottom:40px;width:126px;opacity:0.43"></span><span style="bottom:60px;width:144px;opacity:0.51"></span><span style="bottom:80px;width:162px;opacity:0.59"></span><span style="bottom:100px;width:180px;opacity:0.67"></span><span style="bottom:120px;width:162px;opacity:0.75"></span><span style="bottom:140px;width:144px;opacity:0.83"></span><span style="bottom:160px;width:126px;opacity:0.91"></span><span style="bottom:180px;width:108px;opacity:0.99"></span></div></section>
+ <div class="busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar ferramenta: preço, filamento, impressora, 3MF…" aria-label="Buscar ferramenta" autocomplete="off"><kbd>/</kbd></label></div>
+ <div id="cats"></div>
+ <p class="vazio" id="vazio" hidden>Nenhuma ferramenta encontrada.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=12"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{
+const {CATS,svg}=window.FilowMenu;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const busca=t=>esc((t.n+' '+t.d).toLowerCase());
+const seta='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
+const tile=t=>{const corpo=`<span class="ic">${svg(t.i)}</span><span class="tx"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></span>`;
+ return t.h?`<a class="card" href="${t.h}" data-s="${busca(t)}"><span class="tags">${t.livre?'<em class="lv">Grátis</em>':'<em class="cta">Pro</em>'}${t.novo?'<em class="nv">Novo</em>':''}</span>${corpo}<span class="go">${seta}</span></a>`:`<div class="card off" aria-disabled="true" data-s="${busca(t)}"><span class="tags"><em class="br">Em breve</em></span>${corpo}</div>`};
+document.getElementById('cats').innerHTML=CATS.map(c=>{const n=c.t.filter(t=>t.h).length;return `<section class="cat" style="--c:${c.c}"><header><span class="ci">${svg(c.i)}</span><h2>${esc(c.n)}</h2><small>${c.conta?'salvo na sua conta':n?n+(n>1?' disponíveis':' disponível'):'em breve'}</small></header><div class="cards">${c.t.map(tile).join('')}</div></section>`}).join('');
+const q=document.getElementById('q'),tira=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+q.addEventListener('input',()=>{const v=tira(q.value.trim().toLowerCase());let n=0;
+ document.querySelectorAll('.cat').forEach(c=>{let k=0;c.querySelectorAll('.card').forEach(t=>{const ok=!v||tira(t.dataset.s).includes(v);t.hidden=!ok;if(ok)k++});c.hidden=!k;n+=k});
+ document.getElementById('vazio').hidden=n>0});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
+}
+</script>
+</body>
+</html>
