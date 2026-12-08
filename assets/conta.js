@@ -57,7 +57,9 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-sair]')&&sb)await sb.auth.signOut();
 });
 $('dcGoogle').addEventListener('click',async()=>{if(!sb)return;const b=$('dcGoogle');b.disabled=true;msg('Abrindo o Google…');
- try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:voltar(),queryParams:{prompt:'select_account'}}});if(error)throw error}
+ try{let ativo=true;try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const j=await r.json();ativo=!!(j.external&&j.external.google)}catch(_){}
+  if(!ativo)throw new Error('provider is not enabled');
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:voltar(),queryParams:{prompt:'select_account'}}});if(error)throw error}
  catch(err){msg(traduz(err),'er');b.disabled=false}});
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-fechar]')||e.target===dlg)fechar();const b=e.target.closest('#dcAbas button');if(b)setModo(b.dataset.a)});
 $('dcEsqueci').addEventListener('click',()=>setModo(modo==='recuperar'?'entrar':'recuperar'));
