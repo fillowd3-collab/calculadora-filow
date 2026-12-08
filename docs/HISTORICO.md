@@ -5,6 +5,10 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ---
 
+## 08/12/2026, noite
+
+- **Calculadora de escala mais simples.** Agora são só dois campos grandes, "Tamanho atual da peça" e "Tamanho que você quer", cada um com mm/cm/m. O resultado em % aparece em destaque, com "Copiar escala" e "Limpar". Saíram as abas de miniatura, porcentagem e metros ↔ gramas, a pedido, para ficar fácil de preencher. Onde: bloco "Calculadora de Escala" em `ferramentas/gerar_paginas.py`.
+
 ## 08/12/2026, tarde
 
 - **Novas ferramentas: Gerador 3D e Utilidades.**

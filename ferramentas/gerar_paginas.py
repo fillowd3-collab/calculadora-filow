@@ -15,7 +15,7 @@ RODAPE = '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.11
 '''
 CSSH = '''<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>'''
 def pagina(pasta, titulo, desc, sub, corpo, scripts, tipo=''):
-    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}>\n<script src="/assets/menu.js?v=14"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
+    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}>\n<script src="/assets/menu.js?v=15"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
     os.makedirs(os.path.join(RAIZ, pasta), exist_ok=True)
     open(os.path.join(RAIZ, pasta, 'index.html'), 'w', encoding='utf-8').write(html)
 
@@ -91,45 +91,43 @@ corpo = f'''<main class="gen"><div class="painel">
 pagina('caixas', 'Gerador de Caixas', 'Caixas com tampa e divisórias sob medida para imprimir em 3D.', 'Informe as medidas internas e baixe uma caixa sob medida, com tampa de encaixe e divisórias, pronta para fatiar.', corpo, SC3D + '<script type="module" src="/assets/caixa3d.js?v=1"></script>\n')
 print('ok')
 
-# ---------- Calculadora de Escala ----------
+# ---------- Calculadora de Escala (versão simples: 2 campos) ----------
 CSSU = '''<style>.abas3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.abas3 button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:12px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.abas3 button[aria-selected=true]{background:#00e485;color:#04110a;border-color:#00e485}
 .res4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.res4 div{background:#0c0d0f;border:1px solid #1d2023;border-radius:14px;padding:14px}.res4 small{display:block;color:#8c9096;font-size:13px}.res4 b{font-size:24px;font-weight:800}.res4 .dest b{color:var(--g)}
 .copiar{border:1px solid #2a2d31;background:none;color:#c9ccca;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}.copiar:hover{color:#fff}</style>'''
-corpo = CSSU + f'''<main class="gen um"><div class="painel">
-<div class="abas3" role="tablist"><button type="button" role="tab" data-a="medida" aria-selected="true">Por medida</button><button type="button" role="tab" data-a="mini" aria-selected="false">Escala de miniatura</button><button type="button" role="tab" data-a="pct" aria-selected="false">Por porcentagem</button><button type="button" role="tab" data-a="fil" aria-selected="false">Filamento: metros ↔ gramas</button></div>
-<section class="bloco" data-p="medida"><h2>Quero que a peça tenha uma medida certa</h2>
-<div class="cps">{cp("Largura atual (X)", num("mx","mm",0))}{cp("Profundidade atual (Y)", num("my","mm",0))}{cp("Altura atual (Z)", num("mz","mm",0))}</div>
-<div class="cps" style="margin-top:12px"><label class="cp"><span>Medida que vou fixar</span><div class="in"><select id="meixo"><option value="z">Altura (Z)</option><option value="x">Largura (X)</option><option value="y">Profundidade (Y)</option></select></div></label>{cp("Nova medida", num("mnova","mm",0))}</div>
-<div class="res4" id="rmedida"></div><p class="dica">As medidas atuais aparecem no fatiador quando você seleciona a peça. Coloque a escala em porcentagem (%) no campo de escala do fatiador, com as proporções travadas.</p></section>
-<section class="bloco" data-p="mini" hidden><h2>Miniaturas e colecionáveis</h2>
-<div class="cps">{cp("Tamanho real", num("rreal","cm",0))}<label class="cp"><span>Escala</span><div class="in"><select id="resc"><option value="6">1:6 (action figure 30 cm)</option><option value="8">1:8</option><option value="10">1:10</option><option value="12" selected>1:12 (action figure 15 cm)</option><option value="18">1:18</option><option value="24">1:24</option><option value="35">1:35 (militar)</option><option value="43">1:43 (carrinhos)</option><option value="50">32 mm (~1:50, RPG)</option><option value="56">28 mm (~1:56, RPG)</option><option value="64">1:64 (Hot Wheels)</option><option value="72">1:72</option></select></div></label>{cp("Altura atual no fatiador (opcional)", num("ratual","mm",0))}</div>
-<div class="res4" id="rmini"></div><p class="dica">Ex.: um personagem de 1,80 m em 1:12 fica com 15 cm. Para pessoas, use a altura da pessoa; para carros, o comprimento.</p></section>
-<section class="bloco" data-p="pct" hidden><h2>Aplicar uma porcentagem</h2>
-<div class="cps">{cp("Largura (X)", num("px","mm",0))}{cp("Profundidade (Y)", num("py","mm",0))}{cp("Altura (Z)", num("pz","mm",0))}{cp("Escala", num("pp","%",0))}</div><div class="res4" id="rpct"></div></section>
-<section class="bloco" data-p="fil" hidden><h2>Quanto filamento é isso?</h2>
-<div class="cps"><label class="cp"><span>Material</span><div class="in"><select id="fmat"><option value="1.24">PLA (1,24 g/cm³)</option><option value="1.27">PETG (1,27 g/cm³)</option><option value="1.04">ABS (1,04 g/cm³)</option><option value="1.07">ASA (1,07 g/cm³)</option><option value="1.21">TPU (1,21 g/cm³)</option><option value="1.14">Nylon/PA (1,14 g/cm³)</option><option value="1.20">PC (1,20 g/cm³)</option><option value="1.30">PLA-CF (1,30 g/cm³)</option></select></div></label><label class="cp"><span>Diâmetro</span><div class="in"><select id="fdia"><option value="1.75">1,75 mm</option><option value="2.85">2,85 mm</option></select></div></label>{cp("Metros", num("fm","m",0))}{cp("Gramas", num("fg","g",0))}</div>
-<div class="res4" id="rfil"></div><p class="dica">Preencha metros <b>ou</b> gramas: o outro campo é calculado. O fatiador costuma mostrar os dois, mas aqui você confere quanto sobra no carretel.</p></section>
+CSSE = '''<style>.esc{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);display:grid;gap:14px}
+.esc .lin{display:flex;align-items:center;justify-content:space-between;gap:10px}.esc .lin span{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a1a5aa}
+.un{display:flex;background:#0c0d0f;border:1px solid #2a2d31;border-radius:11px;padding:3px}.un button{border:0;background:none;color:#a1a5aa;border-radius:8px;min-width:42px;min-height:32px;font-weight:700;font-size:14px}.un button[aria-pressed=true]{background:var(--g);color:#04110a}
+.grande{width:100%;background:#0c0d0f;border:1px solid #2a2d31;border-radius:16px;color:var(--ink);font:800 clamp(38px,9vw,54px)/1 Manrope,system-ui,sans-serif;text-align:center;padding:22px 12px;-moz-appearance:textfield}.grande::-webkit-inner-spin-button,.grande::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.grande::placeholder{color:#33373c}.grande:focus{border-color:var(--g);outline:none}
+.seta{justify-self:center;width:38px;height:38px;border-radius:50%;border:1px solid #2a2d31;display:grid;place-items:center;color:#a1a5aa}
+.resE{border:1px solid #00e48533;background:linear-gradient(180deg,#0d1a14,#0c0d0f);border-radius:18px;padding:22px 16px;text-align:center;margin-top:4px}.resE b{display:block;font-size:clamp(40px,10vw,58px);font-weight:800;color:var(--g);line-height:1.05}.resE.vazio b{color:#3a3e43}.resE p{margin:8px 0 0;color:#a1a5aa;font-size:15px}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acoes button{min-height:48px;border-radius:13px;border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}.acoes button:hover{color:#fff;border-color:#3a3e43}.acoes .pri{background:var(--g);border-color:var(--g);color:#04110a}.acoes .pri:disabled{opacity:.35;cursor:default}
+.esc .dica{text-align:center;margin:2px 0 0}</style>'''
+UN = '<div class="un" role="group" aria-label="Unidade">' + ''.join(f'<button type="button" data-u="{u}" aria-pressed="{str(u=="mm").lower()}">{u}</button>' for u in ('mm','cm','m')) + '</div>'
+corpo = CSSE + f'''<main class="wrap" style="padding:8px max(3vw,14px) 48px"><div class="esc">
+<div class="lin"><span id="l1">Tamanho atual da peça</span>{UN.replace('class="un"','class="un" data-c="a"')}</div>
+<input class="grande" id="ea" type="number" min="0" step="any" inputmode="decimal" placeholder="0" aria-labelledby="l1">
+<div class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg></div>
+<div class="lin"><span id="l2">Tamanho que você quer</span>{UN.replace('class="un"','class="un" data-c="b"')}</div>
+<input class="grande" id="eb" type="number" min="0" step="any" inputmode="decimal" placeholder="0" aria-labelledby="l2">
+<div class="resE vazio" id="res" role="status"><b id="pct">--%</b><p id="txt">Preencha os dois tamanhos para ver a escala</p></div>
+<div class="acoes"><button type="button" class="pri" id="cop" disabled>Copiar escala</button><button type="button" id="limpar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>Limpar</button></div>
+<p class="dica">Use a mesma medida nos dois campos (ex.: a altura). No fatiador, selecione a peça, deixe a <b>escala uniforme</b> ligada (cadeado fechado) e digite a porcentagem.</p>
 </div></main>'''
-JS_ESC = r'''<script>
-{const $=id=>document.getElementById(id),n=v=>parseFloat(String(v).replace(',','.'))||0,f=(v,d=1)=>(isFinite(v)?v:0).toLocaleString('pt-BR',{maximumFractionDigits:d});
-const box=(t,v,dest,cp)=>`<div class="${dest?'dest':''}"><small>${t}</small><b>${v}</b>${cp?`<br><button type="button" class="copiar" data-cp="${cp}">Copiar</button>`:''}</div>`;
-document.querySelector('.abas3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.abas3 button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.a)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1500)});
-function medida(){const d={x:n($('mx').value),y:n($('my').value),z:n($('mz').value)},e=$('meixo').value,nv=n($('mnova').value);
- if(!d[e]||!nv){$('rmedida').innerHTML='<p class="dica">Preencha a medida atual do eixo escolhido e a nova medida.</p>';return}
- const k=nv/d[e],pct=k*100;$('rmedida').innerHTML=box('Escala no fatiador',f(pct,2)+' %',1,pct.toFixed(2))+['x','y','z'].filter(a=>d[a]).map(a=>box({x:'Nova largura',y:'Nova profundidade',z:'Nova altura'}[a],f(d[a]*k)+' mm')).join('')}
-function mini(){const r=n($('rreal').value),e=+$('resc').value,a=n($('ratual').value);if(!r){$('rmini').innerHTML='';return}const mm=r*10/e;
- $('rmini').innerHTML=box('Tamanho do modelo',f(mm)+' mm',1)+box('Em centímetros',f(mm/10)+' cm')+(a?box('Escala no fatiador',f(mm/a*100,2)+' %',1,(mm/a*100).toFixed(2)):'')}
-function pct(){const p=n($('pp').value)/100;if(!p){$('rpct').innerHTML='';return}$('rpct').innerHTML=[['px','Nova largura'],['py','Nova profundidade'],['pz','Nova altura']].filter(([i])=>n($(i).value)).map(([i,t])=>box(t,f(n($(i).value)*p)+' mm',1)).join('')||'<p class="dica">Preencha ao menos uma medida.</p>'}
-let ult='fm';function fil(){const den=+$('fmat').value,dia=+$('fdia').value,area=Math.PI*(dia/20)**2,gpm=area*100*den;
- if(ult==='fm'){$('fg').value=n($('fm').value)?(n($('fm').value)*gpm).toFixed(1):''}else{$('fm').value=n($('fg').value)?(n($('fg').value)/gpm).toFixed(2):''}
- const g=n($('fg').value),m=n($('fm').value);$('rfil').innerHTML=box('1 metro pesa',f(gpm,2)+' g')+box('Carretel de 1 kg tem',f(1000/gpm,0)+' m')+(g?box('Do carretel de 1 kg',f(g/10,1)+' %',1)+box('Sobra no carretel',f(Math.max(0,1000-g),0)+' g'):'')}
-['mx','my','mz','meixo','mnova'].forEach(i=>$(i).addEventListener('input',medida));['rreal','resc','ratual'].forEach(i=>$(i).addEventListener('input',mini));['px','py','pz','pp'].forEach(i=>$(i).addEventListener('input',pct));
-$('fm').addEventListener('input',()=>{ult='fm';fil()});$('fg').addEventListener('input',()=>{ult='fg';fil()});['fmat','fdia'].forEach(i=>$(i).addEventListener('input',fil));
-$('rreal').value=180;$('pp').value=100;medida();mini();pct();fil();}
+JS_ESC = r"""<script>
+{const $=id=>document.getElementById(id),n=v=>parseFloat(String(v).replace(',','.'))||0,F={mm:1,cm:10,m:1000},u={a:'mm',b:'mm'},f=(v,d)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});let val='';
+document.querySelectorAll('.un').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;u[g.dataset.c]=b.dataset.u;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+function calc(){const a=n($('ea').value)*F[u.a],b=n($('eb').value)*F[u.b],r=$('res');
+ if(!a||!b){r.classList.add('vazio');$('pct').textContent='--%';$('txt').textContent='Preencha os dois tamanhos para ver a escala';$('cop').disabled=true;val='';return}
+ const k=b/a,p=k*100;val=p.toFixed(2);r.classList.remove('vazio');$('pct').textContent=f(p,2)+'%';$('cop').disabled=false;
+ $('txt').textContent=Math.abs(k-1)<1e-4?'Mesmo tamanho: não precisa mudar a escala':k>1?`A peça fica ${f(k,2)}× maior`:`A peça fica ${f((1-k)*100,1)}% menor`}
+['ea','eb'].forEach(i=>$(i).addEventListener('input',calc));
+$('cop').addEventListener('click',()=>{if(!val)return;navigator.clipboard&&navigator.clipboard.writeText(val);$('cop').textContent='Copiado ✓';setTimeout(()=>$('cop').textContent='Copiar escala',1500)});
+$('limpar').addEventListener('click',()=>{$('ea').value='';$('eb').value='';calc();$('ea').focus()});
+calc();}
 </script>
-'''
-pagina('escala', 'Calculadora de Escala', 'Calcule a escala de peças 3D, miniaturas e quanto filamento usar.', 'Descubra a porcentagem certa para a peça ficar do tamanho que você quer, o tamanho de miniaturas em escala e quantos metros ou gramas de filamento um trabalho usa.', corpo, JS_ESC)
+"""
+pagina('escala', 'Calculadora de Escala', 'Descubra a escala em % para ampliar ou reduzir uma peça no fatiador.', 'Coloque o tamanho atual e o tamanho que você quer: a calculadora mostra a porcentagem para digitar no fatiador.', corpo, JS_ESC)
 
 # ---------- Checklist ----------
 corpo = CSSU + '''<style>.ck{display:grid;gap:8px}.ck label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#0c0d0f;border:1px solid #1d2023;cursor:pointer;font-size:15px;line-height:1.45}.ck label:hover{border-color:#2a2d31}.ck input{width:20px;height:20px;margin-top:1px;accent-color:#00e485;flex:none}.ck label:has(input:checked){border-color:#00e48555;background:#0d1a14}.ck label:has(input:checked) span{color:#8c9096;text-decoration:line-through}.ck small{display:block;color:#6e7378;font-size:13px;text-decoration:none!important;margin-top:2px}

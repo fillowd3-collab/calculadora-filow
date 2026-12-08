@@ -24,7 +24,7 @@
 2. **Precificação:** Calculadora de preço (o modo "Avançado: arquivo fatiado" fica dentro dela). Novos itens desse grupo entram no fim da lista.
 3. **Ferramentas 3D:** Otimizador de projetos 3MF e Conversor de 3MF.
 4. **Gerador 3D:** Chaveiros, Letreiros, QR Code 3D e Caixas (geram arquivos 3MF/STL no navegador).
-5. **Utilidades:** Calculadora de escala (inclui metros ↔ gramas de filamento), Combinação de cores (com misturador de tintas) e Checklist de impressão.
+5. **Utilidades:** Calculadora de escala (tamanho atual → tamanho desejado = % para o fatiador), Combinação de cores (com misturador de tintas) e Checklist de impressão.
 6. **Configurações:** perfil com foto, conta, preferências, plano e pagamento, dados (LGPD).
 
 **Tecnologia:**
@@ -324,7 +324,7 @@
 
 ### 5.11 Utilidades
 
-- **Calculadora de escala (`/escala/`):** quatro abas — por medida (fixa um eixo e calcula a %), escala de miniatura (1:6 a 1:72, 28 mm e 32 mm), por porcentagem e filamento metros ↔ gramas (densidades: PLA 1,24; PETG 1,27; ABS 1,04; ASA 1,07; TPU 1,21; PA 1,14; PC 1,20; PLA-CF 1,30 g/cm³).
+- **Calculadora de escala (`/escala/`):** versão simples, com dois campos grandes ("Tamanho atual da peça" e "Tamanho que você quer"), cada um com unidade mm/cm/m independente. Mostra a escala em % (2 casas), uma frase ("fica 1,5× maior" ou "fica 40% menor") e os botões "Copiar escala" (copia o número com ponto, ex. 150.00) e "Limpar". Até 08/12/2026 tinha abas de miniatura, porcentagem e metros ↔ gramas, que foram removidas para simplificar (ficam no histórico do Git, commit aab45c1).
 - **Combinação de cores (`/cores/`):** harmonias (complementar, análoga, tríade, tons, com neutros) a partir de uma cor ou de uma lista de cores comuns de filamento; o nome da cor mais parecida usa distância no espaço Lab. O **misturador de tintas** mistura no espaço RYB (como tinta: amarelo + azul = verde) e escurece conforme as tintas escuras; é uma aproximação.
 - **Checklist de impressão (`/checklist/`):** 15 itens em três etapas, salvos no navegador (`filow_checklist`).
 
