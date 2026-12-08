@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manutenção · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Sugestões de manutenção para cada impressora 3D, pelas horas de uso.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=13">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+</head>
+<body>
+<script src="/assets/menu.js?v=13"></script>
+<style>
+header{padding:clamp(24px,3vw,34px) 0 26px}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+header p{margin:8px 0 0;max-width:64ch}
+main.wrap{max-width:1000px;padding-block:24px 60px;display:grid;gap:18px}
+.sec{background:var(--card);border:1px solid #1a1c1f;border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;border:0;text-decoration:none}
+.b1{background:var(--g);color:#04110a}.b1:hover{background:#19f095}
+.b2{background:none;border:1px solid #2a2d31;color:var(--ink)}.b2:hover{border-color:#3a3e43;background:#121316}
+.fora{text-align:center;display:grid;gap:14px;justify-items:center;padding:40px 20px}
+.fora .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#38bdf81a;color:#38bdf8}.fora .ic svg{width:30px;height:30px}
+.fora p{margin:0;color:#8c9096;max-width:52ch}
+.imps{display:flex;gap:8px;flex-wrap:wrap}
+.imp{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #23262a;background:#0c0d0f;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.imp[aria-pressed=true]{border-color:#38bdf8;background:#0c1a22;box-shadow:inset 0 0 0 1px #38bdf8}
+.imp .n{display:grid;place-items:center;min-width:22px;height:22px;border-radius:999px;font-size:12px;padding:0 6px;background:#ff8a7a;color:#1a0505}
+.imp .n.am{background:#f5b942;color:#1a1205}.imp .n.ok{background:#00e48533;color:var(--g)}
+.topo2{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.topo2 h2{font-size:22px;font-weight:800}.topo2 .fam{color:#8c9096;font-size:14px;margin-top:4px}
+.horas{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.horas label{display:grid;gap:6px;font-size:14px;color:#a1a5aa}
+.horas .in{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--fld);padding:0 12px;min-height:46px}
+.horas input{width:110px;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:700;text-align:right;outline:none}
+.horas .in span{color:#8c9096;margin-left:6px}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.res3 div{border-radius:14px;padding:14px;background:#0c0d0f;border:1px solid #1d2023}
+.res3 b{display:block;font-size:28px;font-weight:800}.res3 small{color:#8c9096;font-size:13px}
+.res3 .at b{color:#ff8a7a}.res3 .eb b{color:#f5b942}.res3 .ed b{color:var(--g)}
+.tarefas{display:grid;gap:10px}
+.tf{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#0c0d0f;border:1px solid #1d2023}
+.tf .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#15171a;color:#a1a5aa}.tf .ico svg{width:22px;height:22px}
+.tf.atrasada{border-color:#ff8a7a55}.tf.atrasada .ico{background:#ff8a7a1a;color:#ff8a7a}
+.tf.breve{border-color:#f5b94255}.tf.breve .ico{background:#f5b9421a;color:#f5b942}
+.tf.nunca .ico{background:#38bdf81a;color:#38bdf8}
+.tf.emdia .ico{background:#00e4851a;color:var(--g)}
+.tf b{font-size:15.5px}.tf p{margin:3px 0 0;font-size:13.5px;color:#8c9096;line-height:1.45}
+.tf .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#a1a5aa;margin-top:8px;align-items:center}
+.chip{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-radius:999px;padding:3px 9px}
+.chip.atrasada{background:#ff8a7a26;color:#ff8a7a}.chip.breve{background:#f5b94226;color:#f5b942}.chip.emdia{background:#00e48526;color:var(--g)}.chip.nunca{background:#38bdf826;color:#7dd3fc}
+.barra{height:6px;border-radius:99px;background:#1d2023;overflow:hidden;width:140px}.barra i{display:block;height:100%;border-radius:99px}
+.tf .acoes{display:grid;gap:6px;justify-items:stretch;min-width:130px}
+.tf .feito{min-height:40px;padding:0 14px;font-size:14px}
+.tf .desf{background:none;border:0;color:#6e7378;font-size:12.5px;cursor:pointer;padding:2px}
+.tf .desf:hover{color:var(--ink)}
+.filtro{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filtro button{border:1px solid #23262a;background:none;color:#a1a5aa;border-radius:999px;min-height:36px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+.filtro button[aria-pressed=true]{background:#15171a;color:var(--ink);border-color:#3a3e43}
+.nota{font-size:13px;color:#6e7378;margin:6px 0 0}
+.msg{font-size:14px;min-height:1.2em;margin:8px 0 0}.msg.ok{color:var(--g)}.msg.er{color:var(--warn)}
+@media(max-width:640px){.tf{grid-template-columns:40px minmax(0,1fr)}.tf .acoes{grid-column:1/-1;justify-items:stretch;grid-template-columns:1fr auto;align-items:center}.res3 b{font-size:22px}.barra{width:100px}}
+</style>
+<header><div class="wrap"><h1>Manutenção</h1><p>Sugestões de manutenção para cada impressora da sua oficina, pelas horas de uso. Marque o que fez e o site avisa quando é a próxima.</p></div></header>
+<main class="wrap">
+ <section class="sec fora" id="fora" hidden><span class="ic" id="foraIc"></span><h2>Entre para ver a manutenção das suas impressoras</h2><p>A manutenção usa as impressoras que você cadastra na sua conta, com as horas de uso de cada uma.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="b1" type="button" data-criar>Criar conta grátis</button><button class="b2" type="button" data-entrar>Já tenho conta</button></div></section>
+ <section class="sec fora" id="vazio" hidden><span class="ic" id="vazioIc"></span><h2>Cadastre uma impressora primeiro</h2><p>Escolha sua impressora no catálogo, informe o valor e as horas de uso. Depois volte aqui para ver as manutenções.</p><a class="b1" href="/calculadora/#impressoras">Cadastrar impressora</a></section>
+ <section class="sec" id="carregando"><p style="margin:0;color:#8c9096">Carregando suas impressoras…</p></section>
+ <div id="app" hidden style="display:grid;gap:18px">
+  <section class="sec"><div class="imps" id="imps" role="group" aria-label="Escolha a impressora"></div></section>
+  <section class="sec">
+   <div class="topo2"><div><h2 id="nomeImp"></h2><div class="fam" id="fam"></div></div>
+    <div class="horas"><label>Horas de uso da impressora<div class="in"><input id="horas" type="number" min="0" step="1" inputmode="numeric"><span>h</span></div></label><button class="b2" type="button" id="salvarHoras">Atualizar horas</button></div></div>
+   <p class="msg" id="msgHoras" role="status"></p>
+   <div class="res3"><div class="at"><b id="nAt">0</b><small>atrasadas</small></div><div class="eb"><b id="nEb">0</b><small>em breve</small></div><div class="ed"><b id="nEd">0</b><small>em dia</small></div></div>
+  </section>
+  <section class="sec">
+   <div class="filtro" id="filtro"><button type="button" data-f="todas" aria-pressed="true">Todas</button><button type="button" data-f="fazer" aria-pressed="false">Para fazer</button><button type="button" data-f="emdia" aria-pressed="false">Em dia</button></div>
+   <div class="tarefas" id="tarefas"></div>
+   <p class="nota">Intervalos sugeridos com base nos guias dos fabricantes (Bambu Lab, Prusa, Qidi) e na prática de oficina. Imprimindo muito ABS, ASA, nylon ou filamento com fibra, faça antes. Sempre siga o manual da sua impressora.</p>
+  </section>
+ </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=11"></script>
+<script>
+{
+const $=id=>document.getElementById(id),C=()=>window.FilowConta;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+const fh=v=>Math.round(v).toLocaleString('pt-BR');
+const I={bed:'<rect x="3" y="13" width="18" height="5" rx="1.5"/><path d="M6 13V9M18 13V9M9 9h6"/>',noz:'<path d="M8 3h8v6l-2 3h-4L8 9z"/><path d="M11 12v3h2v-3M12 15v5"/>',belt:'<rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>',oil:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',screw:'<path d="M12 3v18M8 6l8 3M8 10l8 3M8 14l8 3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7 2 0 3 2 2 4l-4 3M14 12c4 0 7 1 7 4 0 2-2 3-4 2l-3-4M12 14c0 4-1 7-4 7-2 0-3-2-2-4l4-3M10 12c-4 0-7-1-7-4 0-2 2-3 4-2l3 4"/>',tube:'<path d="M4 20c0-8 4-12 16-16"/><path d="M7 20c0-6 3-9 13-13"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',rod:'<path d="M3 9h18M3 15h18"/><rect x="9" y="6" width="6" height="12" rx="1.5"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',brush:'<path d="M18 3 9 12M7 14c-2 0-3 1.5-3 3.5S3 21 3 21s3 0 4.5-1S10 18 10 16z"/>',bolt:'<path d="M12 3v18M7 8l5-5 5 5"/>',oficina:'<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',printer:'<path d="M5 4h14v16H5z"/><path d="M9 8h6v4l-3 3-3-3z"/><path d="M5 20h14"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]||I.gear}</svg>`;
+$('foraIc').innerHTML=svg('lock');$('vazioIc').innerHTML=svg('printer');
+
+/* ---- perfil de cada impressora pelo nome ---- */
+function perfil(nome){const n=String(nome||'').toLowerCase();
+ const bambu=/bambu|\b(x1|p1s|p1p|p2s|a1|h2d|h2s|h2c|x2d|a2l)\b/.test(n);
+ const carbono=/\b(x1|x1c|x1 carbon|x1e|p1s|p1p|p2s)\b/.test(n)||/x1 ?carbon/.test(n);
+ const a1=/\ba1\b|a1 mini|a2l/.test(n);
+ const h2=/\bh2[dsc]\b|\bx2d\b/.test(n);
+ const fechada=/x1|p1s|p2s|h2[dsc]|x2d|k1|k2|q1|q2|x-plus|x-max|creator|centauri carbon|kobra s1|u1|zr/.test(n)&&!/p1p/.test(n);
+ const multicor=/ams|multicor|a1|p1s|p2s|x1|h2|x2d|ad5x|creator|u1|zr|kobra 3|kobra s1|kobra x|k1c|k2|centauri|hi\b|q2/.test(n);
+ const klipper=/creality|elegoo|anycubic|qidi|flashforge|snapmaker|wondermaker|k1|k2|centauri|kobra|ad5x|creator|u1/.test(n)&&!bambu;
+ let fam=bambu?(carbono?'Bambu Lab com hastes de carbono (X1 / P1 / P2S)':a1?'Bambu Lab série A (guias de aço)':h2?'Bambu Lab série H / X2D':'Bambu Lab'):klipper?'Impressora FDM (Klipper)':'Impressora FDM';
+ return {bambu,carbono,a1,h2,fechada,multicor,fam}}
+function tarefas(p){const T=[
+ {id:'mesa',i:'bed',n:'Limpar a mesa de impressão',d:'Lave a placa com água e detergente neutro; entre impressões, passe álcool isopropílico. Não encoste os dedos na área de impressão.',h:50},
+ {id:'bicofora',i:'noz',n:'Limpar o bico por fora',d:'Com o bico quente (cerca de 200 °C), escove com escova de latão para tirar resíduo queimado. Nunca use escova de aço.',h:50},
+ {id:'correias',i:'belt',n:'Conferir a tensão das correias',d:p.bambu?'Rode a calibração da impressora; se ela avisar ou aparecerem marcas na peça, ajuste a tensão como no wiki da Bambu Lab.':'Correias devem estar firmes, sem folga. Com folga aparecem degraus e camadas desalinhadas.',h:200},
+ ...(p.carbono?[{id:'carbono',i:'rod',n:'Limpar as hastes de carbono do eixo X',d:'Passe pano sem fiapos com álcool isopropílico. NÃO use óleo nem graxa nas hastes de carbono.',h:100}]:[]),
+ ...(p.a1?[{id:'guiasaco',i:'oil',n:'Limpar e lubrificar as guias de aço (X e Y)',d:'Limpe as guias com pano e aplique óleo leve, deslizando o carro e a mesa para espalhar. A própria A1 costuma avisar perto de 150 h.',h:150}]:
+   [{id:'guias',i:'oil',n:p.carbono?'Limpar e lubrificar as guias do eixo Y':'Limpar e lubrificar guias e eixos',d:p.carbono?'Limpe as guias de aço do eixo Y e aplique uma gota de óleo leve. Não lubrifique as hastes de carbono.':'Limpe as guias e eixos com pano e aplique lubrificante leve indicado pelo fabricante.',h:300}]),
+ {id:'fusoz',i:'screw',n:'Limpar e lubrificar o fuso do eixo Z',d:'Tire a poeira e os restos de plástico, aplique uma camada fina de graxa e suba e desça a mesa para espalhar.',h:500},
+ {id:'coldpull',i:'noz',n:'Limpeza interna do bico (cold pull)',d:'Faça puxadas a frio para tirar resíduos de dentro do bico e evitar entupimento. Faça antes se notar falta de extrusão.',h:250},
+ {id:'extrusora',i:'gear',n:'Limpar as engrenagens da extrusora',d:'Tire o pó de filamento das engrenagens com escova pequena ou ar comprimido.',h:300},
+ {id:'ventoinhas',i:'fan',n:'Limpar ventoinhas e retirar poeira',d:'Ventoinha da peça, do hotend e da placa: tire a poeira com ar comprimido ou pincel, com a impressora desligada.',h:300},
+ {id:'ptfe',i:'tube',n:'Conferir o tubo PTFE e os engates',d:'Veja se o tubo não está amassado, gasto ou escapando do engate. Troque se houver atrito ou falhas na alimentação.',h:500},
+ {id:'parafusos',i:'bolt',n:'Conferir parafusos e cabos',d:'Reaperte parafusos da estrutura e da mesa e veja se nenhum cabo está esticado, roçando ou com mau contato.',h:500},
+ {id:'firmware',i:'chip',n:'Atualizar o firmware e o fatiador',d:'Atualizações corrigem falhas e melhoram calibrações. Atualize com a impressora parada.',h:300},
+ {id:'bico',i:'noz',n:'Trocar o bico',d:'Bico de latão gasta: ~800 a 1.500 h com PLA/PETG, mas só 100 a 300 h com filamento com fibra (aí use bico de aço endurecido).',h:1000},
+ ...(p.bambu?[{id:'wiper',i:'brush',n:'Conferir o limpador do bico (wiper)',d:'Veja se a borracha/escova que limpa o bico não está rasgada ou cheia de resíduo. Troque se estiver danificada.',h:300}]:[]),
+ ...(p.fechada?[{id:'filtro',i:'filter',n:'Trocar o filtro de ar (carvão ativado)',d:'Com uso de ~8 h por dia, a Bambu Lab recomenda trocar a cada 3 meses; em produção, todo mês. Com ABS/ASA o filtro satura antes.',h:700}]:[]),
+ ...(p.multicor?[{id:'multicor',i:'box',n:'Limpar o sistema multicor e trocar a sílica',d:'Tire o pó de filamento das entradas e engrenagens do AMS / sistema de cores e troque ou seque a sílica para manter o filamento seco.',h:300}]:[]),
+ {id:'mesatroca',i:'bed',n:'Avaliar a troca da placa de impressão',d:'Placas PEI duram em média 1.500 a 2.500 h. Troque se a peça parar de grudar mesmo com a placa limpa.',h:2000},
+ {id:'correiastroca',i:'belt',n:'Avaliar a troca das correias',d:'Correias costumam durar milhares de horas. Troque se estiverem desfiando, com dentes gastos ou rachadas.',h:4000}];
+ return T}
+
+/* ---- estado ---- */
+let imps=[],reg={},sel=null,filtro='todas',u=null;
+function status(t,h){const r=(reg[sel]||{})[t.id];if(!r)return {st:'nunca',rest:null,pct:0};if(r.nao)return {st:'atrasada',rest:null,pct:1,r};const uso=h-num(r.h),rest=t.h-uso,pct=Math.max(0,Math.min(1,uso/t.h));return {st:rest<0?'atrasada':rest<=t.h*.15?'breve':'emdia',rest,pct,r}}
+const ROT={atrasada:'Atrasada',breve:'Em breve',emdia:'Em dia',nunca:'Responda'};
+const COR={atrasada:'#ff8a7a',breve:'#f5b942',emdia:'#00e485',nunca:'#38bdf8'};
+const ORD={atrasada:0,nunca:1,breve:2,emdia:3};
+function contar(imp){const h=num(imp.usadas);const L=tarefas(perfil(imp.nome)).map(t=>status2(imp.id,t,h));return {at:L.filter(x=>x==='atrasada').length,eb:L.filter(x=>x==='breve').length,ed:L.filter(x=>x==='emdia').length}}
+function status2(id,t,h){const r=(reg[id]||{})[t.id];if(!r)return 'nunca';if(r.nao)return 'atrasada';const rest=t.h-(h-num(r.h));return rest<0?'atrasada':rest<=t.h*.15?'breve':'emdia'}
+function desenha(){
+ $('imps').innerHTML=imps.map(i=>{const c=contar(i),n=c.at||c.eb;return `<button type="button" class="imp" data-id="${esc(i.id)}" aria-pressed="${i.id===sel}">${esc(i.nome)}${n?`<span class="n${c.at?'':' am'}" title="${c.at?c.at+' atrasada(s)':c.eb+' em breve'}">${n}</span>`:''}</button>`}).join('');
+ const imp=imps.find(i=>i.id===sel);if(!imp)return;
+ const p=perfil(imp.nome),h=num(imp.usadas);
+ $('nomeImp').textContent=imp.nome;$('fam').textContent=p.fam+' · '+fh(h)+' h de uso';
+ if(document.activeElement!==$('horas'))$('horas').value=Math.round(h);
+ const L=tarefas(p).map(t=>({t,...status(t,h)})).sort((a,b)=>ORD[a.st]-ORD[b.st]||(a.rest??0)-(b.rest??0)||a.t.h-b.t.h);
+ $('nAt').textContent=L.filter(x=>x.st==='atrasada').length;$('nEb').textContent=L.filter(x=>x.st==='breve').length;$('nEd').textContent=L.filter(x=>x.st==='emdia').length;
+ const V=L.filter(x=>filtro==='todas'||(filtro==='fazer'?x.st!=='emdia':x.st==='emdia'));
+ $('tarefas').innerHTML=V.length?V.map(({t,st,rest,pct,r})=>`<div class="tf ${st}"><span class="ico">${svg(t.i)}</span><div><b>${esc(t.n)}</b><p>${esc(t.d)}</p>
+  <div class="meta"><span class="chip ${st}">${ROT[st]}</span><span>a cada ${fh(t.h)} h</span>${r&&r.nao?'<span>você marcou que ainda não fez: faça assim que puder</span>':r?`<span>feita com ${fh(r.h)} h${r.em?' · '+new Date(r.em).toLocaleDateString('pt-BR'):''}</span><span>${rest<0?'passou '+fh(-rest)+' h':'faltam '+fh(rest)+' h'}</span><span class="barra"><i style="width:${Math.round(pct*100)}%;background:${COR[st]}"></i></span>`:`<span>já fez essa manutenção nas últimas ${fh(t.h)} h de uso?</span>`}</div></div>
+  <div class="acoes">${!r?`<button class="b1 feito" type="button" data-feito="${t.id}">Sim, já fiz</button><button class="b2 feito" type="button" data-nao="${t.id}">Ainda não</button>`:`<button class="b1 feito" type="button" data-feito="${t.id}">${r.nao||st!=='emdia'?'Fiz agora':'Fiz de novo'}</button><button class="desf" type="button" data-desf="${t.id}">Desfazer</button>`}</div></div>`).join(''):'<p style="color:#8c9096;margin:0">Nada aqui.</p>';
+}
+
+/* ---- dados na conta ---- */
+async function carregar(){
+ const c=C();$('carregando').hidden=false;$('app').hidden=true;$('vazio').hidden=true;
+ const {data,error}=await c.sb.from('dados_usuario').select('impressoras,manutencao').eq('user_id',c.usuario.id).maybeSingle();
+ $('carregando').hidden=true;
+ if(error){$('carregando').hidden=false;$('carregando').innerHTML='<p style="margin:0;color:var(--warn)">Não foi possível carregar. Recarregue a página.</p>';return}
+ imps=(data&&Array.isArray(data.impressoras))?data.impressoras:[];reg=(data&&data.manutencao&&typeof data.manutencao==='object')?data.manutencao:{};
+ if(!imps.length){$('vazio').hidden=false;return}
+ const q=new URLSearchParams(location.search).get('imp');sel=imps.some(i=>i.id===q)?q:(imps.some(i=>i.id===sel)?sel:imps[0].id);
+ $('app').hidden=false;desenha();
+}
+async function salvarReg(){const c=C();const {error}=await c.sb.from('dados_usuario').update({manutencao:reg,atualizado_em:new Date().toISOString()}).eq('user_id',c.usuario.id);if(error)alert('Não foi possível salvar. Verifique a internet e tente de novo.')}
+$('imps').addEventListener('click',e=>{const b=e.target.closest('.imp');if(!b)return;sel=b.dataset.id;$('msgHoras').textContent='';desenha()});
+$('filtro').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;$('filtro').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));desenha()});
+$('tarefas').addEventListener('click',async e=>{const f=e.target.closest('[data-feito]'),d=e.target.closest('[data-desf]'),n=e.target.closest('[data-nao]');if(!f&&!d&&!n)return;
+ const imp=imps.find(i=>i.id===sel);if(!imp)return;reg[sel]=reg[sel]||{};
+ if(f)reg[sel][f.dataset.feito]={h:Math.round(num(imp.usadas)),em:new Date().toISOString()};else if(n)reg[sel][n.dataset.nao]={nao:true,em:new Date().toISOString()};else delete reg[sel][d.dataset.desf];
+ desenha();await salvarReg()});
+$('salvarHoras').addEventListener('click',async()=>{const imp=imps.find(i=>i.id===sel);if(!imp)return;const v=Math.max(0,Math.round(num($('horas').value)));
+ const c=C();const {data,error}=await c.sb.from('dados_usuario').select('impressoras').eq('user_id',c.usuario.id).maybeSingle();
+ if(error||!data){$('msgHoras').className='msg er';$('msgHoras').textContent='Não foi possível salvar.';return}
+ const lista=(data.impressoras||[]).map(i=>i.id===sel?{...i,usadas:v}:i);
+ const r=await c.sb.from('dados_usuario').update({impressoras:lista,atualizado_em:new Date().toISOString()}).eq('user_id',c.usuario.id);
+ if(r.error){$('msgHoras').className='msg er';$('msgHoras').textContent='Não foi possível salvar.';return}
+ imps=lista;try{localStorage.setItem('calc3d_imp',JSON.stringify(lista))}catch(e){}
+ $('msgHoras').className='msg ok';$('msgHoras').textContent='Horas atualizadas.';desenha()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-criar],[data-entrar]');if(b&&C())C().abrir(b.hasAttribute('data-criar')?'criar':'entrar')});
+let uid=null;
+const esperar=()=>{if(!C())return setTimeout(esperar,50);C().onUser(us=>{u=us;const novo=us?us.id:null;
+ if(!us){uid=null;$('fora').hidden=false;$('app').hidden=true;$('vazio').hidden=true;$('carregando').hidden=true;return}
+ $('fora').hidden=true;if(novo!==uid){uid=novo;carregar()}})};esperar();
+}
+</script>
+</body>
+</html>
