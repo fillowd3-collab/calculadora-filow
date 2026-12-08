@@ -1,11 +1,12 @@
 /* Gerador de Chaveiros e Letreiros (texto em relevo sobre base) */
-import * as G from './gerador3d.js';
+import * as G from './gerador3d.js?v=2';
 const $ = id => document.getElementById(id);
 const TIPO = document.body.dataset.tipo === 'letreiro' ? 'letreiro' : 'chaveiro';
 const P = TIPO === 'chaveiro'
  ? {texto: 'FILOW', altura: 10, margem: 3, base: 3, relevo: 1.5, formato: 'contorno', argola: 'esq', furo: 4, furos: false}
  : {texto: 'Colecione\nCrie\nExplore', altura: 25, margem: 6, base: 4, relevo: 2, formato: 'ret', argola: 'nao', furo: 4, furos: true};
 const est = {...P, fonte: 'ArchivoBlack', esp: 0, modo: 'relevo', raio: 4, cor1: '#1e1e1e', cor2: '#00e485', alinhar: 'centro'};
+const salvo = await G.salvoDaURL(TIPO); if (salvo) Object.assign(est, salvo);
 
 /* ---- controles ---- */
 const fontes = G.FONTES.map(f => `<option value="${f.id}">${f.nome}</option>`).join('');
@@ -76,4 +77,5 @@ function botoes(){ $('b3mf').disabled = !objs.length; $('bstl').disabled = !objs
 const nome = () => G.nomeArquivo((TIPO === 'chaveiro' ? 'chaveiro_' : 'letreiro_') + String(est.texto).split('\n')[0]);
 $('b3mf').addEventListener('click', () => G.baixar3MF(objs, nome()));
 $('bstl').addEventListener('click', () => G.baixarSTL(objs, nome()));
+G.ligarBiblioteca({tipo: TIPO, vis, est: () => ({...est}), nome: () => (TIPO === 'chaveiro' ? 'Chaveiro ' : 'Letreiro ') + (String(est.texto).split('\n')[0].trim() || '')});
 gerar();

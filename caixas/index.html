@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerador de Caixas · Ferramentas Filow</title>
+<title>Caixas e Organizadores · Ferramentas Filow</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0d0e10">
 
-<meta name="description" content="Caixas com tampa e divisórias sob medida para imprimir em 3D.">
+<meta name="description" content="Caixas com tampa e organizadores de gaveta sob medida para imprimir em 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/conta.css?v=11">
@@ -24,35 +24,50 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="/assets/menu.css?v=13">
+<link rel="stylesheet" href="/assets/menu.css?v=14">
 <style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
 <style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
 <link rel="stylesheet" href="/assets/tema.css?v=10">
-<link rel="stylesheet" href="/assets/gerador.css?v=1">
+<link rel="stylesheet" href="/assets/gerador.css?v=2">
 </head>
 <body>
-<script src="/assets/menu.js?v=15"></script>
+<script src="/assets/menu.js?v=16"></script>
 <style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
-<header><div class="wrap"><h1>Gerador de Caixas</h1><p>Informe as medidas internas e baixe uma caixa sob medida, com tampa de encaixe e divisórias, pronta para fatiar.</p></div></header>
+<header><div class="wrap"><h1>Caixas e Organizadores</h1><p>Faça uma caixa sob medida com tampa e divisórias, ou monte um organizador de gaveta em grade, com caixinhas que encaixam lado a lado.</p></div></header>
 <main class="gen"><div class="painel">
-<section class="bloco"><h2><span class="n">1</span>Medidas por dentro</h2>
+<section class="bloco"><h2>O que você quer criar?</h2><div class="seg" data-k="modo"><button type="button" data-v="caixa">Caixa com tampa</button><button type="button" data-v="gaveta">Organizador de gaveta</button></div>
+<p class="dica" data-m="caixa">Uma caixa sob medida, com divisórias iguais e tampa de encaixe.</p><p class="dica" data-m="gaveta" hidden>Divida a gaveta em uma grade e junte quadrados para formar caixas maiores. Tudo segue o mesmo passo, então as caixinhas encaixam lado a lado, bem alinhadas.</p></section>
+<section class="bloco" data-m="caixa"><h2><span class="n">1</span>Medidas por dentro</h2>
 <div class="cps"><label class="cp"><span>Largura</span><div class="in"><input id="larg" type="number" min="10" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Profundidade</span><div class="in"><input id="prof" type="number" min="10" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura</span><div class="in"><input id="alt" type="number" min="5" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Cantos arredondados</span><div class="in"><input id="raio" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
 <div class="cps" style="margin-top:12px"><label class="cp"><span>Parede</span><div class="in"><input id="parede" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Fundo</span><div class="in"><input id="fundo" type="number" min="0.6" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
 <p class="dica">Paredes de 1,6 a 2 mm são resistentes com bico 0,4 mm (4 a 5 linhas).</p></section>
-<section class="bloco"><h2><span class="n">2</span>Divisórias</h2>
+<section class="bloco" data-m="caixa"><h2><span class="n">2</span>Divisórias</h2>
 <div class="cps"><label class="cp"><span>Colunas</span><div class="in"><input id="dx" type="number" min="1" step="1" inputmode="decimal"><span class="u"></span></div></label><label class="cp"><span>Linhas</span><div class="in"><input id="dy" type="number" min="1" step="1" inputmode="decimal"><span class="u"></span></div></label><label class="cp"><span>Espessura</span><div class="in"><input id="ediv" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura das divisórias</span><div class="in"><input id="hdiv" type="number" min="10" step="5" inputmode="decimal"><span class="u">%</span></div></label></div></section>
-<section class="bloco"><h2><span class="n">3</span>Tampa e cores</h2>
+<section class="bloco" data-m="caixa"><h2><span class="n">3</span>Tampa e cores</h2>
 <div class="cp"><span>Tampa</span><div class="seg" data-k="tampa"><button type="button" data-v="encaixe">Tampa de encaixe</button><button type="button" data-v="nao">Sem tampa</button></div></div>
 <div class="cps" id="tampaCps" style="margin-top:12px"><label class="cp"><span>Folga do encaixe</span><div class="in"><input id="folga" type="number" min="0" step="0.05" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Espessura da tampa</span><div class="in"><input id="tt" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura do encaixe</span><div class="in"><input id="encaixe" type="number" min="1" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
 <div class="cps" style="margin-top:12px"><label class="cp"><span>Cor da caixa</span><div class="in"><input id="cor1" type="color"></div></label><label class="cp"><span>Cor da tampa</span><div class="in"><input id="cor2" type="color"></div></label></div>
 <p class="dica">A tampa vem ao lado da caixa, já virada para imprimir sem suporte. Se ficar apertada, aumente a folga (0,3 a 0,4 mm costuma ser ideal).</p></section>
+<section class="bloco" data-m="gaveta" hidden><h2><span class="n">1</span>Medidas da gaveta (por dentro)</h2>
+<div class="cps"><label class="cp"><span>Largura</span><div class="in"><input id="gW" type="number" min="20" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Profundidade</span><div class="in"><input id="gD" type="number" min="20" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Altura das caixinhas</span><div class="in"><input id="gH" type="number" min="8" step="any" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Colunas da grade</span><div class="in"><input id="gx" type="number" min="1" step="1" inputmode="decimal"><span class="u"></span></div></label><label class="cp"><span>Linhas da grade</span><div class="in"><input id="gy" type="number" min="1" step="1" inputmode="decimal"><span class="u"></span></div></label></div>
+<p class="dica">Meça o fundo da gaveta por dentro. Para a altura, deixe uns 3 a 5 mm a menos que a gaveta, para ela fechar.</p></section>
+<section class="bloco" data-m="gaveta" hidden><h2><span class="n">2</span>Monte a grade</h2>
+<p class="dica" style="margin:0 0 10px"><b>Arraste</b> sobre os quadrados para juntar numa caixa maior. <b>Toque</b> numa caixa grande para separar de novo. A parte de cima da grade é o fundo da gaveta.</p>
+<div class="grd" id="grd" aria-label="Grade da gaveta"></div>
+<div class="gbar"><span id="ginfo"></span><span class="bts2"><button type="button" id="gdesf">Desfazer</button><button type="button" id="gsep">Separar tudo</button></span></div></section>
+<section class="bloco" data-m="gaveta" hidden><h2><span class="n">3</span>Como imprimir</h2>
+<div class="cp"><span>Peças</span><div class="seg" data-k="gtipo"><button type="button" data-v="soltas">Caixinhas soltas</button><button type="button" data-v="bandeja">Bandeja única com divisórias</button></div></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Parede</span><div class="in"><input id="gparede" type="number" min="0.8" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Fundo</span><div class="in"><input id="gfundo" type="number" min="0.6" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Cantos arredondados</span><div class="in"><input id="graio" type="number" min="0" step="any" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Folga entre caixinhas</span><div class="in"><input id="gfolga" type="number" min="0" step="0.1" inputmode="decimal"><span class="u">mm</span></div></label><label class="cp"><span>Folga da gaveta (cada lado)</span><div class="in"><input id="gmarg" type="number" min="0" step="0.5" inputmode="decimal"><span class="u">mm</span></div></label></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Cor 1</span><div class="in"><input id="cor1g" type="color"></div></label><label class="cp"><span>Cor 2 (alternada)</span><div class="in"><input id="cor2g" type="color"></div></label></div>
+<p class="dica">Caixinhas soltas cabem em qualquer mesa e você pode reorganizar depois. A bandeja única sai numa peça só, mas precisa caber inteira na mesa da impressora.</p></section>
 </div><div class="vis3d"><div class="tela" id="tela"></div><div class="rod"><div class="med" id="med"></div><p class="aviso2" id="aviso" role="status"></p>
-<div class="bts"><button class="bx1" type="button" id="b3mf" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar 3MF (cores separadas)</button><button class="bx2" type="button" id="bstl" disabled>Baixar STL</button></div><p class="leg3d">Imprima a caixa com a abertura para cima e a tampa com o encaixe para cima.</p></div></div></main>
+<div class="bts"><button class="bx1" type="button" id="b3mf" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar 3MF (cores separadas)</button><button class="bx2" type="button" id="bstl" disabled>Baixar STL</button></div><p class="leg3d">Arraste para girar. No organizador, a prévia mostra as caixinhas como ficam dentro da gaveta.</p></div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=11"></script>
 <script src="/assets/manutencao.js?v=3"></script>
 <script src="/assets/lib/clipper.js?v=1"></script>
 <script src="/assets/zip3mf.js?v=5"></script>
-<script type="module" src="/assets/caixa3d.js?v=1"></script>
+<script type="module" src="/assets/caixa3d.js?v=2"></script>
 </body>
 </html>

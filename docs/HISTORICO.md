@@ -7,6 +7,8 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, noite
 
+- **Biblioteca na Minha oficina.** Novo item "Biblioteca": guarda chaveiros, letreiros, QR codes e caixas (botão "Salvar na biblioteca" em cada gerador) e mostra os orçamentos da calculadora. Abrir, renomear e excluir. Fica leve porque guarda só as configurações e uma miniatura; o arquivo 3D é refeito ao abrir. Nova tabela `public.biblioteca` (`supabase/04-biblioteca.sql`, já executado no Supabase).
+- **Organizador de gaveta.** A página Caixas virou "Caixas e organizadores": além da caixa com tampa, monta uma grade para gavetas. Arrasta para juntar quadrados, toca para separar, e baixa caixinhas soltas (todas no mesmo passo, encaixando alinhadas) ou uma bandeja única com divisórias.
 - **Calculadora de escala mais simples.** Agora são só dois campos grandes, "Tamanho atual da peça" e "Tamanho que você quer", cada um com mm/cm/m. O resultado em % aparece em destaque, com "Copiar escala" e "Limpar". Saíram as abas de miniatura, porcentagem e metros ↔ gramas, a pedido, para ficar fácil de preencher. Onde: bloco "Calculadora de Escala" em `ferramentas/gerar_paginas.py`.
 
 ## 08/12/2026, tarde

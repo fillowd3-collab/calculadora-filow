@@ -8,14 +8,14 @@ HEAD = re.sub(r'<style>\n\s*/\*.*?</style>\n', '', HEAD, flags=re.S) if False el
 def head(titulo, desc):
     h = re.sub(r'<title>.*?</title>', f'<title>{titulo} · Ferramentas Filow</title>', HEAD)
     h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">', h)
-    return h.replace('</head>', '<link rel="stylesheet" href="/assets/gerador.css?v=1">\n</head>')
+    return h.replace('</head>', '<link rel="stylesheet" href="/assets/gerador.css?v=2">\n</head>')
 RODAPE = '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=11"></script>
 <script src="/assets/manutencao.js?v=3"></script>
 '''
 CSSH = '''<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>'''
 def pagina(pasta, titulo, desc, sub, corpo, scripts, tipo=''):
-    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}>\n<script src="/assets/menu.js?v=15"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
+    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}>\n<script src="/assets/menu.js?v=16"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
     os.makedirs(os.path.join(RAIZ, pasta), exist_ok=True)
     open(os.path.join(RAIZ, pasta, 'index.html'), 'w', encoding='utf-8').write(html)
 
@@ -49,7 +49,7 @@ for tipo, pasta, titulo, sub in [
 <div class="cps" style="margin-top:12px"><label class="cp" id="relevoCp"><span>Altura do relevo</span><div class="in">{num("relevo","mm",0.4)}</div></label>{cp("Cor da base", '<input id="cor1" type="color">')}{cp("Cor das letras", '<input id="cor2" type="color">')}</div>
 <p class="dica">As cores servem para a prévia. No 3MF a base e as letras vêm como peças separadas: no Bambu Studio ou Orca, escolha o filamento de cada uma. "Rente à base" deixa a superfície lisa, ótimo para troca de cor por camada.</p></section>
 </div>{visor("Arraste para girar, use a roda do mouse ou dois dedos para aproximar.")}</main>'''
-    pagina(pasta, titulo, f'Gerador de {tipo}s 3D personalizados para imprimir.', sub, corpo, SC3D + '<script type="module" src="/assets/texto3d.js?v=1"></script>\n', tipo)
+    pagina(pasta, titulo, f'Gerador de {tipo}s 3D personalizados para imprimir.', sub, corpo, SC3D + '<script type="module" src="/assets/texto3d.js?v=2"></script>\n', tipo)
 
 # ---------- QR Code ----------
 corpo = f'''<main class="gen"><div class="painel">
@@ -72,23 +72,38 @@ corpo = f'''<main class="gen"><div class="painel">
 <div class="cps" style="margin-top:12px">{cp("Altura do relevo", num("rel","mm",0.4))}{cp("Cor da base", '<input id="cor1" type="color">')}{cp("Cor do QR", '<input id="cor2" type="color">')}</div>
 <p class="dica">Para ler bem, o QR precisa de contraste: base clara e quadradinhos escuros. Teste com a câmera do celular na prévia antes de imprimir.</p></section>
 </div>{visor("A leitura impressa funciona melhor com cada quadradinho maior que 1,2 mm.")}</main>'''
-pagina('qrcode', 'Gerador de QR Code 3D', 'QR code 3D para imprimir: link, WhatsApp ou Wi-Fi.', 'Transforme um link, seu WhatsApp ou a senha do Wi-Fi em uma placa ou chaveiro com QR code para imprimir em duas cores.', corpo, SC3D + '<script src="/assets/lib/qrcode.js?v=1"></script>\n<script type="module" src="/assets/qr3d.js?v=1"></script>\n')
+pagina('qrcode', 'Gerador de QR Code 3D', 'QR code 3D para imprimir: link, WhatsApp ou Wi-Fi.', 'Transforme um link, seu WhatsApp ou a senha do Wi-Fi em uma placa ou chaveiro com QR code para imprimir em duas cores.', corpo, SC3D + '<script src="/assets/lib/qrcode.js?v=1"></script>\n<script type="module" src="/assets/qr3d.js?v=2"></script>\n')
 
-# ---------- Caixas ----------
+# ---------- Caixas e organizador de gaveta ----------
 corpo = f'''<main class="gen"><div class="painel">
-<section class="bloco"><h2><span class="n">1</span>Medidas por dentro</h2>
+<section class="bloco"><h2>O que você quer criar?</h2>{seg("modo", [("caixa","Caixa com tampa"),("gaveta","Organizador de gaveta")])}
+<p class="dica" data-m="caixa">Uma caixa sob medida, com divisórias iguais e tampa de encaixe.</p><p class="dica" data-m="gaveta" hidden>Divida a gaveta em uma grade e junte quadrados para formar caixas maiores. Tudo segue o mesmo passo, então as caixinhas encaixam lado a lado, bem alinhadas.</p></section>
+<section class="bloco" data-m="caixa"><h2><span class="n">1</span>Medidas por dentro</h2>
 <div class="cps">{cp("Largura", num("larg","mm",10))}{cp("Profundidade", num("prof","mm",10))}{cp("Altura", num("alt","mm",5))}{cp("Cantos arredondados", num("raio","mm",0))}</div>
 <div class="cps" style="margin-top:12px">{cp("Parede", num("parede","mm",0.8))}{cp("Fundo", num("fundo","mm",0.6))}</div>
 <p class="dica">Paredes de 1,6 a 2 mm são resistentes com bico 0,4 mm (4 a 5 linhas).</p></section>
-<section class="bloco"><h2><span class="n">2</span>Divisórias</h2>
+<section class="bloco" data-m="caixa"><h2><span class="n">2</span>Divisórias</h2>
 <div class="cps">{cp("Colunas", num("dx","",1,"1"))}{cp("Linhas", num("dy","",1,"1"))}{cp("Espessura", num("ediv","mm",0.8))}{cp("Altura das divisórias", num("hdiv","%",10,"5"))}</div></section>
-<section class="bloco"><h2><span class="n">3</span>Tampa e cores</h2>
+<section class="bloco" data-m="caixa"><h2><span class="n">3</span>Tampa e cores</h2>
 <div class="cp"><span>Tampa</span>{seg("tampa", [("encaixe","Tampa de encaixe"),("nao","Sem tampa")])}</div>
 <div class="cps" id="tampaCps" style="margin-top:12px">{cp("Folga do encaixe", num("folga","mm",0,"0.05"))}{cp("Espessura da tampa", num("tt","mm",0.8))}{cp("Altura do encaixe", num("encaixe","mm",1))}</div>
 <div class="cps" style="margin-top:12px">{cp("Cor da caixa", '<input id="cor1" type="color">')}{cp("Cor da tampa", '<input id="cor2" type="color">')}</div>
 <p class="dica">A tampa vem ao lado da caixa, já virada para imprimir sem suporte. Se ficar apertada, aumente a folga (0,3 a 0,4 mm costuma ser ideal).</p></section>
-</div>{visor("Imprima a caixa com a abertura para cima e a tampa com o encaixe para cima.")}</main>'''
-pagina('caixas', 'Gerador de Caixas', 'Caixas com tampa e divisórias sob medida para imprimir em 3D.', 'Informe as medidas internas e baixe uma caixa sob medida, com tampa de encaixe e divisórias, pronta para fatiar.', corpo, SC3D + '<script type="module" src="/assets/caixa3d.js?v=1"></script>\n')
+<section class="bloco" data-m="gaveta" hidden><h2><span class="n">1</span>Medidas da gaveta (por dentro)</h2>
+<div class="cps">{cp("Largura", num("gW","mm",20))}{cp("Profundidade", num("gD","mm",20))}{cp("Altura das caixinhas", num("gH","mm",8))}</div>
+<div class="cps" style="margin-top:12px">{cp("Colunas da grade", num("gx","",1,"1"))}{cp("Linhas da grade", num("gy","",1,"1"))}</div>
+<p class="dica">Meça o fundo da gaveta por dentro. Para a altura, deixe uns 3 a 5 mm a menos que a gaveta, para ela fechar.</p></section>
+<section class="bloco" data-m="gaveta" hidden><h2><span class="n">2</span>Monte a grade</h2>
+<p class="dica" style="margin:0 0 10px"><b>Arraste</b> sobre os quadrados para juntar numa caixa maior. <b>Toque</b> numa caixa grande para separar de novo. A parte de cima da grade é o fundo da gaveta.</p>
+<div class="grd" id="grd" aria-label="Grade da gaveta"></div>
+<div class="gbar"><span id="ginfo"></span><span class="bts2"><button type="button" id="gdesf">Desfazer</button><button type="button" id="gsep">Separar tudo</button></span></div></section>
+<section class="bloco" data-m="gaveta" hidden><h2><span class="n">3</span>Como imprimir</h2>
+<div class="cp"><span>Peças</span>{seg("gtipo", [("soltas","Caixinhas soltas"),("bandeja","Bandeja única com divisórias")])}</div>
+<div class="cps" style="margin-top:12px">{cp("Parede", num("gparede","mm",0.8))}{cp("Fundo", num("gfundo","mm",0.6))}{cp("Cantos arredondados", num("graio","mm",0))}{cp("Folga entre caixinhas", num("gfolga","mm",0,"0.1"))}{cp("Folga da gaveta (cada lado)", num("gmarg","mm",0,"0.5"))}</div>
+<div class="cps" style="margin-top:12px">{cp("Cor 1", '<input id="cor1g" type="color">')}{cp("Cor 2 (alternada)", '<input id="cor2g" type="color">')}</div>
+<p class="dica">Caixinhas soltas cabem em qualquer mesa e você pode reorganizar depois. A bandeja única sai numa peça só, mas precisa caber inteira na mesa da impressora.</p></section>
+</div>{visor("Arraste para girar. No organizador, a prévia mostra as caixinhas como ficam dentro da gaveta.")}</main>'''
+pagina('caixas', 'Caixas e Organizadores', 'Caixas com tampa e organizadores de gaveta sob medida para imprimir em 3D.', 'Faça uma caixa sob medida com tampa e divisórias, ou monte um organizador de gaveta em grade, com caixinhas que encaixam lado a lado.', corpo, SC3D + '<script type="module" src="/assets/caixa3d.js?v=2"></script>\n')
 print('ok')
 
 # ---------- Calculadora de Escala (versão simples: 2 campos) ----------
@@ -200,3 +215,86 @@ comb();rmix();}
 '''
 pagina('cores', 'Combinação de Cores', 'Combine cores de filamento e misture tintas para peças 3D.', 'Monte paletas que combinam para peças multicor, veja o filamento mais parecido com cada cor e simule misturas de tinta para pintar suas peças.', corpo, JS_COR)
 print('ok2')
+
+# ---------- Biblioteca (Minha oficina) ----------
+CSSB = '''<style>.bib{max-width:1240px;margin:0 auto;padding:20px clamp(14px,3vw,40px) 60px;display:grid;gap:16px}
+.bib .topo2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bib .busca{flex:1 1 240px;max-width:380px}
+.gridB{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cardB{background:var(--card);border:1px solid #1a1c1f;border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.cardB .ft{aspect-ratio:4/3;background:#0e1512 center/cover no-repeat;display:grid;place-items:center;color:#3a4a42;border-bottom:1px solid #1a1c1f}
+.cardB .cx{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
+.cardB .tp{justify-self:start;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#22d3ee;background:#22d3ee14;border-radius:6px;padding:2px 7px}
+.cardB h3{font-size:16px;font-weight:800;line-height:1.25;word-break:break-word}.cardB h3 input{width:100%;font:inherit;background:#0c0d0f;border:1px solid var(--g);border-radius:8px;color:var(--ink);padding:4px 8px}
+.cardB .dt{font-size:12.5px;color:#6e7378}
+.cardB .ac{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.cardB .ac a,.cardB .ac button{min-height:36px;border-radius:10px;border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;padding:0 12px;font:inherit;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.cardB .ac .ab{background:var(--g);border-color:var(--g);color:#04110a;flex:1;justify-content:center}
+.cardB .ac .del[data-c]{border-color:#ff8a7a;color:#ff8a7a}
+.vazioB{background:var(--card);border:1px dashed #2a2d31;border-radius:16px;padding:28px;text-align:center;color:#a1a5aa}.vazioB a{color:var(--g);font-weight:700}
+.bloqB{max-width:560px;margin:10px auto;background:var(--card);border:1px solid #1a1c1f;border-radius:18px;padding:28px;text-align:center;display:grid;gap:12px;justify-items:center}
+.bloqB button{min-height:46px;border-radius:12px;border:0;background:var(--g);color:#04110a;font-weight:800;padding:0 22px}
+.peso{font-size:12.5px;color:#6e7378;margin:0}</style>'''
+corpo = CSSB + f'''<main class="bib">
+<div id="bloq" class="bloqB" hidden><h2>Sua biblioteca fica na conta</h2><p class="dica" style="margin:0">Entre ou crie uma conta grátis para guardar chaveiros, letreiros, QR codes, caixas e orçamentos e abrir de novo quando quiser, em qualquer aparelho.</p><button type="button" id="bEntrar">Entrar ou criar conta</button></div>
+<div id="area" hidden>
+<div class="topo2">{seg("aba", [("pecas","Peças 3D"),("orc","Orçamentos")])}<label class="cp busca"><div class="in"><input id="busca" type="search" placeholder="Buscar pelo nome"></div></label></div>
+<div class="seg" id="filtro" style="margin-top:2px"></div>
+<div id="lista" class="gridB" aria-live="polite"></div>
+<p class="peso" id="peso"></p></div>
+</main>'''
+JS_BIB = r'''<script type="module">
+import * as B from '/assets/bib.js?v=1';
+const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt = s => s ? new Date(s).toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric'}) : '';
+let aba = 'pecas', tipo = '', itens = [], orcs = [];
+$('bEntrar').addEventListener('click', () => window.FilowConta && window.FilowConta.abrir('entrar'));
+document.querySelector('.seg[data-k=aba]').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aba = b.dataset.v; marca(); render() });
+function marca(){ document.querySelectorAll('.seg[data-k=aba] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === aba)); $('filtro').hidden = aba !== 'pecas' }
+$('busca').addEventListener('input', render);
+$('filtro').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tipo = b.dataset.v; render() });
+const CUBO = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>';
+function render(){
+ const q = $('busca').value.trim().toLowerCase();
+ document.querySelectorAll('.seg[data-k=aba] button').forEach(b => b.textContent = (b.dataset.v === 'pecas' ? 'Peças 3D' : 'Orçamentos') + ` (${b.dataset.v === 'pecas' ? itens.length : orcs.length})`);
+ if (aba === 'pecas'){
+  const tipos = [...new Set(itens.map(i => i.tipo))];
+  $('filtro').innerHTML = tipos.length > 1 ? [['', 'Todos'], ...tipos.map(t => [t, (B.TIPOS[t] || {}).nome || t])].map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${v === tipo}">${n}</button>`).join('') : '';
+  const L = itens.filter(i => (!tipo || i.tipo === tipo) && (!q || String(i.nome).toLowerCase().includes(q)));
+  $('lista').innerHTML = !itens.length ? `<div class="vazioB" style="grid-column:1/-1">Nada guardado ainda. Crie uma peça em <a href="/chaveiro/">Chaveiros</a>, <a href="/letreiro/">Letreiros</a>, <a href="/qrcode/">QR Code 3D</a> ou <a href="/caixas/">Caixas</a> e toque em <b>Salvar na biblioteca</b>.</div>`
+   : L.map(i => `<article class="cardB" data-id="${i.id}"><div class="ft" ${i.foto ? `style="background-image:url('${i.foto}')"` : ''}>${i.foto ? '' : CUBO}</div><div class="cx"><span class="tp">${esc((B.TIPOS[i.tipo] || {}).nome || i.tipo)}</span><h3>${esc(i.nome || 'Sem nome')}</h3><span class="dt">Salvo em ${dt(i.atualizado_em)}</span>
+    <div class="ac"><a class="ab" href="${(B.TIPOS[i.tipo] || {}).url || '/'}?b=${i.id}">Abrir</a><button type="button" data-a="ren">Renomear</button><button type="button" class="del" data-a="del">Excluir</button></div></div></article>`).join('') || '<div class="vazioB" style="grid-column:1/-1">Nenhum projeto com esse nome.</div>';
+  $('peso').textContent = itens.length ? `${itens.length} de ${B.LIMITE} projetos. A biblioteca guarda só as configurações e uma miniatura (poucos KB por projeto); o arquivo 3D é refeito na hora ao abrir.` : '';
+ } else {
+  const L = orcs.filter(p => !q || String(p.o?.nome).toLowerCase().includes(q));
+  $('lista').innerHTML = !orcs.length ? '<div class="vazioB" style="grid-column:1/-1">Nenhum orçamento salvo. Na <a href="/calculadora/">Calculadora de preço</a>, toque em <b>Salvar projeto</b>.</div>'
+   : L.map(p => `<article class="cardB"><div class="cx"><span class="tp" style="color:#00e485;background:#00e48514">Orçamento</span><h3>${esc(p.o?.nome || 'Projeto')}</h3><span class="dt">${p.o?.qtd > 1 ? p.o.qtd + ' peças · ' : ''}${p.data ? 'Salvo em ' + dt(p.data) : ''}</span>
+    <div class="ac"><a class="ab" href="/calculadora/?p=${encodeURIComponent(p.id)}#calculadora">Abrir na calculadora</a></div></div></article>`).join('') || '<div class="vazioB" style="grid-column:1/-1">Nenhum orçamento com esse nome.</div>';
+  $('peso').textContent = '';
+ }
+}
+$('lista').addEventListener('click', async e => {
+ const b = e.target.closest('button[data-a]'); if (!b) return; const card = b.closest('[data-id]'), id = card.dataset.id, it = itens.find(x => x.id === id);
+ if (b.dataset.a === 'del'){
+  if (!b.dataset.c){ b.dataset.c = '1'; b.textContent = 'Confirmar?'; setTimeout(() => { if (b.isConnected){ delete b.dataset.c; b.textContent = 'Excluir' } }, 3000); return }
+  b.disabled = true; try { await B.excluir(id); itens = itens.filter(x => x.id !== id); render() } catch(err){ b.disabled = false; b.textContent = 'Erro, tente de novo' }
+ }
+ if (b.dataset.a === 'ren'){
+  const h = card.querySelector('h3'); h.innerHTML = `<input maxlength="80" value="${esc(it.nome)}" aria-label="Novo nome">`; const inp = h.querySelector('input'); inp.focus(); inp.select();
+  const fim = async ok => { if (!inp.isConnected) return; const n = inp.value.trim(); if (ok && n && n !== it.nome){ try { await B.renomear(id, n); it.nome = n } catch(err){} } render() };
+  inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') fim(true); if (ev.key === 'Escape') fim(false) }); inp.addEventListener('blur', () => fim(true));
+ }
+});
+async function carregar(u){
+ $('bloq').hidden = !!u; $('area').hidden = !u; if (!u) return;
+ $('lista').innerHTML = '<div class="vazioB" style="grid-column:1/-1">Carregando…</div>';
+ try { itens = await B.listar() || [] } catch(e){ itens = []; $('lista').innerHTML = '<div class="vazioB" style="grid-column:1/-1">Não foi possível carregar a biblioteca agora.</div>' }
+ try { const {data} = await window.FilowConta.sb.from('dados_usuario').select('projetos').eq('user_id', u.id).maybeSingle(); orcs = (data && Array.isArray(data.projetos)) ? data.projetos : [] } catch(e){ orcs = [] }
+ render();
+}
+marca();
+(function liga(){ if (!window.FilowConta) return setTimeout(liga, 60); let uid; window.FilowConta.onUser(u => { const n = u ? u.id : null; if (n === uid) return; uid = n; carregar(u) }) })();
+</script>
+'''
+pagina('biblioteca', 'Biblioteca', 'Seus projetos 3D e orçamentos guardados na conta.', 'Tudo o que você guardou: chaveiros, letreiros, QR codes, caixas e orçamentos da calculadora. Abra, renomeie ou apague quando quiser.', corpo, JS_BIB)
+print('ok3')

@@ -20,10 +20,10 @@
 
 **Ferramentas no ar:**
 
-1. **Minha oficina** (só com conta): Minhas impressoras, Meus filamentos, Manutenção.
+1. **Minha oficina** (só com conta): Minhas impressoras, Meus filamentos, Manutenção e Biblioteca.
 2. **Precificação:** Calculadora de preço (o modo "Avançado: arquivo fatiado" fica dentro dela). Novos itens desse grupo entram no fim da lista.
 3. **Ferramentas 3D:** Otimizador de projetos 3MF e Conversor de 3MF.
-4. **Gerador 3D:** Chaveiros, Letreiros, QR Code 3D e Caixas (geram arquivos 3MF/STL no navegador).
+4. **Gerador 3D:** Chaveiros, Letreiros, QR Code 3D e Caixas e organizadores (geram arquivos 3MF/STL no navegador).
 5. **Utilidades:** Calculadora de escala (tamanho atual → tamanho desejado = % para o fatiador), Combinação de cores (com misturador de tintas) e Checklist de impressão.
 6. **Configurações:** perfil com foto, conta, preferências, plano e pagamento, dados (LGPD).
 
@@ -85,6 +85,8 @@
 ├── conversor/index.html       Conversor de 3MF entre impressoras
 ├── manutencao/index.html      Sugestão de manutenção por horas de uso
 ├── chaveiro/ letreiro/ qrcode/ caixas/   Geradores 3D (páginas geradas por ferramentas/gerar_paginas.py)
+├── biblioteca/            Biblioteca da Minha oficina (também gerada por gerar_paginas.py)
+│   (assets/bib.js = acesso à tabela public.biblioteca)
 ├── escala/ cores/ checklist/  Utilidades (também geradas por ferramentas/gerar_paginas.py)
 ├── configuracoes/index.html   Configurações da conta
 ├── previa/a|b|c|d/            Prévias de visual (não aparecem no menu; podem ser apagadas)
@@ -314,7 +316,10 @@
   - chaveiro: argola à esquerda, no topo ou sem; letreiro: furos para pendurar;
   - letras em relevo ou rentes à base (para troca de cor).
 - **QR Code 3D (`assets/qr3d.js`):** usa `assets/lib/qrcode.js` (correção de erro M, UTF-8). Conteúdo: link, WhatsApp (`wa.me`, adiciona 55 se o número tiver até 11 dígitos) ou Wi-Fi (`WIFI:T:…;S:…;P:…;`). Placa ou chaveiro, legenda opcional, aviso quando cada quadradinho fica menor que 1,2 mm.
-- **Caixas (`assets/caixa3d.js`):** medidas internas, parede, fundo, cantos, divisórias (colunas × linhas, altura em %), tampa de encaixe com folga ajustável; a tampa sai ao lado da caixa, já virada para imprimir.
+- **Caixas e organizadores (`assets/caixa3d.js`):** dois modos no topo da página.
+  - **Caixa com tampa:** medidas internas, parede, fundo, cantos, divisórias (colunas × linhas, altura em %), tampa de encaixe com folga ajustável; a tampa sai ao lado da caixa, já virada para imprimir.
+  - **Organizador de gaveta:** medidas internas da gaveta, altura das caixinhas, colunas × linhas da grade. O passo é (medida − 2 × folga da gaveta) ÷ colunas/linhas, igual para todas as caixinhas, por isso elas encaixam alinhadas. Editor de grade: arrastar junta quadrados num retângulo (caixa maior; caixas cortadas pelo retângulo voltam a quadrados soltos); tocar numa caixa grande separa; botões Desfazer (até 40 passos) e Separar tudo. Layout em `est.bins` = lista de `[col0, lin0, col1, lin1]` (linha 0 = fundo da gaveta, +Y). Saída: **caixinhas soltas** (um objeto por caixinha no 3MF, com folga entre elas e cores alternadas na prévia; usar "Organizar" no fatiador) ou **bandeja única** (uma peça com paredes externas e divisórias nas bordas internas das caixas). Avisa quando passa de 250 mm.
+- **Salvar na biblioteca:** todos os geradores têm o botão (ver §5.12). `G.salvoDaURL(tipo)` carrega `?b=<id>` antes de montar os controles; `G.ligarBiblioteca({tipo, vis, est, nome})` cria o botão e grava `est` + miniatura (`vis.foto()`, JPEG 360×270).
 - **Bibliotecas em `assets/lib/`** (hospedadas no site, sem depender de CDN):
   - three.js (`three/three.module.js`, `three.core.js`, `OrbitControls.js`) — licença MIT;
   - opentype.js 1.3.4 (`opentype.module.js`) — MIT;
@@ -328,15 +333,23 @@
 - **Combinação de cores (`/cores/`):** harmonias (complementar, análoga, tríade, tons, com neutros) a partir de uma cor ou de uma lista de cores comuns de filamento; o nome da cor mais parecida usa distância no espaço Lab. O **misturador de tintas** mistura no espaço RYB (como tinta: amarelo + azul = verde) e escurece conforme as tintas escuras; é uma aproximação.
 - **Checklist de impressão (`/checklist/`):** 15 itens em três etapas, salvos no navegador (`filow_checklist`).
 
+### 5.12 Biblioteca (`biblioteca/index.html` + `assets/bib.js`)
+
+- Item **Biblioteca** no grupo Minha oficina (só com conta; sem conta mostra um convite para entrar).
+- Aba **Peças 3D:** cards com miniatura, tipo, nome e data; filtro por tipo, busca, **Abrir** (volta ao gerador com `?b=<id>` e todas as configurações), **Renomear** e **Excluir** (com confirmação).
+- Aba **Orçamentos:** lista os projetos da calculadora (`dados_usuario.projetos`); "Abrir na calculadora" usa `/calculadora/?p=<id>` (função `abrirDaURL` na calculadora).
+- **Peso:** guarda só as configurações (~1 KB) e a miniatura (~10 a 20 KB). O 3MF/STL é refeito ao abrir. Limite de 300 itens por conta (gatilho `limite_biblioteca`), nome até 80 caracteres, dados até 100 KB, foto até 120 KB.
+
 ## 6. Banco de dados e autenticação (Supabase)
 
-Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.sql`, `02-fotos-e-exclusao-de-conta.sql` e `03-manutencao.sql`.
+Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.sql`, `02-fotos-e-exclusao-de-conta.sql`, `03-manutencao.sql` e `04-biblioteca.sql`.
 
 ### 6.1 Tabelas e funções
 
 | Objeto | Conteúdo | Segurança |
 |---|---|---|
 | `public.dados_usuario` | `user_id` (pk), `filamentos`, `impressoras`, `padrao`, `projetos`, `manutencao` (todos jsonb), `atualizado_em` | RLS: cada pessoa só lê e grava a própria linha |
+| `public.biblioteca` | `id`, `user_id`, `tipo` (chaveiro/letreiro/qrcode/caixas), `nome`, `dados` jsonb (configurações do gerador), `foto` (miniatura JPEG em data URL), `criado_em`, `atualizado_em` | RLS: cada pessoa só lê/grava/apaga as próprias linhas; máx. 300 por conta |
 | `public.perfis` | `user_id`, `email`, `aceite_privacidade_em`, `criado_em` | Criada pelo gatilho `ao_criar_usuario` → `novo_usuario()` |
 | `public.admins` | `user_id` dos administradores | Sem acesso público. Para incluir: `insert into public.admins(user_id) select id from auth.users where email='EMAIL';` |
 | `eh_admin()` | true/false | security definer |

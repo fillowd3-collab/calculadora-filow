@@ -38,3 +38,14 @@
 .bx1 svg,.bx2 svg{width:18px;height:18px}
 .aviso2{font-size:13.5px;color:#f5b942;margin:0}
 .leg3d{font-size:12.5px;color:#6e7378;margin:0}
+.bibmsg{font-size:13.5px;color:#a1a5aa;margin:0}.bibmsg:empty{display:none}.bibmsg a{color:var(--g);font-weight:700}
+/* organizador de gaveta */
+.grd{position:relative;display:grid;width:100%;max-height:520px;margin:4px auto 0;border:2px solid #3a3e43;border-radius:12px;padding:4px;gap:0;background:#0a0b0c;touch-action:none;user-select:none;-webkit-user-select:none}
+.grd .cel{border:1px dashed #1f2327;cursor:crosshair}
+.grd .bin{pointer-events:none;margin:3px;border-radius:8px;background:#13231c;border:1.5px solid #00e48566;display:grid;place-content:center;text-align:center;line-height:1.15;z-index:1;overflow:hidden}
+.grd .bin.grande{background:#183327;border-color:#00e485}
+.grd .bin span{font-weight:800;font-size:clamp(11px,1.6vw,15px);color:#e9fff4}.grd .bin small{font-size:clamp(9px,1.2vw,11.5px);color:#8fb8a5}
+.grd .selg{pointer-events:none;z-index:2;margin:1px;border-radius:9px;background:#00e48530;border:2px solid #00e485}
+.gbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;font-size:13.5px;color:#a1a5aa}.gbar b{color:var(--ink)}.gbar .bts2{display:flex;gap:6px}
+.gbar button{border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;border-radius:10px;min-height:38px;padding:0 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.gbar button:disabled{opacity:.4;cursor:default}
+#bbib{flex:1 1 100%}

@@ -5,6 +5,7 @@
 import * as THREE from './lib/three/three.module.js';
 import { OrbitControls } from './lib/three/OrbitControls.js';
 import opentype from './lib/opentype.module.js';
+import * as BIB from './bib.js?v=1';
 
 export { THREE };
 const CL = window.ClipperLib, ESC = 1000; // Clipper trabalha com inteiros: 1 mm = 1000
@@ -122,10 +123,12 @@ export function cena(el){
    const b = new THREE.Box3().setFromObject(grupo); if (b.isEmpty()) return;
    const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), m = Math.max(s.x, s.y, s.z, 10);
    if (grade) sc.remove(grade); grade = new THREE.GridHelper(Math.ceil(m*1.6/10)*10, Math.ceil(m*1.6/10), 0x2a3a33, 0x1a2420); grade.rotation.x = Math.PI/2; grade.position.set(c.x, c.y, b.min.z - .01); sc.add(grade);
-   if (primeira){ primeira = false; cam.position.set(c.x + m*0.35, c.y - m*1.25, c.z + m*1.1); ct.target.copy(c) }
+   if (primeira){ primeira = false; const k = 1/Math.min(1, Math.max(.45, cam.aspect)); cam.position.set(c.x + m*0.35*k, c.y - m*1.25*k, c.z + m*1.1*k); ct.target.copy(c) }
    ct.target.copy(c);
   },
-  recentrar(){ primeira = true }
+  recentrar(){ primeira = true },
+  foto(L = 360, A = 270){ ct.update(); r.render(sc, cam); const src = r.domElement, cv = document.createElement('canvas'); cv.width = L; cv.height = A; const x = cv.getContext('2d');
+   x.fillStyle = '#0e1512'; x.fillRect(0, 0, L, A); const k = Math.max(L/src.width, A/src.height), w = src.width*k, h = src.height*k; x.drawImage(src, (L - w)/2, (A - h)/2, w, h); return cv.toDataURL('image/jpeg', 0.72) }
  };
 }
 
@@ -165,3 +168,31 @@ export function baixarSTL(objs, nomeArq){
 }
 function salvar(blob, nome){ const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000) }
 export const nomeArquivo = s => (String(s || 'peca').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_').slice(0, 40) || 'peca');
+
+/* ---------- biblioteca (Minha oficina) ---------- */
+let idBib = null;
+export async function salvoDaURL(tipo){
+ const id = new URLSearchParams(location.search).get('b'); if (!id) return null;
+ try { const it = await BIB.obter(id); if (it && it.tipo === tipo){ idBib = it.id; return it.dados } } catch(e){ console.warn(e) }
+ return null;
+}
+export function ligarBiblioteca({tipo, vis, est, nome}){
+ const bts = document.querySelector('.vis3d .bts'); if (!bts) return;
+ const b = document.createElement('button'); b.type = 'button'; b.className = 'bx2'; b.id = 'bbib';
+ const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+ const rot = () => b.innerHTML = ICO + (idBib ? 'Atualizar na biblioteca' : 'Salvar na biblioteca');
+ rot(); bts.appendChild(b);
+ const msg = document.createElement('p'); msg.className = 'bibmsg'; msg.setAttribute('role', 'status'); bts.after(msg);
+ b.addEventListener('click', async () => {
+  const c = window.FilowConta;
+  if (!c || !c.usuario){ msg.innerHTML = 'A biblioteca é da <b>Minha oficina</b>: entre ou crie uma conta grátis para guardar seus projetos.'; if (c) c.abrir('criar'); return }
+  b.disabled = true; msg.textContent = 'Salvando…';
+  try {
+   const novo = !idBib;
+   idBib = await BIB.salvar({id: idBib, tipo, nome: nome(), dados: est(), foto: vis.foto()});
+   if (novo){ const u = new URL(location.href); u.searchParams.set('b', idBib); history.replaceState(null, '', u) }
+   rot(); msg.innerHTML = (novo ? 'Guardado na sua biblioteca ✓' : 'Atualizado ✓') + ' <a href="/biblioteca/">Ver biblioteca</a>';
+  } catch(e){ console.error(e); msg.textContent = /Limite/.test(e.message || '') ? 'Sua biblioteca chegou a 300 projetos. Apague alguns para guardar novos.' : 'Não foi possível salvar agora. Tente de novo.' }
+  b.disabled = false;
+ });
+}

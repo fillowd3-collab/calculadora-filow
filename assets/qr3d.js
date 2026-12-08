@@ -1,7 +1,8 @@
 /* Gerador de QR Code 3D (placa ou chaveiro) — usa /assets/lib/qrcode.js (global qrcode) */
-import * as G from './gerador3d.js';
+import * as G from './gerador3d.js?v=2';
 const $ = id => document.getElementById(id);
 const est = {tipo: 'link', link: 'https://www.instagram.com/filow.lab/', rede: '', senha: '', seg: 'WPA', zap: '', msg: '', tam: 40, base: 2, rel: 1, borda: 2, raio: 3, formato: 'placa', legenda: 'Escaneie', fonte: 'ArchivoBlack', modo: 'relevo', cor1: '#f2f2f2', cor2: '#1e1e1e'};
+const salvo = await G.salvoDaURL('qrcode'); if (salvo) Object.assign(est, salvo);
 window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
 const liga = (id, k, conv = Number) => { const el = $(id); if (!el) return; el.value = est[k]; el.addEventListener('input', () => { est[k] = conv(el.value); agenda() }) };
 ['link','rede','senha','zap','msg','legenda','cor1','cor2'].forEach(k => liga(k, k, String)); ['tam','base','rel','borda','raio'].forEach(k => liga(k, k));
@@ -49,4 +50,5 @@ async function gerar(){
 function botoes(){ $('b3mf').disabled = !objs.length; $('bstl').disabled = !objs.length }
 $('b3mf').addEventListener('click', () => G.baixar3MF(objs, 'qrcode_filow'));
 $('bstl').addEventListener('click', () => G.baixarSTL(objs, 'qrcode_filow'));
+G.ligarBiblioteca({tipo: 'qrcode', vis, est: () => ({...est}), nome: () => 'QR Code ' + ({link: 'link', zap: 'WhatsApp', wifi: 'Wi-Fi ' + (est.rede || '')}[est.tipo] || '').trim()});
 gerar();

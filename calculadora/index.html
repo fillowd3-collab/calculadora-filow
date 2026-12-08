@@ -43,13 +43,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .barra{height:6px;border-radius:3px;background:var(--g);margin-top:4px}
 @media(max-width:700px){.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="/assets/menu.css?v=13">
+<link rel="stylesheet" href="/assets/menu.css?v=14">
 <style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
 <style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
 <link rel="stylesheet" href="/assets/tema.css?v=10">
 </head>
 <body>
-<script src="/assets/menu.js?v=15"></script>
+<script src="/assets/menu.js?v=16"></script>
 <style>
 header.band{background:#1e1e1e;color:#fff;border-bottom:4px solid var(--g);padding-block:clamp(22px,3vw,34px) 0}
 header .voltar{display:inline-flex;align-items:center;min-height:40px;margin:-6px 0 10px;color:#fff;opacity:.8;text-decoration:none;font-size:15px;font-weight:600}
@@ -747,6 +747,9 @@ $('advRes').addEventListener('click',e=>{
 function syncHM(){for(const id of ['hmod','hpos']){const v=num($(id).value),h=Math.floor(v),m=Math.round((v-h)*60);$(id+'H').value=m===60?h+1:h;$(id+'M').value=m===60?0:m}}
 for(const id of ['hmod','hpos'])for(const p of ['H','M'])$(id+p).addEventListener('input',()=>{const h=Math.max(0,num($(id+'H').value)),m=Math.max(0,num($(id+'M').value));$(id).value=Math.round((h+m/60)*10000)/10000;render()});
 syncHM();
+/* abre um orçamento vindo da Biblioteca (/calculadora/?p=<id>) */
+function abrirDaURL(){const u=new URL(location.href),id=u.searchParams.get('p');if(!id)return;const p=projetos.find(x=>x.id===id);if(!p)return;editId=p.id;preencher(p.o);render();u.searchParams.delete('p');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+setTimeout(abrirDaURL,0);
 $('mVer').addEventListener('click',()=>document.querySelector('.ticket').scrollIntoView({behavior:'smooth',block:'start'}));
 try{const tk=document.querySelector('.ticket');const io=new IntersectionObserver(es=>{for(const e of es)$('mbar').classList.toggle('esc',e.isIntersecting)},{threshold:.25});io.observe(tk)}catch(e){}
 
@@ -761,7 +764,7 @@ function aplicarRemoto(d){
  if(a('impressoras')&&d.impressoras.length){imps=d.impressoras;store.raw('calc3d_imp',imps)}
  if(d.padrao&&typeof d.padrao==='object'&&!Array.isArray(d.padrao)&&Object.keys(d.padrao).length){padrao={...d.padrao};store.raw('calc3d_padrao',padrao)}
  if(a('projetos')){const ids=new Set(d.projetos.map(p=>p.id));projetos=[...d.projetos,...projetos.filter(p=>!ids.has(p.id))];store.raw('calc3d_proj',projetos)}
- renderPadrao();renderFils();renderImps();renderLinhas();renderImpSel();render();renderLista();
+ renderPadrao();renderFils();renderImps();renderLinhas();renderImpSel();render();renderLista();abrirDaURL();
 }
 async function salvar(){
  const c=C(),u=c&&c.usuario;if(!u||!carregado)return;
