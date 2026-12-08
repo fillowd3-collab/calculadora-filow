@@ -25,6 +25,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/conta.css">
+<style>
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 0 10px}
+.topo .voltar{margin:0}
+.kp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kp4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kp4 small{display:block;color:var(--mute);font-size:13px}
+.kp4 b{font-size:30px;font-variant-numeric:tabular-nums}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pn table td:not(:first-child),.pn table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.barra{height:6px;border-radius:3px;background:var(--g);margin-top:4px}
+@media(max-width:700px){.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <style>
@@ -310,58 +323,8 @@ tr.tot td{font-weight:700;border-bottom:0;padding-top:10px}
  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px"><h2 style="font-size:clamp(24px,3vw,32px);font-weight:800">Painel Filow</h2><button type="button" id="pnAtualizar">Atualizar</button></div>
  <div id="pnConteudo"></div>
 </div></section>
-<style>
-.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 0 10px}
-.topo .voltar{margin:0}
-.conta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.conta .eu{font-size:14px;color:#fff;opacity:.85;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.conta .st{font-size:13px;color:var(--g)}
-.conta button{min-height:40px;padding:0 14px;font-size:15px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.conta button.pri{background:var(--g);color:#1e1e1e;border-color:var(--g)}
-dialog.dc{border:0;border-radius:20px;padding:0;width:min(480px,94vw);background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-dialog.dc::backdrop{background:rgba(0,0,0,.6)}
-.dc .dhd{display:flex;align-items:center;justify-content:space-between;padding:24px 26px 4px}
-.dc h2{font-size:22px;font-weight:800}
-.dc .dx{background:none;border:0;font-size:26px;width:44px;color:var(--mute)}
-.dc .dbd{padding:16px 26px 28px;display:grid;gap:18px}
-.dc .abas{display:flex;gap:6px;background:var(--fld);border-radius:12px;padding:4px}
-.dc .abas button{flex:1;border:0;background:none;color:var(--mute);min-height:44px}
-.dc .abas button[aria-selected=true]{background:var(--g);color:#1e1e1e}
-.dc label.c{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-.dc input[type=email],.dc input[type=password]{width:100%;min-height:50px;border-radius:10px;border:1px solid var(--line);background:var(--fld);color:var(--ink);padding:0 12px;font-size:16px}
-.dc .ok-l{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink);background:var(--fld);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.dc .ok-l input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#00b86b}
-.dc .ok-l a,.dc .lk{color:var(--co);font-weight:600}
-.dc .lk{background:none;border:0;padding:0;min-height:32px;font-size:14px;justify-self:start;text-decoration:underline}
-.dc .msg{font-size:14px;margin:0;min-height:1em}
-.dc .msg.er{color:var(--warn)}.dc .msg.bom{color:var(--co)}
-.dc .full{width:100%}
-.dc .nota{font-size:13px;line-height:1.5;color:var(--mute);margin:0;padding-top:14px;border-top:1px solid var(--line)}
-.kp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.kp4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kp4 small{display:block;color:var(--mute);font-size:13px}
-.kp4 b{font-size:30px;font-variant-numeric:tabular-nums}
-.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.pn table td:not(:first-child),.pn table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.barra{height:6px;border-radius:3px;background:var(--g);margin-top:4px}
-@media(max-width:700px){.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<dialog class="dc" id="dlgConta" aria-labelledby="dcT">
- <div class="dhd"><h2 id="dcT">Sua conta Filow</h2><button class="dx" type="button" data-fechar aria-label="Fechar">×</button></div>
- <div class="dbd">
-  <div class="abas" role="tablist" id="dcAbas"><button type="button" role="tab" data-a="entrar" aria-selected="true">Entrar</button><button type="button" role="tab" data-a="criar" aria-selected="false">Criar conta</button></div>
-  <form id="dcForm" novalidate style="display:grid;gap:16px">
-   <label class="c">E-mail<input type="email" id="dcEmail" autocomplete="email" required></label>
-   <label class="c" id="dcSenhaL">Senha<input type="password" id="dcSenha" autocomplete="current-password" minlength="6" required></label>
-   <label class="ok-l" id="dcAceiteL" hidden><input type="checkbox" id="dcAceite"><span>Li e aceito a <a href="../privacidade.html" target="_blank" rel="noopener">política de privacidade</a>. Entendo que a Filow usa estatísticas somadas, como modelos de impressora e tipos de filamento mais usados, para melhorar produtos e atendimento.</span></label>
-   <p class="msg" id="dcMsg" role="status"></p>
-   <button class="pri full" type="submit" id="dcBtn">Entrar</button>
-   <button class="lk" type="button" id="dcEsqueci">Esqueci minha senha</button>
-  </form>
-  <p class="nota" id="dcNota">Com uma conta, suas impressoras, filamentos e projetos ficam salvos online e aparecem em qualquer aparelho. Sem conta, a calculadora continua funcionando e salva só neste navegador.</p>
- </div>
-</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="../assets/conta.js"></script>
 <script>
 if(location.hash==='#avancado'){try{localStorage.setItem('calc3d_modo','"avancado"')}catch(e){}}
 {
@@ -704,101 +667,46 @@ syncHM();
 $('mVer').addEventListener('click',()=>document.querySelector('.ticket').scrollIntoView({behavior:'smooth',block:'start'}));
 try{const tk=document.querySelector('.ticket');const io=new IntersectionObserver(es=>{for(const e of es)$('mbar').classList.toggle('esc',e.isIntersecting)},{threshold:.25});io.observe(tk)}catch(e){}
 
-/* ---- contas (Supabase) ---- */
+/* ---- conta: guarda os dados da calculadora na conta ---- */
 {
-const SB_URL='https://pkdldbawbvvgkuwczlom.supabase.co',SB_KEY='sb_publishable__htV09ojt00YczXr35UJFA_Axhr0h9J';
-const CHAVES={calc3d_fil:'filamentos',calc3d_imp:'impressoras',calc3d_padrao:'padrao',calc3d_proj:'projetos'};
-const box=$('contaBox'),dlg=$('dlgConta');
-let sb=null,usuario=null,modo='entrar',timer=null,salvando=false,pendente=false,admin=false,carregado=false;
-const msg=(t,tipo)=>{const m=$('dcMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'')};
-function ui(estado){
- if(!sb){box.innerHTML='';return}
- if(usuario){box.innerHTML=`<span class="st" id="contaSt">${estado||'Salvo na sua conta ✓'}</span><span class="eu" title="${esc(usuario.email)}">${esc(usuario.email)}</span><button type="button" id="btnSair">Sair</button>`}
- else box.innerHTML='<button type="button" class="pri" id="btnEntrar">Entrar / Criar conta</button>';
-}
-const st=t=>{const e=$('contaSt');if(e)e.textContent=t};
-function setModo(m){
- modo=m;msg('');
- document.querySelectorAll('#dcAbas button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.a===m)));
- $('dcAbas').hidden=m==='recuperar'||m==='novaSenha';
- $('dcAceiteL').hidden=m!=='criar';
- $('dcEmail').closest('label').hidden=m==='novaSenha';
- $('dcSenhaL').hidden=m==='recuperar';
- $('dcSenhaL').firstChild.textContent=m==='novaSenha'?'Nova senha':'Senha';
- $('dcSenha').autocomplete=m==='entrar'?'current-password':'new-password';
- $('dcEsqueci').textContent=m==='recuperar'?'Voltar para entrar':'Esqueci minha senha';
- $('dcEsqueci').hidden=m==='novaSenha'||m==='criar';
- $('dcBtn').textContent={entrar:'Entrar',criar:'Criar conta',recuperar:'Enviar link para redefinir',novaSenha:'Salvar nova senha'}[m];
- $('dcT').textContent={entrar:'Entrar na sua conta',criar:'Criar conta grátis',recuperar:'Redefinir senha',novaSenha:'Criar nova senha'}[m];
-}
-function abrir(m){setModo(m||'entrar');try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}setTimeout(()=>(modo==='novaSenha'?$('dcSenha'):$('dcEmail')).focus(),50)}
-function fechar(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
-const traduz=e=>{const t=String(e&&e.message||e||'');
- if(/Invalid login credentials/i.test(t))return 'E-mail ou senha incorretos.';
- if(/Email not confirmed/i.test(t))return 'Confirme seu e-mail antes de entrar: abra o link que enviamos.';
- if(/already registered|already been registered/i.test(t))return 'Esse e-mail já tem conta. Use a aba Entrar.';
- if(/at least 6|Password should/i.test(t))return 'A senha precisa ter pelo menos 6 caracteres.';
- if(/rate limit|too many|seconds/i.test(t))return 'Muitas tentativas. Espere um pouco e tente de novo.';
- if(/invalid.*email|valid email/i.test(t))return 'Digite um e-mail válido.';
- if(/Failed to fetch|NetworkError/i.test(t))return 'Sem conexão com o servidor. Verifique a internet.';
- return 'Não foi possível concluir: '+t};
+const CHAVES={calc3d_fil:1,calc3d_imp:1,calc3d_padrao:1,calc3d_proj:1};
+let timer=null,salvando=false,pendente=false,carregado=false,admin=false,uid=null;
+const C=()=>window.FilowConta;
 function aplicarRemoto(d){
- const a=k=>Array.isArray(d[k])?d[k]:null;
+ const a=k=>Array.isArray(d[k]);
  if(a('filamentos')&&d.filamentos.length){fils=d.filamentos;store.raw('calc3d_fil',fils)}
  if(a('impressoras')&&d.impressoras.length){imps=d.impressoras;store.raw('calc3d_imp',imps)}
  if(d.padrao&&typeof d.padrao==='object'&&!Array.isArray(d.padrao)&&Object.keys(d.padrao).length){padrao={...d.padrao};store.raw('calc3d_padrao',padrao)}
  if(a('projetos')){const ids=new Set(d.projetos.map(p=>p.id));projetos=[...d.projetos,...projetos.filter(p=>!ids.has(p.id))];store.raw('calc3d_proj',projetos)}
  renderPadrao();renderFils();renderImps();renderLinhas();renderImpSel();render();renderLista();
 }
-const linha=()=>({user_id:usuario.id,filamentos:fils,impressoras:imps,padrao,projetos,atualizado_em:new Date().toISOString()});
 async function salvar(){
- if(!usuario||!carregado)return;
+ const c=C(),u=c&&c.usuario;if(!u||!carregado)return;
  if(salvando){pendente=true;return}
- salvando=true;st('Salvando…');
- const {error}=await sb.from('dados_usuario').upsert(linha());
+ salvando=true;c.status('Salvando…');
+ const {error}=await c.sb.from('dados_usuario').upsert({user_id:u.id,filamentos:fils,impressoras:imps,padrao,projetos,atualizado_em:new Date().toISOString()});
  salvando=false;
- if(error){st('Não salvou online: tentando de novo…');setTimeout(agendar,4000)}else st('Salvo na sua conta ✓');
+ if(error){c.status('Não salvou online, tentando de novo…');setTimeout(agendar,4000)}else c.status('Salvo na sua conta ✓');
  if(pendente){pendente=false;agendar()}
 }
 function agendar(){clearTimeout(timer);timer=setTimeout(salvar,900)}
 async function carregar(){
- carregado=false;st('Carregando sua conta…');
- const {data,error}=await sb.from('dados_usuario').select('*').eq('user_id',usuario.id).maybeSingle();
- if(error){st('Não foi possível carregar a conta');return}
- if(data){aplicarRemoto(data);carregado=true;agendar()}
- else{carregado=true;await salvar()}
- const r=await sb.rpc('eh_admin');admin=!r.error&&r.data===true;
+ const c=C();carregado=false;c.status('Carregando sua conta…');
+ const {data,error}=await c.sb.from('dados_usuario').select('*').eq('user_id',c.usuario.id).maybeSingle();
+ if(error){c.status('Não foi possível carregar a conta');return}
+ if(data)aplicarRemoto(data);
+ carregado=true;agendar();
+ const r=await c.sb.rpc('eh_admin');admin=!r.error&&r.data===true;
  document.querySelector('nav a[data-t=painel]').hidden=!admin;
+ if(location.hash==='#painel')painel();
 }
-box.addEventListener('click',async e=>{
- if(e.target.id==='btnEntrar')abrir('entrar');
- if(e.target.id==='btnSair'){await sb.auth.signOut();}
-});
-dlg.addEventListener('click',e=>{if(e.target.dataset.fechar!==undefined||e.target===dlg)fechar();const b=e.target.closest('#dcAbas button');if(b)setModo(b.dataset.a)});
-$('dcEsqueci').addEventListener('click',()=>setModo(modo==='recuperar'?'entrar':'recuperar'));
-$('dcForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!sb)return;
- const email=$('dcEmail').value.trim(),senha=$('dcSenha').value,btn=$('dcBtn');
- if(modo!=='novaSenha'&&!/^\S+@\S+\.\S+$/.test(email))return msg('Digite um e-mail válido.','er');
- if(modo!=='recuperar'&&senha.length<6)return msg('A senha precisa ter pelo menos 6 caracteres.','er');
- if(modo==='criar'&&!$('dcAceite').checked)return msg('Para criar a conta, aceite a política de privacidade.','er');
- btn.disabled=true;msg('Aguarde…');
- try{
-  if(modo==='entrar'){const {error}=await sb.auth.signInWithPassword({email,password:senha});if(error)throw error;fechar()}
-  else if(modo==='criar'){const {data,error}=await sb.auth.signUp({email,password:senha,options:{data:{aceite_privacidade:true},emailRedirectTo:'https://makernova.com.br/calculadora/'}});if(error)throw error;
-   if(data.session)fechar();else{msg('Conta criada! Enviamos um link para '+email+'. Abra o e-mail para confirmar e depois entre aqui.','bom');setModo('entrar');msg('Conta criada! Confirme pelo link enviado para '+email+' e depois entre.','bom')}}
-  else if(modo==='recuperar'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://makernova.com.br/calculadora/'});if(error)throw error;msg('Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha.','bom')}
-  else if(modo==='novaSenha'){const {error}=await sb.auth.updateUser({password:senha});if(error)throw error;msg('Senha alterada!','bom');setTimeout(fechar,1200)}
- }catch(err){msg(traduz(err),'er')}
- btn.disabled=false;$('dcSenha').value='';
-});
-/* painel do administrador */
 async function painel(){
- const el=$('pnConteudo');if(!sb||!usuario||!admin){el.innerHTML='<div class="empty">Entre com a conta de administrador para ver o painel.</div>';return}
+ const el=$('pnConteudo'),c=C();
+ if(!c||!c.usuario||!admin){el.innerHTML='<div class="empty">Entre com a conta de administrador para ver o painel.</div>';return}
  el.innerHTML='<p class="hint">Carregando…</p>';
- const {data,error}=await sb.rpc('estatisticas');
+ const {data,error}=await c.sb.rpc('estatisticas');
  if(error){el.innerHTML='<div class="empty">Não foi possível carregar as estatísticas.</div>';return}
- const tab=(tit,cols,rows,max)=>`<section class="card"><h2>${tit}</h2>${rows.length?`<table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((c,i)=>`<td>${esc(r[c[0]])}${i===0&&max?`<div class="barra" style="width:${Math.max(4,num(r[cols[1][0]])/max*100)}%"></div>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="hint">Ainda sem dados.</p>'}</section>`;
+ const tab=(tit,cols,rows,max)=>`<section class="card"><h2>${tit}</h2>${rows.length?`<table><thead><tr>${cols.map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((x,i)=>`<td>${esc(r[x[0]])}${i===0&&max?`<div class="barra" style="width:${Math.max(4,num(r[cols[1][0]])/max*100)}%"></div>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="hint">Ainda sem dados.</p>'}</section>`;
  const I=data.impressoras||[],F=data.filamentos||[],P=data.usados_em_projetos||[];
  el.innerHTML=`<div class="kp4"><div><small>Contas</small><b>${num(data.usuarios)}</b></div><div><small>Ativas em 30 dias</small><b>${num(data.ativos_30d)}</b></div><div><small>Novas em 30 dias</small><b>${num(data.novos_30d)}</b></div><div><small>Projetos salvos</small><b>${num(data.projetos)}</b></div></div>
  <div class="pn">${tab('Impressoras mais cadastradas',[['modelo','Modelo'],['usuarios','Contas'],['unidades','Unidades']],I,Math.max(1,...I.map(x=>num(x.usuarios))))}
@@ -808,21 +716,16 @@ async function painel(){
 }
 window.addEventListener('hashchange',()=>{if(location.hash==='#painel')painel()});
 $('pnAtualizar').addEventListener('click',painel);
-/* iniciar */
-function iniciar(){
- if(!window.supabase||!window.supabase.createClient){box.innerHTML='';return}
- sb=window.supabase.createClient(SB_URL,SB_KEY);
- syncHook=k=>{if(usuario&&CHAVES[k])agendar()};
- sb.auth.onAuthStateChange((ev,sess)=>{
-  const antes=usuario&&usuario.id;usuario=sess?sess.user:null;ui();
-  if(ev==='PASSWORD_RECOVERY'){abrir('novaSenha');return}
-  if(usuario&&usuario.id!==antes)setTimeout(()=>{carregar();if(location.hash==='#painel')painel()},0);
-  if(!usuario){carregado=false;admin=false;document.querySelector('nav a[data-t=painel]').hidden=true;if(location.hash==='#painel')location.hash='#calculadora'}
+syncHook=k=>{const c=C();if(c&&c.usuario&&CHAVES[k])agendar()};
+function ligar(){
+ if(!window.FilowConta)return;
+ FilowConta.onUser(u=>{
+  const novo=u?u.id:null;if(novo===uid)return;uid=novo;
+  if(u)carregar();
+  else{carregado=false;admin=false;document.querySelector('nav a[data-t=painel]').hidden=true;if(location.hash==='#painel')location.hash='#calculadora'}
  });
- ui();
- if(location.hash==='#entrar'){history.replaceState(null,'','#calculadora');abrir('entrar')}
 }
-if(document.readyState==='complete')iniciar();else window.addEventListener('load',iniciar);
+if(document.readyState==='complete')ligar();else window.addEventListener('load',ligar);
 }
 
 window.addEventListener('hashchange',rota);

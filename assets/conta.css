@@ -1,0 +1,33 @@
+/* Conta Filow: janela de entrar/criar conta e caixa no topo (todas as páginas) */
+:root{--g:#00e485}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 0 10px}
+.topo .voltar{margin:0}
+.conta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.conta .eu{font-size:14px;color:#fff;opacity:.85;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conta .st{font-size:13px;color:var(--g)}
+.conta button{border-radius:10px;font:inherit;font-weight:600;cursor:pointer;min-height:40px;padding:0 14px;font-size:15px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.conta button.pri{background:var(--g);color:#1e1e1e;border-color:var(--g)}
+dialog.dc{border:0;border-radius:20px;padding:0;width:min(480px,94vw);background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+dialog.dc::backdrop{background:rgba(0,0,0,.6)}
+.dc .dhd{display:flex;align-items:center;justify-content:space-between;padding:24px 26px 4px}
+.dc h2{font-size:22px;font-weight:800}
+.dc .dx{background:none;border:0;font-size:26px;width:44px;color:var(--mute)}
+.dc .dbd{padding:16px 26px 28px;display:grid;gap:18px}
+.dc .abas{display:flex;gap:6px;background:var(--fld);border-radius:12px;padding:4px}
+.dc .abas button{flex:1;border:0;background:none;color:var(--mute);min-height:44px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.dc .abas button[aria-selected=true]{background:var(--g);color:#1e1e1e}
+.dc label.c{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.dc input[type=email],.dc input[type=password]{width:100%;min-height:50px;border-radius:10px;border:1px solid var(--line);background:var(--fld);color:var(--ink);padding:0 12px;font-size:16px}
+.dc .ok-l{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink);background:var(--fld);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dc .ok-l input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#00b86b}
+.dc .ok-l a,.dc .lk{color:var(--co);font-weight:600}
+.dc .lk{background:none;border:0;padding:0;min-height:32px;font-size:14px;justify-self:start;text-decoration:underline}
+.dc .msg{font-size:14px;margin:0;min-height:1em}
+.dc .msg.er{color:var(--warn)}.dc .msg.bom{color:var(--co)}
+.dc .full{width:100%}
+.dc .nota{font-size:13px;line-height:1.5;color:var(--mute);margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.dc .pri.full{min-height:50px;border-radius:12px;border:0;background:var(--g);color:#1e1e1e;font:inherit;font-weight:700;cursor:pointer}
+.dc .pri.full:disabled{opacity:.6}
+.dc .dx{cursor:pointer;min-height:44px}
+.dc .lk{cursor:pointer}
+.dc [hidden]{display:none!important}
