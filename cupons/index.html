@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupons e assinantes · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Administração de cupons e planos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=14">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+<link rel="stylesheet" href="/assets/gerador.css?v=2">
+</head>
+<body data-livre>
+<script src="/assets/menu.js?v=16"></script>
+<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
+<header><div class="wrap"><h1>Cupons e assinantes</h1><p>Crie cupons de desconto ou de meses grátis, libere planos manualmente e veja quem assina.</p></div></header>
+<style>.adm{max-width:1100px;margin:0 auto;padding:20px clamp(14px,3vw,40px) 60px;display:grid;gap:16px}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}.adm th{text-align:left;color:#8c9096;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px}.adm td{padding:10px 8px;border-top:1px solid #1d2023;vertical-align:middle}
+.adm .tw{overflow-x:auto}.adm code{font-weight:800;color:#fff;font-size:14.5px}
+.adm .mini{min-height:34px;border-radius:9px;border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;padding:0 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.adm .mini[data-c]{border-color:#ff8a7a;color:#ff8a7a}
+.adm .pri{min-height:46px;border-radius:12px;border:0;background:#00e485;color:#04110a;font-weight:800;padding:0 20px;cursor:pointer}
+.adm .pres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.off{opacity:.45}.ok2{color:#00e485}.er2{color:#ff8a7a}</style><main class="adm">
+<div id="neg" class="bloco" hidden><h2>Somente administradores</h2><p class="dica" style="margin:0">Esta página é da equipe Filow.</p></div>
+<div id="tudo" hidden>
+<section class="bloco"><h2><span class="n">1</span>Criar cupom</h2>
+<div class="pres"><button type="button" class="mini" data-pre="desconto,10,FILAMENTO">Cliente de filamento · 10% off</button><button type="button" class="mini" data-pre="meses,1,IMPRESSORA1M">Comprou impressora · 1 mês</button><button type="button" class="mini" data-pre="meses,2,IMPRESSORA2M">2 meses</button><button type="button" class="mini" data-pre="meses,3,IMPRESSORA3M">3 meses</button></div>
+<div class="cps"><label class="cp"><span>Código</span><div class="in"><input id="cCod" type="text" maxlength="30" style="text-transform:uppercase" autocomplete="off"><button type="button" class="mini" id="cGerar" style="margin-left:6px">Gerar</button></div></label>
+<label class="cp"><span>Tipo</span><div class="in"><select id="cTipo"><option value="desconto">Desconto em %</option><option value="meses">Meses grátis</option></select></div></label>
+<label class="cp"><span>Valor</span><div class="in"><input id="cVal" type="number" min="1" step="1" inputmode="decimal"><span class="u" id="cUn">%</span></div></label>
+<label class="cp" id="cPlCp"><span>Vale no plano</span><div class="in"><select id="cPl"><option value="">Mensal e anual</option><option value="mensal">Só mensal</option><option value="anual">Só anual</option></select></div></label></div>
+<div class="cps" style="margin-top:12px"><label class="cp"><span>Quantas pessoas podem usar</span><div class="in"><input id="cMax" type="number" min="1" step="1" placeholder="Sem limite"></div></label><label class="cp"><span>Vale até</span><div class="in"><input id="cAte" type="date"></div></label><label class="cp"><span>Nota (para quem é)</span><div class="in"><input id="cNota" type="text" maxlength="80" placeholder="Ex.: clientes de filamento"></div></label></div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap"><button type="button" class="pri" id="cSalvar">Salvar cupom</button><span id="cMsg" class="dica" style="margin:0"></span></div>
+<p class="dica">Cada pessoa usa cada cupom uma vez. Meses grátis são liberados na hora em /assinar/; desconto vale no pagamento.</p></section>
+<section class="bloco"><h2><span class="n">2</span>Cupons</h2><div class="tw"><table><thead><tr><th>Código</th><th>Benefício</th><th>Usos</th><th>Validade</th><th>Nota</th><th></th></tr></thead><tbody id="lista"></tbody></table></div></section>
+<section class="bloco"><h2><span class="n">3</span>Liberar plano manualmente</h2>
+<p class="dica" style="margin:0 0 12px">Para quem pagou por Pix no WhatsApp ou ganhou cortesia. A pessoa precisa ter conta no site.</p>
+<div class="cps"><label class="cp"><span>E-mail da conta</span><div class="in"><input id="lEmail" type="email" autocomplete="off"></div></label><label class="cp"><span>Plano</span><div class="in"><select id="lPl"><option value="mensal">Mensal (30 dias)</option><option value="anual">Anual (365 dias)</option><option value="cortesia">Cortesia</option></select></div></label><label class="cp"><span>Dias</span><div class="in"><input id="lDias" type="number" min="1" step="1" inputmode="decimal"><span class="u">dias</span></div></label></div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap"><button type="button" class="pri" id="lBt">Liberar</button><span id="lMsg" class="dica" style="margin:0"></span></div></section>
+<section class="bloco"><h2><span class="n">4</span>Assinantes</h2><div class="tw"><table><thead><tr><th>E-mail</th><th>Plano</th><th>Válido até</th><th>Origem</th></tr></thead><tbody id="ass"></tbody></table></div></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=12"></script>
+<script src="/assets/plano.js?v=1"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dt=s=>s?new Date(s).toLocaleDateString('pt-BR'):'—';
+const C=()=>window.FilowConta;let cupons=[];
+function tipoUI(){const m=$('cTipo').value==='meses';$('cUn').textContent=m?'meses':'%';$('cPlCp').hidden=m;$('cVal').max=m?24:100}
+$('cTipo').addEventListener('change',tipoUI);
+$('cGerar').addEventListener('click',()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='FILOW-';for(let i=0;i<5;i++)s+=a[Math.floor(Math.random()*a.length)];$('cCod').value=s});
+document.querySelector('.pres').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const [t,v,c]=b.dataset.pre.split(',');$('cTipo').value=t;$('cVal').value=v;$('cCod').value=c;$('cNota').value=t==='meses'?'Clientes que compraram impressora':'Clientes de filamento';tipoUI()});
+$('lPl').addEventListener('change',()=>{$('lDias').value=$('lPl').value==='anual'?365:30});$('lDias').value=30;
+async function carregar(){
+ const [a,b]=await Promise.all([C().sb.rpc('admin_cupons'),C().sb.rpc('admin_assinantes')]);
+ cupons=a.data||[];
+ $('lista').innerHTML=cupons.length?cupons.map(c=>`<tr class="${c.ativo?'':'off'}"><td><code>${esc(c.codigo)}</code></td><td>${c.tipo==='meses'?`${+c.valor} ${+c.valor>1?'meses':'mês'} grátis`:`${+c.valor}% off${c.plano?' ('+c.plano+')':''}`}</td><td>${c.usos}${c.usos_max?' / '+c.usos_max:''}</td><td>${dt(c.valido_ate)}</td><td>${esc(c.nota||'')}</td>
+  <td style="display:flex;gap:6px;flex-wrap:wrap"><button class="mini" data-a="msg" data-c2="${esc(c.codigo)}">Copiar mensagem</button><button class="mini" data-a="tog" data-c2="${esc(c.codigo)}">${c.ativo?'Pausar':'Ativar'}</button><button class="mini" data-a="del" data-c2="${esc(c.codigo)}">Excluir</button></td></tr>`).join(''):'<tr><td colspan="6" class="dica">Nenhum cupom ainda.</td></tr>';
+ const A=b.data||[];$('ass').innerHTML=A.length?A.map(x=>`<tr><td>${esc(x.email)}</td><td>${esc(x.plano||'')}</td><td class="${new Date(x.valido_ate)>new Date()?'ok2':'er2'}">${dt(x.valido_ate)}</td><td>${esc(x.origem||'')}</td></tr>`).join(''):'<tr><td colspan="4" class="dica">Ninguém assinou ainda.</td></tr>'}
+$('cSalvar').addEventListener('click',async()=>{const m=$('cMsg'),cod=$('cCod').value.trim().toUpperCase();
+ if(!/^[A-Z0-9_-]{3,30}$/.test(cod)){m.className='dica er2';m.textContent='Código: 3 a 30 letras, números, - ou _.';return}
+ const p={codigo:cod,tipo:$('cTipo').value,valor:$('cVal').value,plano:$('cTipo').value==='meses'?'':$('cPl').value,usos_max:$('cMax').value,valido_ate:$('cAte').value?$('cAte').value+'T23:59:59-03:00':'',nota:$('cNota').value,ativo:true};
+ if(!(+p.valor>0)){m.className='dica er2';m.textContent='Informe o valor.';return}
+ const {error}=await C().sb.rpc('admin_salvar_cupom',{p});if(error){m.className='dica er2';m.textContent='Não salvou: '+error.message;return}
+ m.className='dica ok2';m.textContent=`Cupom ${cod} salvo ✓`;carregar()});
+$('lista').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=cupons.find(x=>x.codigo===b.dataset.c2);if(!c)return;
+ if(b.dataset.a==='msg'){const t=c.tipo==='meses'?`Presente da Filow: ${+c.valor} ${+c.valor>1?'meses':'mês'} grátis do Filow Pro! Crie sua conta em makernova.com.br/assinar e use o cupom ${c.codigo}.`:`Cupom Filow: ${+c.valor}% de desconto no Filow Pro. Acesse makernova.com.br/assinar e use o código ${c.codigo}.`;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(err){prompt('Copie a mensagem:',t)}setTimeout(()=>b.textContent='Copiar mensagem',1500)}
+ if(b.dataset.a==='tog'){await C().sb.rpc('admin_salvar_cupom',{p:{...c,ativo:!c.ativo,valor:String(c.valor),usos_max:c.usos_max??'',valido_ate:c.valido_ate??'',plano:c.plano??''}});carregar()}
+ if(b.dataset.a==='del'){if(!b.dataset.c){b.dataset.c='1';b.textContent='Confirmar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Excluir'}},3000);return}await C().sb.rpc('admin_excluir_cupom',{p_codigo:c.codigo});carregar()}});
+$('lBt').addEventListener('click',async()=>{const m=$('lMsg'),em=$('lEmail').value.trim(),d=Math.round(+$('lDias').value);if(!em||!(d>0)){m.className='dica er2';m.textContent='Preencha o e-mail e os dias.';return}
+ const {data,error}=await C().sb.rpc('liberar_plano',{p_email:em,p_dias:d,p_plano:$('lPl').value});
+ if(error){m.className='dica er2';m.textContent=/Nenhuma conta/.test(error.message)?'Não existe conta com esse e-mail. Peça para a pessoa criar a conta primeiro.':'Não liberou: '+error.message;return}
+ m.className='dica ok2';m.textContent=`Liberado até ${dt(data)} ✓`;$('lEmail').value='';carregar()});
+tipoUI();
+(function liga(){if(!window.FilowConta)return setTimeout(liga,60);window.FilowConta.onUser(u=>{const adm=!!(u&&C().plano&&C().plano.admin);$('neg').hidden=adm;$('tudo').hidden=!adm;if(adm)carregar()})})();}
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
 <link rel="stylesheet" href="/assets/tema.css?v=10">
 </head>
-<body>
+<body data-livre>
 <script src="/assets/menu.js?v=16"></script>
 <style>
 header{padding:clamp(24px,3vw,34px) 0 26px}
@@ -128,11 +128,8 @@ dialog.cf .linha{justify-content:flex-end;margin-top:16px}
 
  <section class="sec" aria-labelledby="hPlano">
   <h2 id="hPlano"><span class="ci" data-i="card"></span>Plano e pagamento</h2><p class="sub">Seu plano atual e como pagar.</p>
-  <div class="planos">
-   <div class="plano atual"><h3>Grátis <span class="tag">Seu plano</span></h3><div class="preco">R$ 0 <small>/mês</small></div><ul><li>Calculadora de preço</li><li>Otimizador e conversor de 3MF</li><li>Dados salvos na nuvem com conta</li></ul></div>
-   <div class="plano"><h3>Filow Pro <span class="tag breve">Em breve</span></h3><div class="preco">— <small>/mês</small></div><ul><li>Tudo do plano Grátis</li><li>Novas ferramentas antes de todo mundo</li><li>Suporte direto com a Filow</li></ul><button class="b1" type="button" disabled>Assinar · em breve</button></div>
-  </div>
-  <div class="pag"><span class="ic" data-i="card"></span><div><b>Forma de pagamento</b><span>Nenhuma cadastrada. Quando o plano Pro abrir, você poderá pagar por:</span><div class="metodos"><em>Pix</em><em>Cartão de crédito</em><em>Boleto</em></div></div><button class="b2" type="button" disabled>Adicionar · em breve</button></div>
+  <div class="planos" id="planos"></div>
+  <div class="pag"><span class="ic" data-i="card"></span><div><b>Forma de pagamento</b><span>Por enquanto o pagamento é por Pix pelo WhatsApp da Filow. O pagamento automático pelo site chega em breve.</span><div class="metodos"><em>Pix</em><em>Cartão de crédito (em breve)</em></div></div><a class="b2" href="/assinar/#cupom" style="text-decoration:none;display:inline-flex;align-items:center">Usar cupom</a></div>
  </section>
 
  <section class="sec perigo" aria-labelledby="hDados" id="secDados" hidden>
@@ -148,7 +145,8 @@ dialog.cf .linha{justify-content:flex-end;margin-top:16px}
 <dialog class="cf" id="dlgEx" aria-labelledby="dlgExT"><h3 id="dlgExT">Excluir sua conta?</h3><p>Sua conta, sua foto e tudo o que está salvo na nuvem serão apagados para sempre. Para confirmar, digite <b>EXCLUIR</b>.</p><label class="campo">Confirmação<input id="exTxt" autocomplete="off"></label><div class="linha"><button class="b2" type="button" id="exNao">Cancelar</button><button class="b3" type="button" id="exSim" disabled>Excluir para sempre</button></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/conta.js?v=12"></script>
+<script src="/assets/plano.js?v=1"></script>
 <script src="/assets/manutencao.js?v=3"></script>
 <script>
 {
@@ -181,7 +179,10 @@ function desenha(){
  $('usarGoogle').hidden=!(p.google&&(m.avatar_url||m.picture)&&p.foto!==(m.avatar_url||m.picture));
  $('tirarFoto').hidden=!p.foto;
 }
-const esperar=()=>{if(C()){C().onUser(()=>desenha());}else setTimeout(esperar,50)};esperar();
+function desenhaPlano(){const el=document.getElementById('planos');if(!el||!window.FilowPlano)return;const P=FilowPlano.PRECOS,brl=FilowPlano.brl,pl=C()&&C().plano,pro=!!(pl&&pl.ativo),dt=x=>x?new Date(x).toLocaleDateString('pt-BR'):'';
+ el.innerHTML=`<div class="plano${pro?'':' atual'}"><h3>Grátis ${pro?'':'<span class="tag">Seu plano</span>'}</h3><div class="preco">R$ 0 <small>/mês</small></div><ul><li>Calculadora de preço com valores digitados à mão</li></ul></div>
+ <div class="plano${pro?' atual':''}"><h3>Filow Pro ${pro?'<span class="tag">Seu plano</span>':''}</h3><div class="preco">${brl(P.mensal)} <small>/mês</small></div><p style="margin:0;color:#8c9096;font-size:14px">ou ${brl(P.anual)} por ano (5% de desconto)</p><ul><li>Minha oficina: impressoras, filamentos, manutenção e biblioteca</li><li>Gerador 3D, otimizador e conversor</li><li>Utilidades</li></ul>${pro?`<p style="margin:0;color:#00e485;font-weight:700">${pl.admin?'Administrador: acesso liberado':'Ativo até '+dt(pl.valido_ate)}</p><a class="b2" href="/assinar/" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Renovar</a>`:'<a class="b1" href="/assinar/" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Assinar o Filow Pro</a>'}</div>`}
+const esperar=()=>{if(C()){C().onUser(()=>{desenha();desenhaPlano()});}else setTimeout(esperar,50)};esperar();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-criar]');if(b&&C())C().abrir('criar')});
 
 // Nome

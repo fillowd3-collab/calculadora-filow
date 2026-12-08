@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filow Pro · Ferramentas Filow</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+
+<meta name="description" content="Assine o Filow Pro e libere todas as ferramentas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/conta.css?v=11">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#0f1012;--ink:#eef0ee;--mute:#9ba19d;--line:#1d2023;--g:#00e485;--fld:#0d0e10;--co:#00e485;--warn:#ff8a7a;--amb:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(3vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/menu.css?v=14">
+<style>body.com-lado .voltar{display:none}body.com-lado .topo{justify-content:flex-end}</style>
+<style>.logo-link{display:inline-block;border-radius:8px}.logo-link:hover .logo{opacity:.85}</style>
+<link rel="stylesheet" href="/assets/tema.css?v=10">
+<link rel="stylesheet" href="/assets/gerador.css?v=2">
+</head>
+<body data-livre>
+<script src="/assets/menu.js?v=16"></script>
+<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>
+<header><div class="wrap"><h1>Filow Pro</h1><p>Libere todas as ferramentas: Minha oficina, Gerador 3D, otimizador, conversor e utilidades. A calculadora manual continua grátis.</p></div></header>
+<style>.ass{max-width:980px;margin:0 auto;padding:20px clamp(14px,3vw,40px) 60px;display:grid;gap:18px}
+.stt{border-radius:16px;padding:16px 18px;border:1px solid #1a1c1f;background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}.stt b{color:#fff}.stt.ok{border-color:#00e48555;background:#0d1a14}.stt:empty{display:none}
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pl{position:relative;background:var(--card);border:1px solid #23262a;border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.pl.dest{border-color:#00e485;background:radial-gradient(120% 100% at 100% 0%,#0c3a2655,#0f1012 60%)}
+.pl .sel{position:absolute;top:-11px;right:18px;background:#00e485;color:#04110a;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pl h2{font-size:20px;font-weight:800}.pl .v{font-size:36px;font-weight:800;letter-spacing:-.02em}.pl .v small{font-size:15px;color:#8c9096;font-weight:600}
+.pl .de{color:#6e7378;text-decoration:line-through;font-size:15px;margin-right:6px}.pl .eq{color:#00e485;font-size:14px;font-weight:700;min-height:20px}
+.pl ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14.5px;color:#c9ccca}.pl li::before{content:"✓ ";color:#00e485;font-weight:800}
+.pl button{min-height:50px;border-radius:13px;border:1px solid #2a2d31;background:#0c0d0f;color:#eef0ee;font:inherit;font-weight:800;cursor:pointer}.pl.dest button{background:#00e485;border-color:#00e485;color:#04110a}
+.cup{background:var(--card);border:1px solid #1a1c1f;border-radius:18px;padding:20px;display:grid;gap:10px}.cup h2{font-size:17px;font-weight:800}
+.cup .ln{display:flex;gap:8px;flex-wrap:wrap}.cup .ln .cp{flex:1 1 220px}.cup .ln button{min-height:46px;border-radius:12px;border:0;background:#00e485;color:#04110a;font-weight:800;padding:0 20px;cursor:pointer}
+.cmsg{font-size:14px;margin:0}.cmsg.ok{color:#00e485}.cmsg.er{color:#ff8a7a}
+.pag{background:#0d1a14;border:1px solid #00e48555;border-radius:18px;padding:22px;display:grid;gap:12px}.pag h2{font-size:18px;font-weight:800}.pag p{margin:0;color:#c9ccca}
+.pag a.zap{justify-self:start;min-height:48px;border-radius:13px;background:#25d366;color:#04110a;font-weight:800;padding:0 20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.faq{display:grid;gap:8px}.faq details{background:var(--card);border:1px solid #1a1c1f;border-radius:14px;padding:12px 16px}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#a1a5aa;margin:8px 0 0;font-size:14.5px}</style><main class="ass">
+<div class="stt" id="stt"></div>
+<div class="pls">
+ <div class="pl" data-p="mensal"><h2>Mensal</h2><div class="v"><span class="de" hidden></span><span class="pv"></span> <small>/mês</small></div><div class="eq">Cancele quando quiser</div>
+  <ul><li>Todas as ferramentas liberadas</li><li>Impressoras e filamentos salvos</li><li>Manutenção e biblioteca</li></ul><button type="button" data-assinar="mensal">Assinar mensal</button></div>
+ <div class="pl dest" data-p="anual"><span class="sel">5% de desconto</span><h2>Anual</h2><div class="v"><span class="de" hidden></span><span class="pv"></span> <small>/ano</small></div><div class="eq" id="eqAnual"></div>
+  <ul><li>Tudo do plano mensal</li><li>Um pagamento por ano</li><li>Preço garantido por 12 meses</li></ul><button type="button" data-assinar="anual">Assinar anual</button></div>
+</div>
+<div class="pag" id="pag" hidden><h2>Quase lá!</h2><p id="pagTx"></p><a class="zap" id="zap" target="_blank" rel="noopener">Falar com a Filow no WhatsApp</a><p style="font-size:13px;color:#8c9096">O pagamento automático pelo site está chegando. Enquanto isso, você paga por Pix pelo WhatsApp e a Filow libera sua conta.</p></div>
+<section class="cup" id="cupom"><h2>Tem um cupom?</h2>
+<div class="ln"><label class="cp"><div class="in"><input id="cod" type="text" placeholder="Digite o código" autocomplete="off" style="text-transform:uppercase"></div></label><button type="button" id="usar">Usar cupom</button></div>
+<p class="cmsg" id="cmsg" role="status"></p></section>
+<div class="faq">
+<details><summary>O que continua grátis?</summary><p>A calculadora de preço com valores digitados à mão: tempo, gramas, preço do filamento e da impressora. Todo o resto faz parte do Filow Pro.</p></details>
+<details><summary>Como funciona o cupom de meses grátis?</summary><p>Digite o código acima: o Pro é liberado na hora pelos meses do cupom. Se você já tem o plano, os meses são somados ao fim dele.</p></details>
+<details><summary>E se eu não renovar?</summary><p>As ferramentas Pro ficam bloqueadas, mas nada é apagado: suas impressoras, filamentos, manutenção e biblioteca voltam quando você renovar.</p></details>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="/assets/conta.js?v=12"></script>
+<script src="/assets/plano.js?v=1"></script>
+<script src="/assets/manutencao.js?v=3"></script>
+<script>
+{const $=id=>document.getElementById(id),P=window.FilowPlano.PRECOS,brl=window.FilowPlano.brl,ZAP='558486489133';
+let cupom=null;try{cupom=JSON.parse(sessionStorage.getItem('filow_cupom')||'null')}catch(e){}
+const dt=s=>new Date(s).toLocaleDateString('pt-BR');
+function preco(pl){const v=P[pl];if(cupom&&cupom.tipo==='desconto'&&(!cupom.plano||cupom.plano===pl))return Math.round(v*(100-cupom.valor))/100;return v}
+function precos(){for(const pl of ['mensal','anual']){const c=document.querySelector(`.pl[data-p=${pl}]`),v=preco(pl),d=c.querySelector('.de');c.querySelector('.pv').textContent=brl(v);d.hidden=v===P[pl];d.textContent=brl(P[pl])}
+ $('eqAnual').textContent=`Sai por ${brl(preco('anual')/12)} por mês`}
+function status(){const c=window.FilowConta,u=c&&c.usuario,pl=c&&c.plano,s=$('stt');
+ if(!u){s.className='stt';s.innerHTML='Para assinar ou usar um cupom, <a href="#" data-criar style="color:#00e485;font-weight:700">crie sua conta</a> ou <a href="#" data-entrar style="color:#00e485;font-weight:700">entre</a>.';return}
+ if(pl&&pl.admin){s.className='stt ok';s.innerHTML='<b>Você é administrador:</b> todas as ferramentas estão liberadas.';return}
+ if(pl&&pl.ativo){s.className='stt ok';s.innerHTML=`<b>Seu Filow Pro está ativo</b> até ${dt(pl.valido_ate)}${pl.plano==='cortesia'?' (cortesia)':''}. Assinar de novo soma o tempo ao fim do plano.`;return}
+ s.className='stt';s.innerHTML=pl&&pl.valido_ate?`Seu Filow Pro venceu em ${dt(pl.valido_ate)}. Renove para liberar as ferramentas de novo.`:'Você está no plano grátis: só a calculadora manual está liberada.'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-assinar]');if(!b)return;const c=window.FilowConta;
+ if(!c||!c.usuario){c&&c.abrir('criar');return}
+ const pl=b.dataset.assinar,v=preco(pl),txt=`Olá! Quero assinar o Filow Pro ${pl} (${brl(v)}${cupom&&cupom.tipo==='desconto'?', cupom '+cupom.codigo:''}). Minha conta no site: ${c.usuario.email}`;
+ $('pag').hidden=false;$('pagTx').innerHTML=`Plano <b>${pl}</b>: <b>${brl(v)}</b>${cupom&&cupom.tipo==='desconto'?` com o cupom <b>${cupom.codigo}</b>`:''}. Toque no botão abaixo para pagar por Pix com a Filow; a sua conta (${c.usuario.email}) é liberada assim que o pagamento for confirmado.`;
+ $('zap').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;$('pag').scrollIntoView({behavior:'smooth',block:'center'})});
+async function usar(){const c=window.FilowConta,m=$('cmsg'),cod=$('cod').value.trim().toUpperCase();if(!cod)return;
+ if(!c||!c.usuario){m.className='cmsg er';m.textContent='Entre ou crie sua conta para usar o cupom.';c&&c.abrir('criar');return}
+ $('usar').disabled=true;m.className='cmsg';m.textContent='Conferindo…';
+ try{const {data,error}=await c.sb.rpc('resgatar_cupom',{p_codigo:cod});if(error)throw error;
+  if(!data.ok){m.className='cmsg er';m.textContent=data.motivo||'Cupom inválido.'}
+  else if(data.tipo==='meses'){m.className='cmsg ok';m.textContent=`Pronto! ${data.valor} ${data.valor>1?'meses':'mês'} de Filow Pro liberados, até ${dt(data.valido_ate)}.`;cupom=null;sessionStorage.removeItem('filow_cupom');await c.recarregarPlano();status()}
+  else{cupom={codigo:cod,tipo:'desconto',valor:+data.valor,plano:data.plano||null};sessionStorage.setItem('filow_cupom',JSON.stringify(cupom));m.className='cmsg ok';m.textContent=`Cupom aplicado: ${cupom.valor}% de desconto${cupom.plano?' no plano '+cupom.plano:''}. Os preços acima já estão com desconto.`;precos()}
+ }catch(err){console.error(err);m.className='cmsg er';m.textContent='Não foi possível conferir o cupom agora. Tente de novo.'}
+ $('usar').disabled=false}
+$('usar').addEventListener('click',usar);$('cod').addEventListener('keydown',e=>{if(e.key==='Enter')usar()});
+precos();
+(function liga(){if(!window.FilowConta)return setTimeout(liga,60);window.FilowConta.onUser(status)})();
+if(location.hash==='#cupom')setTimeout(()=>$('cod').focus(),300);}
+</script>
+</body>
+</html>

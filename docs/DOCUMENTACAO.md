@@ -340,9 +340,24 @@
 - Aba **Orçamentos:** lista os projetos da calculadora (`dados_usuario.projetos`); "Abrir na calculadora" usa `/calculadora/?p=<id>` (função `abrirDaURL` na calculadora).
 - **Peso:** guarda só as configurações (~1 KB) e a miniatura (~10 a 20 KB). O 3MF/STL é refeito ao abrir. Limite de 300 itens por conta (gatilho `limite_biblioteca`), nome até 80 caracteres, dados até 100 KB, foto até 120 KB.
 
+### 5.13 Plano Filow Pro e cupons (`assets/plano.js`, `/assinar/`, `/cupons/`)
+
+- **Grátis:** só a calculadora de preço com valores digitados à mão (visitante ou conta sem plano). **Tudo o resto exige o Pro:** Minha oficina (impressoras, filamentos, manutenção, biblioteca), Gerador 3D, otimizador, conversor e utilidades.
+- **Preços (decisão do dono, 08/12/2026):** a Filow quer receber **R$ 15/mês** e **R$ 171/ano** (12 × 15 com 5% de desconto). Taxas ficam por fora, somadas ao preço. Com a taxa mais alta do Mercado Pago online (cartão na hora, 4,98%; Pix 0,99%):
+  - Mensal: 15 ÷ (1 − 0,0498) = 15,79 → **R$ 15,90** (no cartão sobram R$ 15,11; no Pix, R$ 15,74).
+  - Anual: 171 ÷ 0,9502 = 179,96 → **R$ 179,99** (no cartão sobram R$ 171,03).
+  - **Impostos não estão incluídos** (dependem do regime da FILOW; ver com o contador). Se mudar, altere em três lugares: `PRECOS` em `assets/plano.js`, textos de `/assinar/` (gerados) e, quando o pagamento existir, a função do servidor.
+- **Bloqueio:** `assets/plano.js` entra em todas as páginas pagas, depois do `conta.js`. Sem plano, esconde o `<main>` e mostra o convite (Assinar / Tenho um cupom / Criar conta). Páginas livres têm `<body data-livre>` (calculadora, assinar, configurações, cupons). O menu marca as ferramentas pagas com cadeado (`body.sem-pro`, item com classe `pro`; a calculadora tem `livre:1`). Na calculadora, "logado" passou a significar "tem Pro".
+- **Conta (`conta.js` v12):** depois do login chama `rpc('meu_plano')` → `{ativo, admin, plano, valido_ate}`; expõe `FilowConta.plano`, `FilowConta.pro`, `FilowConta.recarregarPlano()`; marca `body.sem-pro` e `body.admin`; guarda `filow_pro` no navegador para não piscar. Selo "PRO" ao lado do nome.
+- **`/assinar/`:** cards mensal/anual, status do plano, campo de cupom. Pagamento online **ainda não conectado**: "Assinar" abre o WhatsApp da Filow (84 8648-9133) com plano, valor, cupom e e-mail da conta; a Filow recebe o Pix e libera em `/cupons/`.
+- **Cupons:** tipo `desconto` (% sobre o preço, opcionalmente só mensal ou só anual; mostrado em `/assinar/` e enviado na mensagem) ou `meses` (1 a 24 meses grátis, liberados na hora pelo `resgatar_cupom`). Cada pessoa usa cada cupom uma vez; limite de usos e validade opcionais.
+- **`/cupons/` (só administradores; link "Cupons" no menu aparece para admin):** criar cupom (atalhos: cliente de filamento 10%, impressora 1/2/3 meses), lista com pausar/excluir/copiar mensagem para o cliente, liberar plano por e-mail (mensal 30 dias, anual 365, cortesia) e lista de assinantes.
+- **Servidor:** a biblioteca só grava com `tem_plano()` (RLS). As demais travas são na página (site estático): suficiente para o público, não é segurança forte.
+- **Falta (quando escolher a plataforma de pagamento):** função no servidor (Edge Function do Supabase) que cria o pagamento e outra que recebe a confirmação e chama `estender_plano` (30 ou 365 dias); usar o cupom de desconto no valor cobrado.
+
 ## 6. Banco de dados e autenticação (Supabase)
 
-Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.sql`, `02-fotos-e-exclusao-de-conta.sql`, `03-manutencao.sql` e `04-biblioteca.sql`.
+Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.sql`, `02-fotos-e-exclusao-de-conta.sql`, `03-manutencao.sql`, `04-biblioteca.sql` e `05-plano-pro-e-cupons.sql`.
 
 ### 6.1 Tabelas e funções
 
@@ -350,6 +365,12 @@ Para recriar, rode no **SQL Editor** do Supabase, em ordem: `supabase/01-schema.
 |---|---|---|
 | `public.dados_usuario` | `user_id` (pk), `filamentos`, `impressoras`, `padrao`, `projetos`, `manutencao` (todos jsonb), `atualizado_em` | RLS: cada pessoa só lê e grava a própria linha |
 | `public.biblioteca` | `id`, `user_id`, `tipo` (chaveiro/letreiro/qrcode/caixas), `nome`, `dados` jsonb (configurações do gerador), `foto` (miniatura JPEG em data URL), `criado_em`, `atualizado_em` | RLS: cada pessoa só lê/grava/apaga as próprias linhas; máx. 300 por conta |
+| `public.assinaturas` | `user_id`, `plano` (mensal/anual/cortesia), `valido_ate`, `origem` | RLS: cada pessoa só lê a própria; só funções do servidor gravam |
+| `public.cupons` / `public.cupons_usados` | código, tipo (desconto/meses), valor, plano, usos/limite, validade, ativo, nota / quem usou | Sem acesso direto; só pelas funções |
+| `meu_plano()`, `tem_plano()` | Plano da pessoa logada (admin conta como ativo) | autenticados |
+| `verificar_cupom(codigo)`, `resgatar_cupom(codigo)` | Confere / usa cupom (meses somam ao fim do plano) | autenticados |
+| `admin_cupons()`, `admin_salvar_cupom(jsonb)`, `admin_excluir_cupom(codigo)`, `admin_assinantes()`, `liberar_plano(email, dias, plano)` | Administração | só admins (`liberar_plano` também pelo SQL Editor) |
+| `estender_plano(user, dias, plano, origem)` | Soma dias ao plano | interna (sem acesso pelo site) |
 | `public.perfis` | `user_id`, `email`, `aceite_privacidade_em`, `criado_em` | Criada pelo gatilho `ao_criar_usuario` → `novo_usuario()` |
 | `public.admins` | `user_id` dos administradores | Sem acesso público. Para incluir: `insert into public.admins(user_id) select id from auth.users where email='EMAIL';` |
 | `eh_admin()` | true/false | security definer |

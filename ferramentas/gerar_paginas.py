@@ -10,12 +10,13 @@ def head(titulo, desc):
     h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">', h)
     return h.replace('</head>', '<link rel="stylesheet" href="/assets/gerador.css?v=2">\n</head>')
 RODAPE = '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="/assets/conta.js?v=11"></script>
+<script src="/assets/conta.js?v=12"></script>
+<script src="/assets/plano.js?v=1"></script>
 <script src="/assets/manutencao.js?v=3"></script>
 '''
 CSSH = '''<style>header{padding:clamp(22px,3vw,32px) 0 24px}header h1{font-size:clamp(28px,4vw,40px);font-weight:800}header p{margin:8px 0 0;max-width:68ch}</style>'''
-def pagina(pasta, titulo, desc, sub, corpo, scripts, tipo=''):
-    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}>\n<script src="/assets/menu.js?v=16"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
+def pagina(pasta, titulo, desc, sub, corpo, scripts, tipo='', livre=False):
+    html = head(titulo, desc) + f'<body{(" data-tipo=" + chr(34) + tipo + chr(34)) if tipo else ""}{" data-livre" if livre else ""}>\n<script src="/assets/menu.js?v=16"></script>\n{CSSH}\n<header><div class="wrap"><h1>{titulo}</h1><p>{sub}</p></div></header>\n{corpo}\n' + RODAPE + scripts + '</body>\n</html>\n'
     os.makedirs(os.path.join(RAIZ, pasta), exist_ok=True)
     open(os.path.join(RAIZ, pasta, 'index.html'), 'w', encoding='utf-8').write(html)
 
@@ -298,3 +299,135 @@ marca();
 '''
 pagina('biblioteca', 'Biblioteca', 'Seus projetos 3D e orçamentos guardados na conta.', 'Tudo o que você guardou: chaveiros, letreiros, QR codes, caixas e orçamentos da calculadora. Abra, renomeie ou apague quando quiser.', corpo, JS_BIB)
 print('ok3')
+
+# ---------- Assinar o Filow Pro ----------
+CSSA = '''<style>.ass{max-width:980px;margin:0 auto;padding:20px clamp(14px,3vw,40px) 60px;display:grid;gap:18px}
+.stt{border-radius:16px;padding:16px 18px;border:1px solid #1a1c1f;background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}.stt b{color:#fff}.stt.ok{border-color:#00e48555;background:#0d1a14}.stt:empty{display:none}
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pl{position:relative;background:var(--card);border:1px solid #23262a;border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.pl.dest{border-color:#00e485;background:radial-gradient(120% 100% at 100% 0%,#0c3a2655,#0f1012 60%)}
+.pl .sel{position:absolute;top:-11px;right:18px;background:#00e485;color:#04110a;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pl h2{font-size:20px;font-weight:800}.pl .v{font-size:36px;font-weight:800;letter-spacing:-.02em}.pl .v small{font-size:15px;color:#8c9096;font-weight:600}
+.pl .de{color:#6e7378;text-decoration:line-through;font-size:15px;margin-right:6px}.pl .eq{color:#00e485;font-size:14px;font-weight:700;min-height:20px}
+.pl ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14.5px;color:#c9ccca}.pl li::before{content:"✓ ";color:#00e485;font-weight:800}
+.pl button{min-height:50px;border-radius:13px;border:1px solid #2a2d31;background:#0c0d0f;color:#eef0ee;font:inherit;font-weight:800;cursor:pointer}.pl.dest button{background:#00e485;border-color:#00e485;color:#04110a}
+.cup{background:var(--card);border:1px solid #1a1c1f;border-radius:18px;padding:20px;display:grid;gap:10px}.cup h2{font-size:17px;font-weight:800}
+.cup .ln{display:flex;gap:8px;flex-wrap:wrap}.cup .ln .cp{flex:1 1 220px}.cup .ln button{min-height:46px;border-radius:12px;border:0;background:#00e485;color:#04110a;font-weight:800;padding:0 20px;cursor:pointer}
+.cmsg{font-size:14px;margin:0}.cmsg.ok{color:#00e485}.cmsg.er{color:#ff8a7a}
+.pag{background:#0d1a14;border:1px solid #00e48555;border-radius:18px;padding:22px;display:grid;gap:12px}.pag h2{font-size:18px;font-weight:800}.pag p{margin:0;color:#c9ccca}
+.pag a.zap{justify-self:start;min-height:48px;border-radius:13px;background:#25d366;color:#04110a;font-weight:800;padding:0 20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.faq{display:grid;gap:8px}.faq details{background:var(--card);border:1px solid #1a1c1f;border-radius:14px;padding:12px 16px}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#a1a5aa;margin:8px 0 0;font-size:14.5px}</style>'''
+corpo = CSSA + '''<main class="ass">
+<div class="stt" id="stt"></div>
+<div class="pls">
+ <div class="pl" data-p="mensal"><h2>Mensal</h2><div class="v"><span class="de" hidden></span><span class="pv"></span> <small>/mês</small></div><div class="eq">Cancele quando quiser</div>
+  <ul><li>Todas as ferramentas liberadas</li><li>Impressoras e filamentos salvos</li><li>Manutenção e biblioteca</li></ul><button type="button" data-assinar="mensal">Assinar mensal</button></div>
+ <div class="pl dest" data-p="anual"><span class="sel">5% de desconto</span><h2>Anual</h2><div class="v"><span class="de" hidden></span><span class="pv"></span> <small>/ano</small></div><div class="eq" id="eqAnual"></div>
+  <ul><li>Tudo do plano mensal</li><li>Um pagamento por ano</li><li>Preço garantido por 12 meses</li></ul><button type="button" data-assinar="anual">Assinar anual</button></div>
+</div>
+<div class="pag" id="pag" hidden><h2>Quase lá!</h2><p id="pagTx"></p><a class="zap" id="zap" target="_blank" rel="noopener">Falar com a Filow no WhatsApp</a><p style="font-size:13px;color:#8c9096">O pagamento automático pelo site está chegando. Enquanto isso, você paga por Pix pelo WhatsApp e a Filow libera sua conta.</p></div>
+<section class="cup" id="cupom"><h2>Tem um cupom?</h2>
+<div class="ln"><label class="cp"><div class="in"><input id="cod" type="text" placeholder="Digite o código" autocomplete="off" style="text-transform:uppercase"></div></label><button type="button" id="usar">Usar cupom</button></div>
+<p class="cmsg" id="cmsg" role="status"></p></section>
+<div class="faq">
+<details><summary>O que continua grátis?</summary><p>A calculadora de preço com valores digitados à mão: tempo, gramas, preço do filamento e da impressora. Todo o resto faz parte do Filow Pro.</p></details>
+<details><summary>Como funciona o cupom de meses grátis?</summary><p>Digite o código acima: o Pro é liberado na hora pelos meses do cupom. Se você já tem o plano, os meses são somados ao fim dele.</p></details>
+<details><summary>E se eu não renovar?</summary><p>As ferramentas Pro ficam bloqueadas, mas nada é apagado: suas impressoras, filamentos, manutenção e biblioteca voltam quando você renovar.</p></details>
+</div>
+</main>'''
+JS_ASS = r'''<script>
+{const $=id=>document.getElementById(id),P=window.FilowPlano.PRECOS,brl=window.FilowPlano.brl,ZAP='558486489133';
+let cupom=null;try{cupom=JSON.parse(sessionStorage.getItem('filow_cupom')||'null')}catch(e){}
+const dt=s=>new Date(s).toLocaleDateString('pt-BR');
+function preco(pl){const v=P[pl];if(cupom&&cupom.tipo==='desconto'&&(!cupom.plano||cupom.plano===pl))return Math.round(v*(100-cupom.valor))/100;return v}
+function precos(){for(const pl of ['mensal','anual']){const c=document.querySelector(`.pl[data-p=${pl}]`),v=preco(pl),d=c.querySelector('.de');c.querySelector('.pv').textContent=brl(v);d.hidden=v===P[pl];d.textContent=brl(P[pl])}
+ $('eqAnual').textContent=`Sai por ${brl(preco('anual')/12)} por mês`}
+function status(){const c=window.FilowConta,u=c&&c.usuario,pl=c&&c.plano,s=$('stt');
+ if(!u){s.className='stt';s.innerHTML='Para assinar ou usar um cupom, <a href="#" data-criar style="color:#00e485;font-weight:700">crie sua conta</a> ou <a href="#" data-entrar style="color:#00e485;font-weight:700">entre</a>.';return}
+ if(pl&&pl.admin){s.className='stt ok';s.innerHTML='<b>Você é administrador:</b> todas as ferramentas estão liberadas.';return}
+ if(pl&&pl.ativo){s.className='stt ok';s.innerHTML=`<b>Seu Filow Pro está ativo</b> até ${dt(pl.valido_ate)}${pl.plano==='cortesia'?' (cortesia)':''}. Assinar de novo soma o tempo ao fim do plano.`;return}
+ s.className='stt';s.innerHTML=pl&&pl.valido_ate?`Seu Filow Pro venceu em ${dt(pl.valido_ate)}. Renove para liberar as ferramentas de novo.`:'Você está no plano grátis: só a calculadora manual está liberada.'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-assinar]');if(!b)return;const c=window.FilowConta;
+ if(!c||!c.usuario){c&&c.abrir('criar');return}
+ const pl=b.dataset.assinar,v=preco(pl),txt=`Olá! Quero assinar o Filow Pro ${pl} (${brl(v)}${cupom&&cupom.tipo==='desconto'?', cupom '+cupom.codigo:''}). Minha conta no site: ${c.usuario.email}`;
+ $('pag').hidden=false;$('pagTx').innerHTML=`Plano <b>${pl}</b>: <b>${brl(v)}</b>${cupom&&cupom.tipo==='desconto'?` com o cupom <b>${cupom.codigo}</b>`:''}. Toque no botão abaixo para pagar por Pix com a Filow; a sua conta (${c.usuario.email}) é liberada assim que o pagamento for confirmado.`;
+ $('zap').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;$('pag').scrollIntoView({behavior:'smooth',block:'center'})});
+async function usar(){const c=window.FilowConta,m=$('cmsg'),cod=$('cod').value.trim().toUpperCase();if(!cod)return;
+ if(!c||!c.usuario){m.className='cmsg er';m.textContent='Entre ou crie sua conta para usar o cupom.';c&&c.abrir('criar');return}
+ $('usar').disabled=true;m.className='cmsg';m.textContent='Conferindo…';
+ try{const {data,error}=await c.sb.rpc('resgatar_cupom',{p_codigo:cod});if(error)throw error;
+  if(!data.ok){m.className='cmsg er';m.textContent=data.motivo||'Cupom inválido.'}
+  else if(data.tipo==='meses'){m.className='cmsg ok';m.textContent=`Pronto! ${data.valor} ${data.valor>1?'meses':'mês'} de Filow Pro liberados, até ${dt(data.valido_ate)}.`;cupom=null;sessionStorage.removeItem('filow_cupom');await c.recarregarPlano();status()}
+  else{cupom={codigo:cod,tipo:'desconto',valor:+data.valor,plano:data.plano||null};sessionStorage.setItem('filow_cupom',JSON.stringify(cupom));m.className='cmsg ok';m.textContent=`Cupom aplicado: ${cupom.valor}% de desconto${cupom.plano?' no plano '+cupom.plano:''}. Os preços acima já estão com desconto.`;precos()}
+ }catch(err){console.error(err);m.className='cmsg er';m.textContent='Não foi possível conferir o cupom agora. Tente de novo.'}
+ $('usar').disabled=false}
+$('usar').addEventListener('click',usar);$('cod').addEventListener('keydown',e=>{if(e.key==='Enter')usar()});
+precos();
+(function liga(){if(!window.FilowConta)return setTimeout(liga,60);window.FilowConta.onUser(status)})();
+if(location.hash==='#cupom')setTimeout(()=>$('cod').focus(),300);}
+</script>
+'''
+pagina('assinar', 'Filow Pro', 'Assine o Filow Pro e libere todas as ferramentas.', 'Libere todas as ferramentas: Minha oficina, Gerador 3D, otimizador, conversor e utilidades. A calculadora manual continua grátis.', corpo, JS_ASS, livre=True)
+
+# ---------- Cupons (administração) ----------
+CSSC = '''<style>.adm{max-width:1100px;margin:0 auto;padding:20px clamp(14px,3vw,40px) 60px;display:grid;gap:16px}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}.adm th{text-align:left;color:#8c9096;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px}.adm td{padding:10px 8px;border-top:1px solid #1d2023;vertical-align:middle}
+.adm .tw{overflow-x:auto}.adm code{font-weight:800;color:#fff;font-size:14.5px}
+.adm .mini{min-height:34px;border-radius:9px;border:1px solid #2a2d31;background:#0c0d0f;color:#c9ccca;padding:0 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.adm .mini[data-c]{border-color:#ff8a7a;color:#ff8a7a}
+.adm .pri{min-height:46px;border-radius:12px;border:0;background:#00e485;color:#04110a;font-weight:800;padding:0 20px;cursor:pointer}
+.adm .pres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.off{opacity:.45}.ok2{color:#00e485}.er2{color:#ff8a7a}</style>'''
+corpo = CSSC + f'''<main class="adm">
+<div id="neg" class="bloco" hidden><h2>Somente administradores</h2><p class="dica" style="margin:0">Esta página é da equipe Filow.</p></div>
+<div id="tudo" hidden>
+<section class="bloco"><h2><span class="n">1</span>Criar cupom</h2>
+<div class="pres"><button type="button" class="mini" data-pre="desconto,10,FILAMENTO">Cliente de filamento · 10% off</button><button type="button" class="mini" data-pre="meses,1,IMPRESSORA1M">Comprou impressora · 1 mês</button><button type="button" class="mini" data-pre="meses,2,IMPRESSORA2M">2 meses</button><button type="button" class="mini" data-pre="meses,3,IMPRESSORA3M">3 meses</button></div>
+<div class="cps">{cp("Código", '<input id="cCod" type="text" maxlength="30" style="text-transform:uppercase" autocomplete="off"><button type="button" class="mini" id="cGerar" style="margin-left:6px">Gerar</button>')}
+<label class="cp"><span>Tipo</span><div class="in"><select id="cTipo"><option value="desconto">Desconto em %</option><option value="meses">Meses grátis</option></select></div></label>
+{cp("Valor", num("cVal","",1,"1").replace('<span class="u"></span>','<span class="u" id="cUn">%</span>'))}
+<label class="cp" id="cPlCp"><span>Vale no plano</span><div class="in"><select id="cPl"><option value="">Mensal e anual</option><option value="mensal">Só mensal</option><option value="anual">Só anual</option></select></div></label></div>
+<div class="cps" style="margin-top:12px">{cp("Quantas pessoas podem usar", '<input id="cMax" type="number" min="1" step="1" placeholder="Sem limite">')}{cp("Vale até", '<input id="cAte" type="date">')}{cp("Nota (para quem é)", '<input id="cNota" type="text" maxlength="80" placeholder="Ex.: clientes de filamento">')}</div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap"><button type="button" class="pri" id="cSalvar">Salvar cupom</button><span id="cMsg" class="dica" style="margin:0"></span></div>
+<p class="dica">Cada pessoa usa cada cupom uma vez. Meses grátis são liberados na hora em /assinar/; desconto vale no pagamento.</p></section>
+<section class="bloco"><h2><span class="n">2</span>Cupons</h2><div class="tw"><table><thead><tr><th>Código</th><th>Benefício</th><th>Usos</th><th>Validade</th><th>Nota</th><th></th></tr></thead><tbody id="lista"></tbody></table></div></section>
+<section class="bloco"><h2><span class="n">3</span>Liberar plano manualmente</h2>
+<p class="dica" style="margin:0 0 12px">Para quem pagou por Pix no WhatsApp ou ganhou cortesia. A pessoa precisa ter conta no site.</p>
+<div class="cps">{cp("E-mail da conta", '<input id="lEmail" type="email" autocomplete="off">')}<label class="cp"><span>Plano</span><div class="in"><select id="lPl"><option value="mensal">Mensal (30 dias)</option><option value="anual">Anual (365 dias)</option><option value="cortesia">Cortesia</option></select></div></label>{cp("Dias", num("lDias","dias",1,"1"))}</div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap"><button type="button" class="pri" id="lBt">Liberar</button><span id="lMsg" class="dica" style="margin:0"></span></div></section>
+<section class="bloco"><h2><span class="n">4</span>Assinantes</h2><div class="tw"><table><thead><tr><th>E-mail</th><th>Plano</th><th>Válido até</th><th>Origem</th></tr></thead><tbody id="ass"></tbody></table></div></section>
+</div></main>'''
+JS_CUP = r'''<script>
+{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dt=s=>s?new Date(s).toLocaleDateString('pt-BR'):'—';
+const C=()=>window.FilowConta;let cupons=[];
+function tipoUI(){const m=$('cTipo').value==='meses';$('cUn').textContent=m?'meses':'%';$('cPlCp').hidden=m;$('cVal').max=m?24:100}
+$('cTipo').addEventListener('change',tipoUI);
+$('cGerar').addEventListener('click',()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='FILOW-';for(let i=0;i<5;i++)s+=a[Math.floor(Math.random()*a.length)];$('cCod').value=s});
+document.querySelector('.pres').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const [t,v,c]=b.dataset.pre.split(',');$('cTipo').value=t;$('cVal').value=v;$('cCod').value=c;$('cNota').value=t==='meses'?'Clientes que compraram impressora':'Clientes de filamento';tipoUI()});
+$('lPl').addEventListener('change',()=>{$('lDias').value=$('lPl').value==='anual'?365:30});$('lDias').value=30;
+async function carregar(){
+ const [a,b]=await Promise.all([C().sb.rpc('admin_cupons'),C().sb.rpc('admin_assinantes')]);
+ cupons=a.data||[];
+ $('lista').innerHTML=cupons.length?cupons.map(c=>`<tr class="${c.ativo?'':'off'}"><td><code>${esc(c.codigo)}</code></td><td>${c.tipo==='meses'?`${+c.valor} ${+c.valor>1?'meses':'mês'} grátis`:`${+c.valor}% off${c.plano?' ('+c.plano+')':''}`}</td><td>${c.usos}${c.usos_max?' / '+c.usos_max:''}</td><td>${dt(c.valido_ate)}</td><td>${esc(c.nota||'')}</td>
+  <td style="display:flex;gap:6px;flex-wrap:wrap"><button class="mini" data-a="msg" data-c2="${esc(c.codigo)}">Copiar mensagem</button><button class="mini" data-a="tog" data-c2="${esc(c.codigo)}">${c.ativo?'Pausar':'Ativar'}</button><button class="mini" data-a="del" data-c2="${esc(c.codigo)}">Excluir</button></td></tr>`).join(''):'<tr><td colspan="6" class="dica">Nenhum cupom ainda.</td></tr>';
+ const A=b.data||[];$('ass').innerHTML=A.length?A.map(x=>`<tr><td>${esc(x.email)}</td><td>${esc(x.plano||'')}</td><td class="${new Date(x.valido_ate)>new Date()?'ok2':'er2'}">${dt(x.valido_ate)}</td><td>${esc(x.origem||'')}</td></tr>`).join(''):'<tr><td colspan="4" class="dica">Ninguém assinou ainda.</td></tr>'}
+$('cSalvar').addEventListener('click',async()=>{const m=$('cMsg'),cod=$('cCod').value.trim().toUpperCase();
+ if(!/^[A-Z0-9_-]{3,30}$/.test(cod)){m.className='dica er2';m.textContent='Código: 3 a 30 letras, números, - ou _.';return}
+ const p={codigo:cod,tipo:$('cTipo').value,valor:$('cVal').value,plano:$('cTipo').value==='meses'?'':$('cPl').value,usos_max:$('cMax').value,valido_ate:$('cAte').value?$('cAte').value+'T23:59:59-03:00':'',nota:$('cNota').value,ativo:true};
+ if(!(+p.valor>0)){m.className='dica er2';m.textContent='Informe o valor.';return}
+ const {error}=await C().sb.rpc('admin_salvar_cupom',{p});if(error){m.className='dica er2';m.textContent='Não salvou: '+error.message;return}
+ m.className='dica ok2';m.textContent=`Cupom ${cod} salvo ✓`;carregar()});
+$('lista').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=cupons.find(x=>x.codigo===b.dataset.c2);if(!c)return;
+ if(b.dataset.a==='msg'){const t=c.tipo==='meses'?`Presente da Filow: ${+c.valor} ${+c.valor>1?'meses':'mês'} grátis do Filow Pro! Crie sua conta em makernova.com.br/assinar e use o cupom ${c.codigo}.`:`Cupom Filow: ${+c.valor}% de desconto no Filow Pro. Acesse makernova.com.br/assinar e use o código ${c.codigo}.`;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(err){prompt('Copie a mensagem:',t)}setTimeout(()=>b.textContent='Copiar mensagem',1500)}
+ if(b.dataset.a==='tog'){await C().sb.rpc('admin_salvar_cupom',{p:{...c,ativo:!c.ativo,valor:String(c.valor),usos_max:c.usos_max??'',valido_ate:c.valido_ate??'',plano:c.plano??''}});carregar()}
+ if(b.dataset.a==='del'){if(!b.dataset.c){b.dataset.c='1';b.textContent='Confirmar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Excluir'}},3000);return}await C().sb.rpc('admin_excluir_cupom',{p_codigo:c.codigo});carregar()}});
+$('lBt').addEventListener('click',async()=>{const m=$('lMsg'),em=$('lEmail').value.trim(),d=Math.round(+$('lDias').value);if(!em||!(d>0)){m.className='dica er2';m.textContent='Preencha o e-mail e os dias.';return}
+ const {data,error}=await C().sb.rpc('liberar_plano',{p_email:em,p_dias:d,p_plano:$('lPl').value});
+ if(error){m.className='dica er2';m.textContent=/Nenhuma conta/.test(error.message)?'Não existe conta com esse e-mail. Peça para a pessoa criar a conta primeiro.':'Não liberou: '+error.message;return}
+ m.className='dica ok2';m.textContent=`Liberado até ${dt(data)} ✓`;$('lEmail').value='';carregar()});
+tipoUI();
+(function liga(){if(!window.FilowConta)return setTimeout(liga,60);window.FilowConta.onUser(u=>{const adm=!!(u&&C().plano&&C().plano.admin);$('neg').hidden=adm;$('tudo').hidden=!adm;if(adm)carregar()})})();}
+</script>
+'''
+pagina('cupons', 'Cupons e assinantes', 'Administração de cupons e planos.', 'Crie cupons de desconto ou de meses grátis, libere planos manualmente e veja quem assina.', corpo, JS_CUP, livre=True)
+print('ok4')

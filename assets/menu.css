@@ -80,4 +80,10 @@
 .lado-conta .eu-tx small{font-size:12px;color:#6e7378;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:1000px){body.lado-mini .lado-conta .eu-tx{display:none}body.lado-mini .lado-conta .eu-link{justify-content:center;margin:0}}
 
-body.visitante .lado a[data-h$="#filamentos"]::after,body.visitante .lado a[data-h$="#impressoras"]::after,body.visitante .lado a[data-h="/biblioteca/"]::after{content:"";margin-left:auto;width:13px;height:13px;flex:none;background:#6e7378;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
+body.sem-pro .lado a.it.pro .tag{display:none}
+body.sem-pro .lado a.it.pro::after{content:"";margin-left:auto;width:13px;height:13px;flex:none;background:#6e7378;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.pro-tag{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.05em;background:#00e485;color:#04110a;border-radius:5px;padding:1px 5px;vertical-align:2px;margin-left:4px}
+.lado a.it.assinar{color:#00e485}
+body:not(.sem-pro) .lado .so-sem-pro{display:none}
+body:not(.admin) .lado .so-admin{display:none}

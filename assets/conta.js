@@ -5,7 +5,11 @@
 const SB_URL='https://pkdldbawbvvgkuwczlom.supabase.co',SB_KEY='sb_publishable__htV09ojt00YczXr35UJFA_Axhr0h9J';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb=null,usuario=null,modo='entrar',status='',dlg=null,pronto=false;const cbs=[];
+let sb=null,usuario=null,modo='entrar',status='',dlg=null,pronto=false,plano=null;const cbs=[];
+/* plano Pro: cache para a página não piscar enquanto confere */
+const lsPro=v=>{try{if(v===undefined)return localStorage.getItem('filow_pro')==='1';localStorage.setItem('filow_pro',v?'1':'0')}catch(e){return false}};
+document.body.classList.toggle('sem-pro',!lsPro());
+async function lerPlano(){if(!usuario||!sb)return null;try{const {data,error}=await sb.rpc('meu_plano');if(error)throw error;return data}catch(e){console.warn('plano',e);return {ativo:lsPro(),erro:1}}}
 document.body.insertAdjacentHTML('beforeend',"<dialog class=\"dc\" id=\"dlgConta\" aria-labelledby=\"dcT\">\n <div class=\"dhd\"><h2 id=\"dcT\">Sua conta Filow</h2><button class=\"dx\" type=\"button\" data-fechar aria-label=\"Fechar\">×</button></div>\n <div class=\"dbd\">\n  <div class=\"abas\" role=\"tablist\" id=\"dcAbas\"><button type=\"button\" role=\"tab\" data-a=\"entrar\" aria-selected=\"true\">Entrar</button><button type=\"button\" role=\"tab\" data-a=\"criar\" aria-selected=\"false\">Criar conta</button></div>\n  <div id=\"dcGoogleBox\" style=\"display:grid;gap:10px\"><div id=\"dcGsi\" class=\"gsi\"></div><button type=\"button\" class=\"gbtn\" id=\"dcGoogle\" hidden><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#FFC107\" d=\"M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z\"/><path fill=\"#FF3D00\" d=\"m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z\"/><path fill=\"#4CAF50\" d=\"M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z\"/><path fill=\"#1976D2\" d=\"M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z\"/></svg><span>Continuar com Google</span></button><p class=\"gnota\">Ao continuar com o Google, você aceita a <a href=\"/privacidade.html\" target=\"_blank\" rel=\"noopener\">política de privacidade</a>.</p><div class=\"ou\"><span>ou com e-mail</span></div></div>\n  <form id=\"dcForm\" novalidate style=\"display:grid;gap:16px\">\n   <label class=\"c\">E-mail<input type=\"email\" id=\"dcEmail\" autocomplete=\"email\" required></label>\n   <label class=\"c\" id=\"dcSenhaL\">Senha<input type=\"password\" id=\"dcSenha\" autocomplete=\"current-password\" minlength=\"6\" required></label>\n   <label class=\"ok-l\" id=\"dcAceiteL\" hidden><input type=\"checkbox\" id=\"dcAceite\"><span>Li e aceito a <a href=\"/privacidade.html\" target=\"_blank\" rel=\"noopener\">política de privacidade</a>. Entendo que a Filow usa estatísticas somadas, como modelos de impressora e tipos de filamento mais usados, para melhorar produtos e atendimento.</span></label>\n   <p class=\"msg\" id=\"dcMsg\" role=\"status\"></p>\n   <button class=\"pri full\" type=\"submit\" id=\"dcBtn\">Entrar</button>\n   <button class=\"lk\" type=\"button\" id=\"dcEsqueci\">Esqueci minha senha</button>\n  </form>\n  <p class=\"nota\" id=\"dcNota\">Com uma conta, suas impressoras, filamentos e projetos ficam salvos online e aparecem em qualquer aparelho. Sem conta, a calculadora continua funcionando e salva só neste navegador.</p>\n </div>\n</dialog>");
 dlg=$('dlgConta');
 const msg=(t,tipo)=>{const m=$('dcMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'')};
@@ -25,7 +29,7 @@ function ui(){
  }
  if(lado){
   if(!sb)lado.innerHTML='';
-  else if(usuario){const p=perfil();lado.innerHTML=`<a class="eu eu-link" href="/configuracoes/" title="Configurações da conta">${avatarHTML(p,'av')}<span class="eu-tx"><b>${esc(p.nome)}</b><small>${esc(p.email)}</small></span></a>${status?`<div class="st">${esc(status)}</div>`:''}<button type="button" class="sair" data-sair title="Sair">${ICS}<span class="tx">Sair</span></button>`;}
+  else if(usuario){const p=perfil();lado.innerHTML=`<a class="eu eu-link" href="/configuracoes/" title="Configurações da conta">${avatarHTML(p,'av')}<span class="eu-tx"><b>${esc(p.nome)}${plano&&plano.ativo?' <em class="pro-tag">PRO</em>':''}</b><small>${esc(p.email)}</small></span></a>${status?`<div class="st">${esc(status)}</div>`:''}<button type="button" class="sair" data-sair title="Sair">${ICS}<span class="tx">Sair</span></button>`;}
   else lado.innerHTML=`<button type="button" class="entrar" data-entrar title="Entrar ou criar conta">${ICU}<span>Entrar / Criar conta</span></button>`;
  }
 }
@@ -110,15 +114,20 @@ function iniciar(){
  sb=window.supabase.createClient(SB_URL,SB_KEY);
  sb.auth.onAuthStateChange((ev,sess)=>{
   usuario=sess?sess.user:null;if(!usuario)status='';document.body.classList.toggle('visitante',!usuario);ui();
-  if(usuario&&ev==='SIGNED_IN'&&!(usuario.user_metadata||{}).aceite_privacidade&&(usuario.app_metadata||{}).provider==='google'){sb.auth.updateUser({data:{aceite_privacidade:true,aceite_em:new Date().toISOString(),aceite_via:'google'}}).catch(()=>{})}
-  if(ev==='PASSWORD_RECOVERY')abrir('novaSenha');
-  pronto=true;cbs.forEach(cb=>{try{cb(usuario,ev)}catch(err){console.error(err)}});
+  setTimeout(()=>posAuth(ev),0);
  });
  ui();
  if(location.hash==='#entrar'||location.hash==='#criar-conta'){const m=location.hash==='#entrar'?'entrar':'criar';history.replaceState(null,'',location.pathname+location.search);abrir(m)}
 }
+async function posAuth(ev){
+  if(usuario&&ev==='SIGNED_IN'&&!(usuario.user_metadata||{}).aceite_privacidade&&(usuario.app_metadata||{}).provider==='google'){sb.auth.updateUser({data:{aceite_privacidade:true,aceite_em:new Date().toISOString(),aceite_via:'google'}}).catch(()=>{})}
+  if(ev==='PASSWORD_RECOVERY')abrir('novaSenha');
+  plano=usuario?await lerPlano():null;const pro=!!(plano&&plano.ativo);lsPro(pro);document.body.classList.toggle('sem-pro',!pro);document.body.classList.toggle('admin',!!(plano&&plano.admin));ui();
+  pronto=true;cbs.forEach(cb=>{try{cb(usuario,ev)}catch(err){console.error(err)}});
+}
 window.FilowConta={
- get sb(){return sb},get usuario(){return usuario},abrir,perfil,avatarHTML,atualizar:ui,
+ get sb(){return sb},get usuario(){return usuario},get plano(){return plano},get pro(){return !!(plano&&plano.ativo)},
+ async recarregarPlano(){plano=await lerPlano();const pro=!!(plano&&plano.ativo);lsPro(pro);document.body.classList.toggle('sem-pro',!pro);ui();cbs.forEach(cb=>{try{cb(usuario,'PLANO')}catch(err){console.error(err)}});return plano},abrir,perfil,avatarHTML,atualizar:ui,
  onUser(cb){cbs.push(cb);if(pronto)cb(usuario,'INITIAL_SESSION')},
  status(t){status=t||'';ui()}
 };
