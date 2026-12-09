@@ -8,6 +8,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 ## 09/12/2026
 
 - **Catálogo reorganizado em duas abas.** **Geek & Nerd**: Estatuetas 3D, Animais 3D, Chaveiros (3D e normais), TCG (por edição, com esgotado) e Funko Pop & Blokees. **Impressão 3D**: Impressoras (por marca e modelo, disponível ou não), Filamentos (marca → tipo → cores) e Insumos (bicos, mesas, adesivos, ferramentas). Itens esgotados ganham selo e botão "Avise-me".
+- **Impressoras reais no catálogo.** Bambu Lab (A1, A1C, A1 Mini C, A1 Mini, A2L, A2LC, P1S, P2S como "Consulte e reserve"; P3C, X2D, H2D, H2S, H2C, H3C "Sob encomenda"), Flashforge (AD5X com e sem fechamento, C5, C5 Pro), Snapmaker U1 e Walmaker linha Z. Nenhuma a pronta entrega por enquanto (aviso no topo da categoria). Novo campo `status` nos itens: `pronta`, `reserva`, `encomenda`, `indisponivel`.
 - **Produtos agora ficam em `catalogo/produtos.js`**, separado da página, para facilitar a edição. Ainda são exemplos.
 ## 08/12/2026, noite (portal e catálogo)
 

@@ -144,6 +144,9 @@ html{scroll-padding-top:150px}
 .selo{position:absolute;right:10px;top:10px;font-size:12px;font-weight:800;border:2px solid #000;border-radius:5px;padding:2px 8px;background:#fff;color:#111}
 .selo.ok{background:#00e485}
 .selo.no{background:#ff5c5c;color:#111}
+.selo.rs{background:#4da3ff;color:#0b0c0c}
+.selo.en{background:#ffd43b;color:#111}
+.aviso{margin:0 0 18px;padding:12px 16px;border:2px solid #000;border-radius:10px;background:#fff;color:#111;font-weight:700;box-shadow:3px 3px 0 var(--c)}
 .item.off .ph{background:#222326;color:#55585c}
 .item.off h3{color:#c9ccc9}
 .pedir.esp{background:#fff}
@@ -209,7 +212,7 @@ html{scroll-padding-top:150px}
   <symbol id="i-tcg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="10" width="22" height="32" rx="3" transform="rotate(-10 19 26)"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="22" r="5"/></symbol>
 </svg>
 
-<script src="/catalogo/produtos.js?v=1"></script>
+<script src="/catalogo/produtos.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=12"></script>
 <script src="/assets/manutencao.js?v=3"></script>
@@ -238,16 +241,29 @@ function lerHash(){
 }
 function escreverHash(){history.replaceState(null,'','#'+(cat||aba))}
 
+const ST={
+  pronta:{selo:'Pronta entrega',cl:'ok',btn:'Pedir',msg:n=>'Tenho interesse em: '+n+'. Pode me passar o valor?'},
+  reserva:{selo:'Consulte e reserve',cl:'rs',btn:'Consultar valor',msg:n=>'Quero consultar o valor e reservar: '+n+'.'},
+  encomenda:{selo:'Sob encomenda',cl:'en',btn:'Encomendar',msg:n=>'Quero encomendar: '+n+'. Pode me passar valor e prazo?'},
+  indisponivel:{selo:'Indisponível',cl:'no',btn:'Avise-me',msg:n=>'Quando chega '+n+'? Quero ser avisado.'}
+};
 function card(it,c,grupo){
-  const disp=ok(it),imp=c.id==='impressoras';
-  const nome=(grupo&&imp?grupo+' ':'')+it.nome;
+  const imp=c.id==='impressoras';
+  const nome=(imp&&grupo?grupo+' ':'')+it.nome;
+  const st=it.status&&ST[it.status]?it.status:(ok(it)?null:'esgotado');
+  const off=st==='esgotado'||st==='indisponivel';
   const preco=it.preco==null?'<span class="price ask">Consulte o preço</span>':`<span class="price">${brl(it.preco)}</span>`;
-  const selo=imp?`<span class="selo ${disp?'ok':'no'}">${disp?'Disponível':'Indisponível'}</span>`:(disp?'':'<span class="selo no">Esgotado</span>');
-  const btn=disp
-    ?`<a class="pedir" href="${wa('Tenho interesse em: '+nome+'. Pode me passar preço e disponibilidade?')}" target="_blank" rel="noopener" aria-label="Pedir ${esc(nome)} pelo WhatsApp">Pedir ${seta}</a>`
-    :`<a class="pedir esp" href="${wa('Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" aria-label="Pedir aviso quando ${esc(nome)} chegar">Avise-me</a>`;
-  return `<article class="item${disp?'':' off'}"><div class="ph"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg>${selo}<small>Foto do produto</small></div>
-  <div class="body"><h3>${esc(imp&&grupo?grupo+' '+it.nome:it.nome)}</h3>${it.desc?`<p>${esc(it.desc)}</p>`:''}
+  let selo='',btn;
+  if(st==='esgotado'){
+    selo='<span class="selo no">Esgotado</span>';
+    btn=`<a class="pedir esp" href="${wa('Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" aria-label="Pedir aviso quando ${esc(nome)} chegar">Avise-me</a>`;
+  }else{
+    const S=st?ST[st]:{btn:'Pedir',msg:n=>'Tenho interesse em: '+n+'. Pode me passar preço e disponibilidade?'};
+    if(st)selo=`<span class="selo ${S.cl}">${S.selo}</span>`;
+    btn=`<a class="pedir${off?' esp':''}" href="${wa(S.msg(nome))}" target="_blank" rel="noopener" aria-label="${esc(S.btn)}: ${esc(nome)} pelo WhatsApp">${esc(S.btn)} ${off?'':seta}</a>`;
+  }
+  return `<article class="item${off?' off':''}"><div class="ph"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg>${selo}<small>Foto do produto</small></div>
+  <div class="body"><h3>${esc(nome)}</h3>${it.desc?`<p>${esc(it.desc)}</p>`:''}
   <div class="foot">${preco}${btn}</div></div></article>`;
 }
 function filamentos(c,t){
@@ -287,7 +303,7 @@ function render(){
     const r=categoria(c,t);
     if(!r.n)continue;
     total+=r.n;
-    html+=`<section class="cat" id="s-${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${r.n} ${c.marcas?(r.n===1?'cor':'cores'):(r.n===1?'item':'itens')}</span></div>${r.html}</section>`;
+    html+=`<section class="cat" id="s-${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${r.n} ${c.marcas?(r.n===1?'cor':'cores'):(r.n===1?'item':'itens')}</span></div>${c.aviso?`<p class="aviso">${esc(c.aviso)}</p>`:''}${r.html}</section>`;
   }
   if(!total)html=`<div class="empty"><p>Nada encontrado para “${esc(q.value)}”.</p><p>Talvez a gente tenha na loja — pergunte pelo WhatsApp.</p><button class="chip" type="button" id="limpar">Limpar busca</button></div>`;
   lista.innerHTML=nota+html;

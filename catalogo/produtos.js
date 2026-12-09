@@ -8,6 +8,11 @@
        preco: número em reais (ex.: 89.9) ou null para "Consulte o preço"
        disp:  true = disponível | false = esgotado / indisponível
               (se não escrever disp, conta como disponível)
+       status (opcional, usado nas impressoras):
+              'pronta'    = pronta entrega
+              'reserva'   = consultar valor e reservar
+              'encomenda' = sob encomenda
+              'indisponivel'
 
    Filamentos são diferentes: marca → tipos → cores
      { nome:'Preto', hex:'#111111', disp:true }
@@ -95,19 +100,36 @@ window.CATALOGO = [
   categorias:[
 
   { id:'impressoras', nome:'Impressoras', icone:'impressoras', cor:'#4da3ff',
-    txt:'Separadas por marca. Veja o que está disponível.',
+    txt:'Separadas por marca e modelo.',
+    aviso:'No momento nenhuma impressora está a pronta entrega. Consulte o valor e faça a sua reserva.',
     grupos:[
       { nome:'Bambu Lab', itens:[
-        { nome:'A1 Mini', preco:null, disp:true },
-        { nome:'A1', preco:null, disp:true },
-        { nome:'P1S', preco:null, disp:false }
+        { nome:'A1', status:'reserva' },
+        { nome:'A1C', status:'reserva' },
+        { nome:'A1 Mini C', status:'reserva' },
+        { nome:'A1 Mini', status:'reserva' },
+        { nome:'A2L', status:'reserva' },
+        { nome:'A2LC', status:'reserva' },
+        { nome:'P1S', status:'reserva' },
+        { nome:'P2S', status:'reserva' },
+        { nome:'P3C', status:'encomenda' },
+        { nome:'X2D', status:'encomenda' },
+        { nome:'H2D', status:'encomenda' },
+        { nome:'H2S', status:'encomenda' },
+        { nome:'H2C', status:'encomenda' },
+        { nome:'H3C', status:'encomenda' }
       ]},
       { nome:'Flashforge', itens:[
-        { nome:'AD5X', preco:null, disp:true },
-        { nome:'Adventurer 5M', preco:null, disp:false }
+        { nome:'AD5X com fechamento', status:'reserva' },
+        { nome:'AD5X sem fechamento', status:'reserva' },
+        { nome:'C5', status:'reserva' },
+        { nome:'C5 Pro', status:'reserva' }
       ]},
-      { nome:'Creality', itens:[
-        { nome:'Ender-3 V3 SE', preco:null, disp:true }
+      { nome:'Snapmaker', itens:[
+        { nome:'U1', status:'reserva' }
+      ]},
+      { nome:'Walmaker', itens:[
+        { nome:'Linha Z', status:'reserva' }
       ]}
     ]
   },
