@@ -69,26 +69,26 @@ window.CATALOGO = [
     txt:'Cartas Pokémon por edição e acessórios.',
     grupos:[
       { nome:'Reinado Delta', itens:[
-        { nome:'Blister Quádruplo Reinado Delta', status:'chegando', chega:'15/12' },
-        { nome:'Blister Triplo Reinado Delta', status:'chegando', chega:'15/12' }
+        { nome:'Blister Quádruplo Reinado Delta', img:'https://supertcg.com.br/wp-content/uploads/2026/09/blister-quadruplo-reinado-delta-pt-br-copag.webp' },
+        { nome:'Blister Triplo Reinado Delta', img:'https://supertcg.com.br/wp-content/uploads/2026/08/blister-triplo-reinado-delta-pt-br-copag-oficial.webp' }
       ]},
       { nome:'Escuridão Absoluta', itens:[
-        { nome:'Box Display Escuridão Absoluta', desc:'Megaevolução 5.0', status:'chegando', chega:'15/12' },
-        { nome:'Blister Triplo Escuridão Absoluta', status:'chegando', chega:'15/12' }
+        { nome:'Box Display Escuridão Absoluta', desc:'Megaevolução 5.0', img:'https://supertcg.com.br/wp-content/uploads/2026/05/box-display-pokemon-tcg-escuridao-absoluta.webp' },
+        { nome:'Blister Triplo Escuridão Absoluta', img:'https://supertcg.com.br/wp-content/uploads/2026/05/blister-triplo-pokemon-tcg-escuridao-absoluta.webp' }
       ]},
       { nome:'Caos Ascendente', itens:[
-        { nome:'Blister Quádruplo Caos Ascendente', desc:'Megaevolução', status:'chegando', chega:'15/12' }
+        { nome:'Blister Quádruplo Caos Ascendente', desc:'Megaevolução', img:'https://supertcg.com.br/wp-content/uploads/2026/04/blister-quadruplo-caos-ascendente-toxel-pokemon-tcg.webp' }
       ]},
       { nome:'Celebração 30 Anos Pokémon', itens:[
-        { nome:'Combo de Booster Celebração 30 Anos', status:'chegando', chega:'15/12' },
-        { nome:'Blister Duplo Celebração 30 Anos', status:'chegando', chega:'15/12' },
-        { nome:'Baralho de Batalha Celebração 30 Anos', status:'chegando', chega:'15/12' }
+        { nome:'Combo de Booster Celebração 30 Anos', img:'https://supertcg.com.br/wp-content/uploads/2026/07/Combo-de-Booster-Celebracao-30-Anos-Pokemon.webp' },
+        { nome:'Blister Duplo Celebração 30 Anos', img:'https://supertcg.com.br/wp-content/uploads/2026/07/2-pack-celebracao-30-anos-pokemon-pt-br.webp' },
+        { nome:'Baralho de Batalha Celebração 30 Anos', img:'https://supertcg.com.br/wp-content/uploads/2026/07/baralho-de-batalha-celebracoes-30-anosespeon-umbreon.webp' }
       ]},
       { nome:'Coleções', itens:[
-        { nome:'Coleção Parceiros Iniciais', desc:'Sortida: Série 1, 2, 3 ou Heróis Excelsos.', status:'chegando', chega:'15/12' }
+        { nome:'Coleção Parceiros Iniciais', desc:'Sortida: Série 1, 2, 3 ou Heróis Excelsos.', img:'https://supertcg.com.br/wp-content/uploads/2026/06/box-colecao-parceiros-iniciais-series-2.webp' }
       ]},
       { nome:'Acessórios TCG', itens:[
-        { nome:'Sleeve Central Shield Básico', desc:'Protetor de cartas transparente, 100 unidades.', status:'chegando', chega:'15/12' }
+        { nome:'Sleeve Central Shield Básico', desc:'Protetor de cartas transparente, 100 unidades.', img:'https://supertcg.com.br/wp-content/uploads/2026/05/protetor-cartas-sleeve-central-shield-basico-100-un.webp' }
       ]}
     ]
   },
