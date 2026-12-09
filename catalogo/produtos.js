@@ -105,29 +105,29 @@ window.CATALOGO = [
     txt:'Separadas por marca e modelo.',
     grupos:[
       { nome:'Bambu Lab', itens:[
-        { nome:'A1', status:'reserva' },
-        { nome:'A1C', status:'reserva' },
-        { nome:'A1 Mini C', status:'reserva' },
-        { nome:'A1 Mini', status:'reserva' },
-        { nome:'A2L', status:'reserva' },
-        { nome:'A2LC', status:'reserva' },
-        { nome:'P1S', status:'reserva' },
-        { nome:'P2S', status:'reserva' },
-        { nome:'P3C', status:'encomenda' },
-        { nome:'X2D', status:'encomenda' },
-        { nome:'H2D', status:'encomenda' },
-        { nome:'H2S', status:'encomenda' },
-        { nome:'H2C', status:'encomenda' },
-        { nome:'H3C', status:'encomenda' }
+        { nome:'A1', status:'reserva', img:'https://store.bblcdn.com/s7/default/4ba6711c8f9f4029a1e24de021e42b40/A1.png__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'A1C', status:'reserva', img:'https://store.bblcdn.com/s7/default/114fa74660ed4262b26612ae6b486644/A1_2.png__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'A1 Mini C', status:'reserva', img:'https://store.bblcdn.com/s7/default/eabd0f80e1b94ac8bbbf246968526f14/Group48097_2.png__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'A1 Mini', status:'reserva', img:'https://store.bblcdn.com/s7/default/a7e052a0cc0e4edfbdc1e952658bf3f5/Group48089.png__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'A2L', status:'reserva', img:'https://store.bblcdn.com/s7/default/153ff1889b584464aac65c6bcd5edb9e/1.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'A2LC', status:'reserva', img:'https://store.bblcdn.com/s7/default/6504e42fcc3d4b88a901978f1f55f35b/2.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'P1S', status:'reserva', img:'https://store.bblcdn.com/s7/default/7abb7477d233498b82a02dc93dd069df/P1.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'P2S', status:'reserva', img:'https://store.bblcdn.com/s7/default/a83b8a21be45431682b72f8ae206e4fe/1.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'P3C', status:'encomenda', img:'https://store.bblcdn.com/s7/qktwm/25090f2dcb8847cd8c77a5ad53d8186d/1-2-compressed.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'X2D', status:'encomenda', img:'https://store.bblcdn.com/s7/default/40dfe73491624a24bad7f8466be06d38/1-new.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'H2D', status:'encomenda', img:'https://store.bblcdn.com/s7/default/7261e16b657f45c884671a9877b8eee5/1.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'H2S', status:'encomenda', img:'https://store.bblcdn.com/s7/default/00e2260d0d9447569a7adc3512b7c4d7/H2S-9.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'H2C', status:'encomenda', img:'https://store.bblcdn.com/s7/default/46261d7d0a484f7c9b8f9b8b0bd424bc/3.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' },
+        { nome:'H3C', status:'encomenda', img:'https://store.bblcdn.com/s7/qmpte/3a94e237822441a58e466f7c10afd918/1-1-compressed.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80' }
       ]},
       { nome:'Flashforge', itens:[
-        { nome:'AD5X com fechamento', status:'reserva' },
-        { nome:'AD5X sem fechamento', status:'reserva' },
-        { nome:'C5', status:'reserva' },
-        { nome:'C5 Pro', status:'reserva' }
+        { nome:'AD5X com fechamento', status:'reserva', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/ad5x_-_0000_cbb36464-822f-4d50-a04d-3e79e5b0b561.jpg?v=1764231784&width=640' },
+        { nome:'AD5X sem fechamento', status:'reserva', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/2_e056a136-84ac-4e31-a419-350d8b6b1626.png?v=1778229301&width=640' },
+        { nome:'C5', status:'reserva', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/C5_eadb2383-b228-4156-859a-941208190733.png?v=1778299244&width=640' },
+        { nome:'C5 Pro', status:'reserva', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/4_--2.png?v=1778291853&width=640' }
       ]},
       { nome:'Snapmaker', itens:[
-        { nome:'U1', status:'reserva' }
+        { nome:'U1', status:'reserva', img:'https://cdn.shopify.com/s/files/1/0063/3552/9029/files/U1__1.webp?v=1763625676&width=640' }
       ]},
       { nome:'Walmaker', itens:[
         { nome:'Linha Z', status:'reserva' }

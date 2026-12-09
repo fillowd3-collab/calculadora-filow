@@ -215,7 +215,7 @@ html{scroll-padding-top:150px}
   <symbol id="i-tcg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="10" width="22" height="32" rx="3" transform="rotate(-10 19 26)"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="22" r="5"/></symbol>
 </svg>
 
-<script src="/catalogo/produtos.js?v=3"></script>
+<script src="/catalogo/produtos.js?v=4"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=12"></script>
 <script src="/assets/manutencao.js?v=3"></script>
@@ -265,7 +265,7 @@ function card(it,c,grupo){
     if(st)selo=`<span class="selo ${S.cl}">${S.selo}</span>`;
     btn=`<a class="pedir${off?' esp':''}" href="${wa(S.msg(nome))}" target="_blank" rel="noopener" aria-label="${esc(S.btn)}: ${esc(nome)} pelo WhatsApp">${esc(S.btn)} ${off?'':seta}</a>`;
   }
-  const foto=it.img?`<img src="${esc(it.img)}" alt="${esc(nome)}" loading="lazy" decoding="async">`:`<svg aria-hidden="true"><use href="#${icone(c)}"/></svg><small>Foto do produto</small>`;
+  const foto=it.img?`<img src="${esc(it.img)}" alt="${esc(nome)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ph').classList.remove('foto');this.remove()">`:`<svg aria-hidden="true"><use href="#${icone(c)}"/></svg><small>Foto do produto</small>`;
   return `<article class="item${off?' off':''}"><div class="ph${it.img?' foto':''}">${foto}${selo}</div>
   <div class="body"><h3>${esc(nome)}</h3>${it.desc?`<p>${esc(it.desc)}</p>`:''}
   <div class="foot">${preco}${btn}</div></div></article>`;
