@@ -128,9 +128,6 @@ window.CATALOGO = [
       ]},
       { nome:'Snapmaker', itens:[
         { nome:'U1', status:'reserva', img:'https://cdn.shopify.com/s/files/1/0063/3552/9029/files/U1__1.webp?v=1763625676&width=640' }
-      ]},
-      { nome:'Walmaker', itens:[
-        { nome:'Linha Z', status:'reserva' }
       ]}
     ]
   },
