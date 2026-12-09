@@ -73,7 +73,7 @@ html{scroll-padding-top:150px}
   <div class="box">
     <div class="adesivo">Peça pelo WhatsApp</div>
     <h1>Catálogo</h1>
-    <p>Impressões 3D, impressoras, filamentos, materiais, ferramentas e cartas TCG. Escolha, toque em “Pedir” e fale direto com a loja.</p>
+    <p>Do mundo geek à impressão 3D. Escolha, toque em “Pedir” e fale direto com a loja.</p>
     <nav class="stats" id="heroCats" aria-label="Categorias"></nav>
   </div>
 </section>
@@ -91,13 +91,22 @@ html{scroll-padding-top:150px}
 .chip:hover{border-color:var(--c,var(--g))}
 .chip[aria-pressed=true]{background:var(--c,var(--g));color:#0b0c0c;border-color:#000;box-shadow:3px 3px 0 #000}
 .chip[aria-pressed=true] i{background:#0b0c0c}
+.abas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1 1 100%}
+.aba{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:62px;padding:10px 16px;border-radius:10px;border:2px solid #000;background:var(--card);color:#e6e8e5;cursor:pointer;text-align:left;box-shadow:3px 3px 0 #000}
+.aba b{font-family:var(--tit);font-stretch:112%;font-weight:900;font-size:clamp(17px,2vw,22px)}
+.aba span{font-size:13px;color:var(--mut)}
+.aba:hover{border-color:var(--c)}
+.aba[aria-selected=true]{background:var(--c);color:#0b0c0c}
+.aba[aria-selected=true] span{color:#1d1f1e}
+@media(max-width:520px){.aba span{display:none}}
 @media(max-width:900px){.bar{position:static}}
 </style>
 <div class="bar">
   <div class="wrap">
+    <div class="abas" id="abas" role="tablist" aria-label="Seções do catálogo"></div>
     <label class="search"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar produto</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" type="search" placeholder="Buscar: PLA, bico, sleeves, chaveiro…" autocomplete="off">
+      <input id="q" type="search" placeholder="Buscar: estatueta, Pokémon, PLA, bico…" autocomplete="off">
     </label>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
   </div>
@@ -129,9 +138,31 @@ html{scroll-padding-top:150px}
 .empty{padding:60px 0;text-align:center;color:var(--mut)}
 .empty button{margin-top:12px}
 .note{font-size:13px;color:#8b8f8c;padding-top:14px;margin:0}
+.grupo{margin-top:22px}.grupo:first-of-type{margin-top:0}
+.grupo>h3{font-family:Manrope,system-ui,sans-serif;font-stretch:normal;font-size:16px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:10px;color:#fff}
+.grupo>h3::after{content:"";flex:1;height:2px;background:#2c2f34}
+.selo{position:absolute;right:10px;top:10px;font-size:12px;font-weight:800;border:2px solid #000;border-radius:5px;padding:2px 8px;background:#fff;color:#111}
+.selo.ok{background:#00e485}
+.selo.no{background:#ff5c5c;color:#111}
+.item.off .ph{background:#222326;color:#55585c}
+.item.off h3{color:#c9ccc9}
+.pedir.esp{background:#fff}
+.marca{background:var(--card);border:2px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;padding:18px;margin-bottom:18px}
+.marca>h3{font-family:var(--tit);font-stretch:112%;font-weight:900;font-size:22px;margin:0 0 6px;color:#fff}
+.tipo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;align-items:start;padding:12px 0;border-top:1px solid #2c2f34}
+.tipo:first-of-type{border-top:0}
+.tipo>b{font-size:15px;padding-top:9px}
+.cores{display:flex;flex-wrap:wrap;gap:8px}
+.cor{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 8px;border-radius:8px;border:2px solid #3a3d42;background:#141517;color:#e6e8e5;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.cor i{width:20px;height:20px;border-radius:50%;border:2px solid #000;background:var(--h)}
+.cor:hover{border-color:var(--c)}
+.cor.off{opacity:.5;text-decoration:line-through}
+.cor.off:hover{opacity:.8}
+.leg{font-size:13px;color:var(--mut);margin:0 0 14px}
+@media(max-width:560px){.tipo{grid-template-columns:1fr}.tipo>b{padding-top:0}}
 </style>
 <main class="wrap" id="lista" aria-live="polite">
-  <p class="note">Produtos e descrições de exemplo — troque pelos itens, fotos e preços reais da loja.</p>
+  <p class="note">Produtos de exemplo — a lista real entra em breve.</p>
 </main>
 
 <style>
@@ -171,111 +202,106 @@ html{scroll-padding-top:150px}
   <symbol id="i-filamentos" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4"/><path d="M41 24c4 0 5 6 2 10"/></symbol>
   <symbol id="i-materiais" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M18 5h12v6l4 6v24a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V17l4-6z"/><path d="M14 26h20"/><path d="M18 11h12"/></symbol>
   <symbol id="i-ferramentas" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 2-4-4z"/></symbol>
+  <symbol id="i-estatua" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="11" r="5"/><path d="M17 36l2-14h10l2 14M19 22l-5 6M29 22l5 6"/><rect x="12" y="36" width="24" height="6" rx="1.5"/></symbol>
+  <symbol id="i-pata" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="24" cy="32" rx="9" ry="8"/><ellipse cx="12" cy="20" rx="4" ry="5"/><ellipse cx="20" cy="12" rx="4" ry="5"/><ellipse cx="28" cy="12" rx="4" ry="5"/><ellipse cx="36" cy="20" rx="4" ry="5"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="15" cy="15" r="8"/><rect x="20" y="22" width="18" height="18" rx="4" transform="rotate(0)"/><path d="M20 20l3 3"/><path d="M25 31h8"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><rect x="15" y="12" width="18" height="20" rx="2"/><circle cx="24" cy="20" r="4"/><path d="M19 30c1-4 9-4 10 0"/><path d="M15 37h18"/></symbol>
   <symbol id="i-tcg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="10" width="22" height="32" rx="3" transform="rotate(-10 19 26)"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="22" r="5"/></symbol>
 </svg>
 
+<script src="/catalogo/produtos.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=12"></script>
 <script src="/assets/manutencao.js?v=3"></script>
 <script>
 {
-const CATS=[
- {id:'impressos',cor:'#00e485',nome:'Impressões 3D',curto:'Impressões 3D',txt:'Peças prontas e personalizadas, feitas na nossa impressora.'},
- {id:'impressoras',cor:'#4da3ff',nome:'Impressoras',curto:'Impressoras',txt:'Impressoras 3D para quem está começando ou quer produzir mais.'},
- {id:'filamentos',cor:'#ff9f43',nome:'Filamentos',curto:'Filamentos',txt:'Rolos de 1 kg em 1,75 mm, à pronta entrega.'},
- {id:'materiais',cor:'#b58cff',nome:'Materiais 3D',curto:'Materiais 3D',txt:'Resinas, colas, tintas e tudo para o acabamento das peças.'},
- {id:'ferramentas',cor:'#ffd43b',nome:'Ferramentas e manutenção',curto:'Ferramentas',txt:'Peças de reposição e ferramentas para manter a impressora em dia.'},
- {id:'tcg',cor:'#ff6b9d',nome:'Itens TCG',curto:'TCG',txt:'Boosters, decks e acessórios para proteger e jogar suas cartas.'}
-];
-const P=[
- ['impressos','Action figure personalizada','Personagem ou miniatura sua, impressa e pintada à mão.',null],
- ['impressos','Chaveiro com nome','Nome, logo ou personagem, na cor que você escolher.',null],
- ['impressos','Luminária lithophane','Sua foto aparece quando a luz acende. Base com LED.',null],
- ['impressos','Suporte para headset','Para mesa gamer, com encaixe firme e acabamento liso.',null],
- ['impressos','Suporte para controle','Para controles de videogame, um ou dois lugares.',null],
- ['impressos','Peça sob medida','Reposição, protótipo ou peça técnica a partir do seu desenho.',null],
- ['impressoras','Impressora 3D multicor','Imprime várias cores na mesma peça. Ideal para miniaturas.',null],
- ['impressoras','Impressora 3D de entrada','Fácil de usar, ótima para aprender e para o dia a dia.',null],
- ['impressoras','Impressora 3D alta velocidade','Estrutura CoreXY para produzir mais rápido.',null],
- ['impressoras','Impressora de resina','Detalhe fino para miniaturas, joias e colecionáveis.',null],
- ['impressoras','Instalação e configuração','Montagem, calibração e primeira impressão com a gente.',null],
- ['filamentos','PLA','O mais fácil de imprimir. Várias cores.',null],
- ['filamentos','PLA Silk','Brilho acetinado, ótimo para peças decorativas.',null],
- ['filamentos','PLA Matte','Acabamento fosco que esconde as camadas.',null],
- ['filamentos','PETG','Mais resistente ao calor e a impacto.',null],
- ['filamentos','ABS','Para peças técnicas e que aguentam temperatura.',null],
- ['filamentos','TPU flexível','Borrachudo, para capinhas, pés e amortecedores.',null],
- ['materiais','Resina padrão','Para impressoras de resina. Diversas cores.',null],
- ['materiais','Resina lavável em água','Limpeza mais simples, sem álcool.',null],
- ['materiais','Álcool isopropílico','Para lavar peças de resina e limpar a mesa.',null],
- ['materiais','Adesivo para mesa','Ajuda a primeira camada a grudar e soltar no fim.',null],
- ['materiais','Primer e massa de acabamento','Prepara a peça para pintura e esconde as camadas.',null],
- ['materiais','Kit de tintas acrílicas','Para pintar miniaturas e action figures.',null],
- ['ferramentas','Bico (nozzle) 0,4 mm','Reposição em latão para a maioria das impressoras.',null],
- ['ferramentas','Agulhas de limpeza de bico','Desentope o bico sem desmontar.',null],
- ['ferramentas','Mesa magnética PEI','Peças soltam fácil: é só flexionar a chapa.',null],
- ['ferramentas','Kit de espátulas','Para remover peças sem riscar a mesa.',null],
- ['ferramentas','Alicate de corte rente','Remove suportes e rebarbas com precisão.',null],
- ['ferramentas','Tubo PTFE','Guia o filamento até o bico. Vendido por metro.',null],
- ['ferramentas','Lubrificante para eixos','Mantém os movimentos suaves e silenciosos.',null],
- ['tcg','Boosters','Pacotes lacrados para abrir e completar a coleção.',null],
- ['tcg','Decks pré-montados','Prontos para jogar, bons para começar.',null],
- ['tcg','Sleeves (protetores)','Protegem as cartas no jogo e na coleção.',null],
- ['tcg','Deck box','Caixa para levar o deck. Temos versões impressas em 3D.',null],
- ['tcg','Fichário para cartas','Organiza e mostra a coleção.',null],
- ['tcg','Playmat','Tapete de jogo com base emborrachada.',null],
- ['tcg','Cartas avulsas','Consulte as cartas disponíveis na loja.',null]
-].map(([cat,nome,desc,preco],i)=>({i,cat,nome,desc,preco}));
+const ABAS=window.CATALOGO||[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const wa=t=>'https://wa.me/558486489133?text='+encodeURIComponent('Olá, FILOW! '+t);
+const ok=x=>x.disp!==false;
+const seta='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
+const icone=c=>'i-'+(c.icone||'impressos');
 
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const wa=n=>'https://wa.me/558486489133?text='+encodeURIComponent('Olá, FILOW! Tenho interesse em: '+n+'. Pode me passar preço e disponibilidade?');
-
-let filtro=(location.hash||'').slice(1);
-if(!CATS.some(c=>c.id===filtro))filtro='';
-const q=document.getElementById('q'),lista=document.getElementById('lista'),chips=document.getElementById('chips');
+const abasEl=document.getElementById('abas'),chips=document.getElementById('chips'),lista=document.getElementById('lista'),q=document.getElementById('q');
 const nota=lista.querySelector('.note').outerHTML;
+let aba=ABAS[0]?.id,cat='';
 
-document.getElementById('heroCats').innerHTML=CATS.map(c=>`<a href="#${c.id}" style="--c:${c.cor}"><i></i>${esc(c.curto)}</a>`).join('');
+function lerHash(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  for(const A of ABAS){
+    if(A.id===h){aba=A.id;cat='';return true}
+    if(A.categorias.some(c=>c.id===h)){aba=A.id;cat=h;return true}
+  }
+  return false;
+}
+function escreverHash(){history.replaceState(null,'','#'+(cat||aba))}
 
-const COR=Object.fromEntries(CATS.map(c=>[c.id,c.cor]));
-function card(p){
-  const preco=p.preco==null?'<span class="price ask">Consulte o preço</span>':`<span class="price">${brl(p.preco)}</span>`;
-  return `<article class="item" style="--c:${COR[p.cat]}"><div class="ph"><svg aria-hidden="true"><use href="#i-${p.cat}"/></svg><small>Foto do produto</small></div>
-  <div class="body"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
-  <div class="foot">${preco}<a class="pedir" href="${wa(p.nome)}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nome)} pelo WhatsApp">Pedir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div></div></article>`;
+function card(it,c,grupo){
+  const disp=ok(it),imp=c.id==='impressoras';
+  const nome=(grupo&&imp?grupo+' ':'')+it.nome;
+  const preco=it.preco==null?'<span class="price ask">Consulte o preço</span>':`<span class="price">${brl(it.preco)}</span>`;
+  const selo=imp?`<span class="selo ${disp?'ok':'no'}">${disp?'Disponível':'Indisponível'}</span>`:(disp?'':'<span class="selo no">Esgotado</span>');
+  const btn=disp
+    ?`<a class="pedir" href="${wa('Tenho interesse em: '+nome+'. Pode me passar preço e disponibilidade?')}" target="_blank" rel="noopener" aria-label="Pedir ${esc(nome)} pelo WhatsApp">Pedir ${seta}</a>`
+    :`<a class="pedir esp" href="${wa('Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" aria-label="Pedir aviso quando ${esc(nome)} chegar">Avise-me</a>`;
+  return `<article class="item${disp?'':' off'}"><div class="ph"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg>${selo}<small>Foto do produto</small></div>
+  <div class="body"><h3>${esc(imp&&grupo?grupo+' '+it.nome:it.nome)}</h3>${it.desc?`<p>${esc(it.desc)}</p>`:''}
+  <div class="foot">${preco}${btn}</div></div></article>`;
+}
+function filamentos(c,t){
+  let n=0;
+  const html=(c.marcas||[]).map(m=>{
+    const tipos=m.tipos.map(tp=>{
+      const cores=tp.cores.filter(cr=>!t||norm([m.nome,tp.nome,cr.nome,'filamento'].join(' ')).includes(t));
+      if(!cores.length)return '';
+      n+=cores.length;
+      return `<div class="tipo"><b>${esc(tp.nome)}</b><div class="cores">${cores.map(cr=>{
+        const d=ok(cr),nome=`Filamento ${m.nome} ${tp.nome} ${cr.nome}`;
+        return `<a class="cor${d?'':' off'}" style="--h:${esc(cr.hex||'#888')}" href="${wa(d?'Tenho interesse em: '+nome+'. Pode me passar preço?':'Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" title="${d?'Pedir':'Esgotado — pedir aviso'}"><i></i>${esc(cr.nome)}${d?'':' <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(esgotado)</span>'}</a>`}).join('')}</div></div>`;
+    }).join('');
+    return tipos?`<div class="marca"><h3>${esc(m.nome)}</h3>${tipos}</div>`:'';
+  }).join('');
+  return {n,html:html?'<p class="leg">Cores riscadas estão esgotadas. Toque numa cor para pedir pelo WhatsApp.</p>'+html:''};
+}
+function categoria(c,t){
+  if(c.marcas)return filamentos(c,t);
+  let n=0;
+  const html=c.grupos.map(g=>{
+    const its=g.itens.filter(it=>!t||norm([c.nome,g.nome,it.nome,it.desc].join(' ')).includes(t));
+    if(!its.length)return '';
+    n+=its.length;
+    return `<div class="grupo">${g.nome?`<h3>${esc(g.nome)}</h3>`:''}<div class="grid">${its.map(it=>card(it,c,g.nome)).join('')}</div></div>`;
+  }).join('');
+  return {n,html};
 }
 function render(){
-  chips.innerHTML=[{id:'',curto:'Todos',cor:'#00e485'},...CATS].map(c=>`<button class="chip" type="button" data-c="${c.id}" style="--c:${c.cor}" aria-pressed="${c.id===filtro}"><i></i>${esc(c.curto)}</button>`).join('');
+  const A=ABAS.find(x=>x.id===aba)||ABAS[0];
+  abasEl.innerHTML=ABAS.map(x=>`<button class="aba" type="button" role="tab" data-a="${x.id}" style="--c:${x.cor}" aria-selected="${x.id===A.id}"><b>${esc(x.nome)}</b><span>${esc(x.txt)}</span></button>`).join('');
+  chips.innerHTML=[{id:'',nome:'Tudo',cor:A.cor},...A.categorias].map(c=>`<button class="chip" type="button" data-c="${c.id}" style="--c:${c.cor}" aria-pressed="${c.id===cat}"><i></i>${esc(c.nome)}</button>`).join('');
   const t=norm(q.value.trim());
-  const cats=filtro?CATS.filter(c=>c.id===filtro):CATS;
+  const cats=t?ABAS.flatMap(x=>x.categorias):(cat?A.categorias.filter(c=>c.id===cat):A.categorias);
   let html='',total=0;
   for(const c of cats){
-    const itens=P.filter(p=>p.cat===c.id&&(!t||norm(p.nome+' '+p.desc).includes(t)));
-    if(!itens.length)continue;
-    total+=itens.length;
-    html+=`<section class="cat" id="${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#i-${c.id}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${itens.length} ${itens.length===1?'item':'itens'}</span></div><div class="grid">${itens.map(card).join('')}</div></section>`;
+    const r=categoria(c,t);
+    if(!r.n)continue;
+    total+=r.n;
+    html+=`<section class="cat" id="s-${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${r.n} ${c.marcas?(r.n===1?'cor':'cores'):(r.n===1?'item':'itens')}</span></div>${r.html}</section>`;
   }
-  if(!total)html=`<div class="empty"><p>Nenhum produto encontrado para “${esc(q.value)}”.</p><p>Talvez a gente tenha na loja — pergunte pelo WhatsApp.</p><button class="chip" type="button" id="limpar">Limpar busca</button></div>`;
+  if(!total)html=`<div class="empty"><p>Nada encontrado para “${esc(q.value)}”.</p><p>Talvez a gente tenha na loja — pergunte pelo WhatsApp.</p><button class="chip" type="button" id="limpar">Limpar busca</button></div>`;
   lista.innerHTML=nota+html;
 }
-chips.addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  filtro=b.dataset.c;
-  history.replaceState(null,'',filtro?'#'+filtro:location.pathname+location.search);
-  render();
-  document.querySelector('.bar').scrollIntoView({behavior:'smooth'});
-});
+document.getElementById('heroCats').innerHTML=ABAS.map(x=>`<a href="#${x.id}" style="--c:${x.cor}">${esc(x.nome)}</a>`).join('');
+const topo=()=>document.querySelector('.bar').scrollIntoView({behavior:'smooth'});
+abasEl.addEventListener('click',e=>{const b=e.target.closest('.aba');if(!b)return;aba=b.dataset.a;cat='';q.value='';escreverHash();render()});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;q.value='';escreverHash();render();topo()});
 lista.addEventListener('click',e=>{if(e.target.id==='limpar'){q.value='';render();q.focus()}});
 q.addEventListener('input',render);
-window.addEventListener('hashchange',()=>{
-  const h=location.hash.slice(1);
-  if(CATS.some(c=>c.id===h)){filtro=h;render();document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}
-  else if(h==='inicio'||!h){}
-});
-render();
+addEventListener('hashchange',()=>{if(lerHash()){render();topo()}});
+const inicial=lerHash();render();if(inicial)setTimeout(topo,50);
 }
 </script>
+
 </body>
 </html>

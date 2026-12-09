@@ -5,6 +5,10 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ---
 
+## 09/12/2026
+
+- **Catálogo reorganizado em duas abas.** **Geek & Nerd**: Estatuetas 3D, Animais 3D, Chaveiros (3D e normais), TCG (por edição, com esgotado) e Funko Pop & Blokees. **Impressão 3D**: Impressoras (por marca e modelo, disponível ou não), Filamentos (marca → tipo → cores) e Insumos (bicos, mesas, adesivos, ferramentas). Itens esgotados ganham selo e botão "Avise-me".
+- **Produtos agora ficam em `catalogo/produtos.js`**, separado da página, para facilitar a edição. Ainda são exemplos.
 ## 08/12/2026, noite (portal e catálogo)
 
 - **Visual novo, estilo "geek/colecionador", no site inteiro.** O dono achou o site com cara de feito por IA. Saíram o brilho neon, os degradês, a grade no fundo e as ilustrações genéricas; entraram cores chapadas, contorno grosso, sombra dura deslocada, títulos em Archivo pesado e adesivos (como embalagem de colecionável). Página inicial e catálogo foram redesenhados; as ferramentas mudaram via `assets/tema.css` (`?v=11`).
