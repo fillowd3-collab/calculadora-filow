@@ -84,7 +84,7 @@ window.CATALOGO = [
         { nome:'Blister Quádruplo Caos Ascendente', desc:'Megaevolução', img:'https://supertcg.com.br/wp-content/uploads/2026/04/blister-quadruplo-caos-ascendente-toxel-pokemon-tcg.webp' }
       ]},
       { nome:'Celebração 30 Anos Pokémon', itens:[
-        { nome:'Combo de Booster Celebração 30 Anos', img:'https://supertcg.com.br/wp-content/uploads/2026/07/Combo-de-Booster-Celebracao-30-Anos-Pokemon.webp' },
+        { nome:'Booster Individual Celebração 30 Anos', desc:'Pacote avulso.', img:'https://supertcg.com.br/wp-content/uploads/2026/07/Combo-de-Booster-Celebracao-30-Anos-Pokemon.webp' },
         { nome:'Blister Duplo Celebração 30 Anos', img:'https://supertcg.com.br/wp-content/uploads/2026/07/2-pack-celebracao-30-anos-pokemon-pt-br.webp' },
         { nome:'Baralho de Batalha Celebração 30 Anos', img:'https://supertcg.com.br/wp-content/uploads/2026/07/baralho-de-batalha-celebracoes-30-anosespeon-umbreon.webp' }
       ]},
