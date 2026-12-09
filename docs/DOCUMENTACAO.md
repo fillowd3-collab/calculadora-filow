@@ -104,7 +104,9 @@
 
 ## 4. Identidade visual
 
-- **Tema:** "grafite premium com toque neon", escuro.
+- **Tema (desde 08/12/2026): "geek/colecionador"**, escuro, inspirado em caixa de colecionável: cores chapadas, contorno grosso (2–3 px), **sombra dura deslocada** (ex.: `4px 4px 0 #000`), títulos em **Archivo** pesado e largo (`font-stretch:112%`, peso 900). **Sem** brilho neon, **sem** degradês e **sem** grade no fundo (o dono achou o visual anterior "com cara de IA").
+- Tudo isso fica em `assets/tema.css` (carregado depois dos outros CSS em todas as páginas do menu), que sobrepõe os estilos das páginas. A página inicial e o catálogo têm o estilo escrito na própria página.
+- Botões principais (`.b1`, `.pri`): verde chapado, contorno preto, sombra dura. Etiqueta "Novo": adesivo amarelo `#ffd23f` levemente torto.
 - **Cores:**
   - fundo `#09090b`;
   - cards `#0f1012`;
@@ -117,9 +119,9 @@
   - Precificação `#00e485`;
   - Ferramentas 3D `#fb7185`;
   - Utilidades `#d38cff`.
-- **Fonte:** Manrope (Google Fonts), pesos 400 a 800.
+- **Fontes:** Archivo (títulos, Google Fonts, larguras 100–125, pesos 700–900) e Manrope (texto, pesos 400 a 800).
 - **Logo:** "filow" (sem ".lab"), em SVG embutido. O viewBox correto é `306 185 940 420`; um viewBox menor corta o "f". O logo sempre leva para `/`.
-- **Fundo:** grade suave de 32 px (em `tema.css`).
+- **Fundo:** cor chapada, sem grade.
 - **Página inicial (`/`):** título "Colecione, Crie, **Explore.**" e duas portas: Catálogo (azul `#4da3ff`) e Ferramentas (verde).
 - **Lista de ferramentas (`/ferramentas/`):**
   - etiqueta "Colecione · Crie · Explore";

@@ -305,7 +305,7 @@ CSSA = '''<style>.ass{max-width:980px;margin:0 auto;padding:20px clamp(14px,3vw,
 .stt{border-radius:16px;padding:16px 18px;border:1px solid #1a1c1f;background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}.stt b{color:#fff}.stt.ok{border-color:#00e48555;background:#0d1a14}.stt:empty{display:none}
 .pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .pl{position:relative;background:var(--card);border:1px solid #23262a;border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
-.pl.dest{border-color:#00e485;background:radial-gradient(120% 100% at 100% 0%,#0c3a2655,#0f1012 60%)}
+.pl.dest{border-color:#00e485;background:#0f1a15}
 .pl .sel{position:absolute;top:-11px;right:18px;background:#00e485;color:#04110a;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:.04em}
 .pl h2{font-size:20px;font-weight:800}.pl .v{font-size:36px;font-weight:800;letter-spacing:-.02em}.pl .v small{font-size:15px;color:#8c9096;font-weight:600}
 .pl .de{color:#6e7378;text-decoration:line-through;font-size:15px;margin-right:6px}.pl .eq{color:#00e485;font-size:14px;font-weight:700;min-height:20px}

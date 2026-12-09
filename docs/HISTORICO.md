@@ -7,6 +7,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, noite (portal e catálogo)
 
+- **Visual novo, estilo "geek/colecionador", no site inteiro.** O dono achou o site com cara de feito por IA. Saíram o brilho neon, os degradês, a grade no fundo e as ilustrações genéricas; entraram cores chapadas, contorno grosso, sombra dura deslocada, títulos em Archivo pesado e adesivos (como embalagem de colecionável). Página inicial e catálogo foram redesenhados; as ferramentas mudaram via `assets/tema.css` (`?v=11`).
 - **Página inicial sem menu lateral.** A pedido do dono, o menu das ferramentas não aparece mais na página inicial: ela ganhou uma barra simples no topo (logo, Catálogo, Ferramentas, A loja e Entrar). O menu lateral continua em todas as outras páginas.
 - **Página inicial nova (portal).** O endereço principal agora mostra "Colecione, Crie, Explore." e duas portas: **Catálogo** (produtos da loja) e **Ferramentas**. Tem o botão "Entrar ou criar conta" e a faixa da loja física (Partage Norte, WhatsApp, Instagram). Motivo: o site atende dois públicos, o cliente da loja e quem imprime em 3D.
 - **Lista de ferramentas mudou para `/ferramentas/`.** É a antiga página inicial, sem mudanças. Cada ferramenta continua no mesmo endereço (`/calculadora/`, `/otimizador/`…), então nenhum link antigo quebrou.
