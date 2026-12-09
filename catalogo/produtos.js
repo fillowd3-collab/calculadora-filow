@@ -133,28 +133,20 @@ window.CATALOGO = [
   },
 
   { id:'filamentos', nome:'Filamentos', icone:'filamentos', cor:'#00e485',
-    txt:'Por marca e tipo. Toque na cor para pedir.',
+    txt:'Por marca, tipo e cor.',
     marcas:[
-      { nome:'Marca exemplo A', tipos:[
+      { nome:'Bambu Lab', tipos:[] },
+      { nome:'Flashforge', tipos:[] },
+      { nome:'Sunlu', tipos:[] },
+      { nome:'Multifila', tipos:[] }
+      /* Exemplo de como fica quando chegar o carregamento:
+      { nome:'Sunlu', tipos:[
         { nome:'PLA', cores:[
-          { nome:'Preto', hex:'#111111' }, { nome:'Branco', hex:'#f4f4f2' }, { nome:'Vermelho', hex:'#d62828' },
-          { nome:'Azul', hex:'#2563eb' }, { nome:'Verde', hex:'#16a34a', disp:false }, { nome:'Cinza', hex:'#8b8f94' }
-        ]},
-        { nome:'PLA Silk', cores:[
-          { nome:'Dourado', hex:'#d4a72c' }, { nome:'Prata', hex:'#c0c4c8' }, { nome:'Cobre', hex:'#b8673a', disp:false }
-        ]},
-        { nome:'PETG', cores:[
-          { nome:'Preto', hex:'#111111' }, { nome:'Transparente', hex:'#dfe7ea' }
-        ]}
-      ]},
-      { nome:'Marca exemplo B', tipos:[
-        { nome:'PLA Matte', cores:[
-          { nome:'Preto', hex:'#1b1b1b' }, { nome:'Bege', hex:'#d8c3a5' }, { nome:'Rosa', hex:'#f4a6c0' }
-        ]},
-        { nome:'TPU', cores:[
-          { nome:'Preto', hex:'#111111', disp:false }
+          { nome:'Preto', hex:'#111111', img:'/catalogo/img/sunlu-pla-preto.webp' },
+          { nome:'Branco', hex:'#f4f4f2', disp:false }
         ]}
       ]}
+      */
     ]
   },
 

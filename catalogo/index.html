@@ -165,6 +165,11 @@ html{scroll-padding-top:150px}
 .cor.off{opacity:.5;text-decoration:line-through}
 .cor.off:hover{opacity:.8}
 .leg{font-size:13px;color:var(--mut);margin:0 0 14px}
+.marcas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.marcas .marca{margin-bottom:0}
+.marcas:has(.tipo){grid-template-columns:1fr}
+.breve{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+.breve p{margin:0;color:var(--mut);font-size:14px}
 @media(max-width:560px){.tipo{grid-template-columns:1fr}.tipo>b{padding-top:0}}
 </style>
 <main class="wrap" id="lista" aria-live="polite">
@@ -215,7 +220,7 @@ html{scroll-padding-top:150px}
   <symbol id="i-tcg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="10" width="22" height="32" rx="3" transform="rotate(-10 19 26)"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="22" r="5"/></symbol>
 </svg>
 
-<script src="/catalogo/produtos.js?v=7"></script>
+<script src="/catalogo/produtos.js?v=8"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=12"></script>
 <script src="/assets/manutencao.js?v=3"></script>
@@ -271,19 +276,27 @@ function card(it,c,grupo){
   <div class="foot">${preco}${btn}</div></div></article>`;
 }
 function filamentos(c,t){
-  let n=0;
+  let n=0,cores=0;
   const html=(c.marcas||[]).map(m=>{
+    if(!m.tipos||!m.tipos.length){
+      if(t&&!norm(m.nome+' filamento').includes(t))return '';
+      n++;
+      return `<div class="marca"><h3>${esc(m.nome)}</h3><div class="breve"><p>Cores e tipos em breve.</p><a class="pedir" href="${wa('Quais filamentos '+m.nome+' vocês têm disponíveis?')}" target="_blank" rel="noopener" aria-label="Consultar filamentos ${esc(m.nome)} pelo WhatsApp">Consultar ${seta}</a></div></div>`;
+    }
     const tipos=m.tipos.map(tp=>{
-      const cores=tp.cores.filter(cr=>!t||norm([m.nome,tp.nome,cr.nome,'filamento'].join(' ')).includes(t));
-      if(!cores.length)return '';
-      n+=cores.length;
-      return `<div class="tipo"><b>${esc(tp.nome)}</b><div class="cores">${cores.map(cr=>{
+      const cs=tp.cores.filter(cr=>!t||norm([m.nome,tp.nome,cr.nome,'filamento'].join(' ')).includes(t));
+      if(!cs.length)return '';
+      cores+=cs.length;
+      return `<div class="tipo"><b>${esc(tp.nome)}</b><div class="cores">${cs.map(cr=>{
         const d=ok(cr),nome=`Filamento ${m.nome} ${tp.nome} ${cr.nome}`;
-        return `<a class="cor${d?'':' off'}" style="--h:${esc(cr.hex||'#888')}" href="${wa(d?'Tenho interesse em: '+nome+'. Pode me passar preço?':'Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" title="${d?'Pedir':'Esgotado — pedir aviso'}"><i></i>${esc(cr.nome)}${d?'':' <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(esgotado)</span>'}</a>`}).join('')}</div></div>`;
+        return `<a class="cor${d?'':' off'}" style="--h:${esc(cr.hex||'#888')}" href="${wa(d?'Tenho interesse em: '+nome+'. Pode me passar preço?':'Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" title="${d?'Pedir':'Esgotado — pedir aviso'}"><i></i>${esc(cr.nome)}${d?'':' <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(esgotado)</span>'}</a>`}).join('')}</div></div>`;
     }).join('');
-    return tipos?`<div class="marca"><h3>${esc(m.nome)}</h3>${tipos}</div>`:'';
+    if(!tipos)return '';
+    n++;
+    return `<div class="marca"><h3>${esc(m.nome)}</h3>${tipos}</div>`;
   }).join('');
-  return {n,html:html?'<p class="leg">Cores riscadas estão esgotadas. Toque numa cor para pedir pelo WhatsApp.</p>'+html:''};
+  const leg=cores?'<p class="leg">Cores riscadas estão esgotadas. Toque numa cor para pedir pelo WhatsApp.</p>':'';
+  return {n,lab:n===1?'marca':'marcas',html:html?leg+'<div class="marcas">'+html+'</div>':''};
 }
 function categoria(c,t){
   if(c.marcas)return filamentos(c,t);
@@ -307,7 +320,7 @@ function render(){
     const r=categoria(c,t);
     if(!r.n)continue;
     total+=r.n;
-    html+=`<section class="cat" id="s-${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${r.n} ${c.marcas?(r.n===1?'cor':'cores'):(r.n===1?'item':'itens')}</span></div>${c.aviso?`<p class="aviso">${esc(c.aviso)}</p>`:''}${r.html}</section>`;
+    html+=`<section class="cat" id="s-${c.id}" style="--c:${c.cor}"><div class="cat-head"><span class="ci"><svg aria-hidden="true"><use href="#${icone(c)}"/></svg></span><div><h2>${esc(c.nome)}</h2><p>${esc(c.txt)}</p></div><span class="count">${r.n} ${r.lab||(r.n===1?'item':'itens')}</span></div>${c.aviso?`<p class="aviso">${esc(c.aviso)}</p>`:''}${r.html}</section>`;
   }
   if(!total)html=`<div class="empty"><p>Nada encontrado para “${esc(q.value)}”.</p><p>Talvez a gente tenha na loja — pergunte pelo WhatsApp.</p><button class="chip" type="button" id="limpar">Limpar busca</button></div>`;
   lista.innerHTML=nota+html;
