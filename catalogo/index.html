@@ -160,6 +160,8 @@ html{scroll-padding-top:150px}
 .tipo:first-of-type{border-top:0}
 .tipo>b{font-size:15px;padding-top:9px}
 .cores{display:flex;flex-wrap:wrap;gap:8px}
+.item .cores{margin:4px 0 2px}
+.item .cor{min-height:34px;font-size:13px}
 .cor{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 8px;border-radius:8px;border:2px solid #3a3d42;background:#141517;color:#e6e8e5;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
 .cor i{width:20px;height:20px;border-radius:50%;border:2px solid #000;background:var(--h)}
 .cor:hover{border-color:var(--c)}
@@ -221,7 +223,7 @@ html{scroll-padding-top:150px}
   <symbol id="i-tcg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="10" width="22" height="32" rx="3" transform="rotate(-10 19 26)"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="22" r="5"/></symbol>
 </svg>
 
-<script src="/catalogo/produtos.js?v=12"></script>
+<script src="/catalogo/produtos.js?v=13"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=12"></script>
 <script src="/assets/manutencao.js?v=3"></script>
@@ -279,26 +281,22 @@ function card(it,c,grupo){
 }
 function filamentos(c,t){
   let n=0,cores=0;
-  const html=(c.marcas||[]).map(m=>{
-    if(!m.tipos||!m.tipos.length){
-      if(t&&!norm(m.nome+' filamento').includes(t))return '';
-      n++;
-      return `<div class="marca"><h3>${esc(m.nome)}</h3><div class="breve"><p>Cores e tipos em breve.</p><a class="pedir" href="${wa('Quais filamentos '+m.nome+' vocês têm disponíveis?')}" target="_blank" rel="noopener" aria-label="Consultar filamentos ${esc(m.nome)} pelo WhatsApp">Consultar ${seta}</a></div></div>`;
-    }
-    const tipos=m.tipos.map(tp=>{
-      const cs=tp.cores.filter(cr=>!t||norm([m.nome,tp.nome,cr.nome,'filamento'].join(' ')).includes(t));
-      if(!cs.length)return '';
+  const grupos=(c.marcas||[]).map(m=>{
+    const tipos=(m.tipos||[]).filter(tp=>!t||norm([m.nome,tp.nome,'filamento',...(tp.cores||[]).map(x=>x.nome)].join(' ')).includes(t));
+    if(!tipos.length)return '';
+    n+=tipos.length;
+    const cards=tipos.map(tp=>{
+      const nome=`Filamento ${m.nome} ${tp.nome}`,cs=tp.cores||[];
       cores+=cs.length;
-      return `<div class="tipo"><b>${esc(tp.nome)}</b><div class="cores">${cs.map(cr=>{
-        const d=ok(cr),nome=`Filamento ${m.nome} ${tp.nome} ${cr.nome}`;
-        return `<a class="cor${d?'':' off'}" style="--h:${esc(cr.hex||'#888')}" href="${wa(d?'Tenho interesse em: '+nome+'. Pode me passar preço?':'Quando chega '+nome+'? Quero ser avisado.')}" target="_blank" rel="noopener" title="${d?'Pedir':'Esgotado — pedir aviso'}"><i></i>${esc(cr.nome)}${d?'':' <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(esgotado)</span>'}</a>`}).join('')}</div></div>`;
+      const foto=tp.img?`<img src="${esc(tp.img)}" alt="${esc(nome)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ph').classList.remove('foto');this.remove()">`:`<svg aria-hidden="true"><use href="#i-filamentos"/></svg><small>Foto do produto</small>`;
+      const sw=cs.length?`<div class="cores">${cs.map(cr=>{const d=ok(cr),n2=`${nome} ${cr.nome}`;return `<a class="cor${d?'':' off'}" style="--h:${esc(cr.hex||'#888')}" href="${wa(d?'Tenho interesse em: '+n2+'. Pode me passar preço?':'Quando chega '+n2+'? Quero ser avisado.')}" target="_blank" rel="noopener" title="${d?'Pedir':'Esgotado — pedir aviso'}"><i></i>${esc(cr.nome)}</a>`}).join('')}</div>`:'<p>Cores em breve.</p>';
+      const preco=tp.preco==null?'<span class="price ask">Consulte o preço</span>':`<span class="price">${brl(tp.preco)}</span>`;
+      return `<article class="item"><div class="ph${tp.img?' foto':''}">${foto}</div><div class="body"><h3>${esc(m.nome+' '+tp.nome)}</h3>${sw}<div class="foot">${preco}<a class="pedir" href="${wa((cs.length?'Tenho interesse em: ':'Quais cores de ')+nome+(cs.length?'.':' vocês têm?'))}" target="_blank" rel="noopener" aria-label="Consultar ${esc(nome)} pelo WhatsApp">Consultar ${seta}</a></div></div></article>`;
     }).join('');
-    if(!tipos)return '';
-    n++;
-    return `<div class="marca"><h3>${esc(m.nome)}</h3>${tipos}</div>`;
+    return `<div class="grupo"><h3>${esc(m.nome)}</h3><div class="grid">${cards}</div></div>`;
   }).join('');
   const leg=cores?'<p class="leg">Cores riscadas estão esgotadas. Toque numa cor para pedir pelo WhatsApp.</p>':'';
-  return {n,lab:n===1?'marca':'marcas',html:html?leg+'<div class="marcas">'+html+'</div>':''};
+  return {n,lab:n===1?'tipo':'tipos',html:grupos?leg+grupos:''};
 }
 function categoria(c,t){
   if(c.marcas)return filamentos(c,t);

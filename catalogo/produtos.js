@@ -150,20 +150,40 @@ window.CATALOGO = [
   },
 
   { id:'filamentos', nome:'Filamentos', icone:'filamentos', cor:'#00e485',
-    txt:'Por marca, tipo e cor.',
+    txt:'Os tipos mais comuns de cada marca. Cores conforme o estoque.',
     marcas:[
-      { nome:'Bambu Lab', tipos:[] },
-      { nome:'Flashforge', tipos:[] },
-      { nome:'Sunlu', tipos:[] },
-      { nome:'Multifila', tipos:[] }
-      /* Exemplo de como fica quando chegar o carregamento:
+      { nome:'Bambu Lab', tipos:[
+        { nome:'PLA Basic', img:'https://store.bblcdn.com/s7/default/18de47bcc5d9405596014400afd8a661/PLA_Basic_White.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80', cores:[] },
+        { nome:'PLA Matte', img:'https://store.bblcdn.com/s7/default/2ada3acd0e9b45d08469531d61a98bc8/PLA_Matte_white.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80', cores:[] },
+        { nome:'PLA Silk+', img:'https://store.bblcdn.com/s7/default/8ffced148867425fb0d6d3fb59de0f37/PLA_Silk_8_d3d9592f-96fd-4456-8a9c-fbe9996b41ce.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80', cores:[] },
+        { nome:'PETG HF', img:'https://store.bblcdn.com/s7/default/834a8ad1816747b290e1d6c0ea018942/PETGHF_6.jpg__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80', cores:[] },
+        { nome:'ABS', img:'https://store.bblcdn.com/s7/default/69834a7536c540e489913a0f8e707e5e/ABSsilver.png__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80', cores:[] },
+        { nome:'TPU 95A HF', img:'https://store.bblcdn.com/s7/default/681f386ccce64332b2eca2cab35dc75d/TPUHF_1.png__op__resize,m_lfit,w_640__op__format,f_auto__op__quality,q_80', cores:[] }
+      ]},
+      { nome:'Flashforge', tipos:[
+        { nome:'HS PLA', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/HS-PLA_White_72d89254-dc42-4429-9a02-4b5af690a91f.jpg?v=1756433050&width=640', cores:[] },
+        { nome:'PLA Silk+', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/Silk_Gold.jpg?v=1796800418&width=640', cores:[] },
+        { nome:'HS PETG', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/Yellow_ab47aa8d-1816-429f-a459-7f847df553ec.png?v=1758534583&width=640', cores:[] },
+        { nome:'ABS Pro', img:'https://cdn.shopify.com/s/files/1/0591/8641/3646/files/Yellow_3b712074-7bdf-4599-a36a-172883d3a3b2.png?v=1758539559&width=640', cores:[] }
+      ]},
       { nome:'Sunlu', tipos:[
-        { nome:'PLA', cores:[
-          { nome:'Preto', hex:'#111111', img:'/catalogo/img/sunlu-pla-preto.webp' },
-          { nome:'Branco', hex:'#f4f4f2', disp:false }
-        ]}
+        { nome:'PLA', img:'https://media.sunlu.com/prod/20260318/9a3f8236-4038-415a-a8d0-ae9b7b9791ee.jpg?x-oss-process=image/resize,m_lfit,w_640', cores:[] },
+        { nome:'PLA+', img:'https://media.sunlu.com/prod/20260318/bb75c9e5-6a4f-45f4-8baa-35db8bf4fd5e.jpg?x-oss-process=image/resize,m_lfit,w_640', cores:[] },
+        { nome:'Silk PLA+', img:'https://media.sunlu.com/prod/20260807/0a63130a-0d71-467c-91a4-c8ae25028768.jpg?x-oss-process=image/resize,m_lfit,w_640', cores:[] },
+        { nome:'PETG', img:'https://media.sunlu.com/prod/20260320/29cf23ea-4955-4e04-8bd8-783855f63ea3.jpg?x-oss-process=image/resize,m_lfit,w_640', cores:[] },
+        { nome:'ABS', img:'https://media.sunlu.com/prod/20261202/a6be3675-90f1-4b63-80c8-bcfa926e48c3.jpg?x-oss-process=image/resize,m_lfit,w_640', cores:[] },
+        { nome:'TPU 90A', img:'https://media.sunlu.com/prod/20260320/44e645ce-2260-4a7e-a0a1-ffa4cd5b49b3.jpg?x-oss-process=image/resize,m_lfit,w_640', cores:[] }
+      ]},
+      { nome:'Multfila', tipos:[
+        { nome:'PLA', cores:[] },
+        { nome:'PLA Matte', cores:[] },
+        { nome:'PLA Silk', cores:[] },
+        { nome:'PETG', cores:[] },
+        { nome:'ABS', cores:[] },
+        { nome:'TPU', cores:[] }
       ]}
-      */
+      /* Quando chegar o carregamento, coloque as cores em cada tipo:
+         cores:[ { nome:'Preto', hex:'#111111' }, { nome:'Branco', hex:'#f4f4f2', disp:false } ] */
     ]
   },
 
