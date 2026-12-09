@@ -14,6 +14,7 @@
               'pronta'    = pronta entrega
               'reserva'   = consultar valor e reservar
               'encomenda' = sob encomenda
+              'chegando'  = ainda vai chegar (use junto chega:'15/12')
               'indisponivel'
 
    Filamentos são diferentes: marca → tipos → cores
@@ -65,17 +66,29 @@ window.CATALOGO = [
   },
 
   { id:'tcg', nome:'TCG', icone:'tcg', cor:'#ff6b9d',
-    txt:'Cartas colecionáveis por edição e acessórios para jogar.',
+    txt:'Cartas Pokémon por edição e acessórios.',
     grupos:[
-      { nome:'Pokémon TCG', itens:[
-        { nome:'Edição exemplo 1 — booster', desc:'Troque pelo nome da edição.', preco:null },
-        { nome:'Edição exemplo 2 — booster', desc:'Troque pelo nome da edição.', preco:null, disp:false },
-        { nome:'Edição exemplo 3 — box', desc:'Troque pelo nome da edição.', preco:null }
+      { nome:'Reinado Delta', itens:[
+        { nome:'Blister Quádruplo Reinado Delta', status:'chegando', chega:'15/12' },
+        { nome:'Blister Triplo Reinado Delta', status:'chegando', chega:'15/12' }
+      ]},
+      { nome:'Escuridão Absoluta', itens:[
+        { nome:'Box Display Escuridão Absoluta', desc:'Megaevolução 5.0', status:'chegando', chega:'15/12' },
+        { nome:'Blister Triplo Escuridão Absoluta', status:'chegando', chega:'15/12' }
+      ]},
+      { nome:'Caos Ascendente', itens:[
+        { nome:'Blister Quádruplo Caos Ascendente', desc:'Megaevolução', status:'chegando', chega:'15/12' }
+      ]},
+      { nome:'Celebração 30 Anos Pokémon', itens:[
+        { nome:'Combo de Booster Celebração 30 Anos', status:'chegando', chega:'15/12' },
+        { nome:'Blister Duplo Celebração 30 Anos', status:'chegando', chega:'15/12' },
+        { nome:'Baralho de Batalha Celebração 30 Anos', status:'chegando', chega:'15/12' }
+      ]},
+      { nome:'Coleções', itens:[
+        { nome:'Coleção Parceiros Iniciais', desc:'Sortida: Série 1, 2, 3 ou Heróis Excelsos.', status:'chegando', chega:'15/12' }
       ]},
       { nome:'Acessórios TCG', itens:[
-        { nome:'Sleeves (protetores)', desc:'Protegem as cartas.', preco:null },
-        { nome:'Deck box', desc:'Caixa para levar o deck.', preco:null },
-        { nome:'Fichário para cartas', desc:'Organiza a coleção.', preco:null }
+        { nome:'Sleeve Central Shield Básico', desc:'Protetor de cartas transparente, 100 unidades.', status:'chegando', chega:'15/12' }
       ]}
     ]
   },

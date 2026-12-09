@@ -12,6 +12,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 - **Fotos oficiais nas impressoras.** Campo `img` com o link da foto do fabricante (CDN da Bambu Lab `store.bblcdn.com` e Shopify da Flashforge e da Snapmaker). Escolhidas fotos sem selos de promoção dos EUA. Walmaker removida do catálogo a pedido do dono. Regra do dono: impressoras fechadas aparecem **com AMS** na foto (C5 Pro com o IFS); só A1, A1 Mini e A2L aparecem sem AMS. Se um link quebrar, o card fica sem foto (não quebra a página).
 - **Filamentos: marcas reais.** Bambu Lab, Flashforge, Sunlu e Multifila, ainda sem cores ("Cores e tipos em breve" + botão "Consultar"). O dono manda as cores e fotos quando chegar o carregamento. Marca sem `tipos` aparece como cartão "em breve".
 - **P1S esgotada.**
+- **TCG real:** primeiro pedido (Reinado Delta, Escuridão Absoluta, Caos Ascendente, Celebração 30 Anos, Coleção Parceiros Iniciais e Sleeve Central Shield), agrupado por edição, com o novo status `chegando` (selo "Chega dia 15/12", botão "Reservar"). Preço de venda ainda não definido ("Consulte o preço"); o valor pago ao fornecedor NÃO vai para o site.
 - **Produtos agora ficam em `catalogo/produtos.js`**, separado da página, para facilitar a edição. Ainda são exemplos.
 ## 08/12/2026, noite (portal e catálogo)
 
