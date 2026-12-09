@@ -7,6 +7,7 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ## 08/12/2026, noite (portal e catálogo)
 
+- **Página inicial sem menu lateral.** A pedido do dono, o menu das ferramentas não aparece mais na página inicial: ela ganhou uma barra simples no topo (logo, Catálogo, Ferramentas, A loja e Entrar). O menu lateral continua em todas as outras páginas.
 - **Página inicial nova (portal).** O endereço principal agora mostra "Colecione, Crie, Explore." e duas portas: **Catálogo** (produtos da loja) e **Ferramentas**. Tem o botão "Entrar ou criar conta" e a faixa da loja física (Partage Norte, WhatsApp, Instagram). Motivo: o site atende dois públicos, o cliente da loja e quem imprime em 3D.
 - **Lista de ferramentas mudou para `/ferramentas/`.** É a antiga página inicial, sem mudanças. Cada ferramenta continua no mesmo endereço (`/calculadora/`, `/otimizador/`…), então nenhum link antigo quebrou.
 - **Catálogo em `/catalogo/`.** Seis categorias (Impressões 3D, Impressoras, Filamentos, Materiais 3D, Ferramentas e manutenção, Itens TCG), busca, filtro e botão "Pedir" pelo WhatsApp. Os produtos ainda são **exemplos**, sem preço ("Consulte o preço").

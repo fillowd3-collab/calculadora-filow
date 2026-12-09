@@ -295,7 +295,7 @@
 
 ### 5.8 Página inicial (`index.html`), lista de ferramentas (`ferramentas/index.html`) e catálogo (`catalogo/index.html`)
 
-- **Página inicial (portal):** slogan, botão "Entrar ou criar conta" (`data-entrar`, some quando a pessoa já entrou, via `FilowConta.onUser`), duas portas grandes (Catálogo → `/catalogo/`, Ferramentas → `/ferramentas/`) e a faixa da loja física (endereço, WhatsApp, Instagram). Página livre (`data-livre`).
+- **Página inicial (portal):** **sem o menu lateral** (decisão do dono: o menu das ferramentas só aparece para quem entra nas ferramentas). Tem barra própria no topo com logo, links Catálogo / Ferramentas / A loja e botão "Entrar" (`data-entrar`); depois do login o botão vira "Olá, <nome> · Minhas ferramentas" (via `FilowConta.onUser`). Não carrega `menu.js` nem `manutencao.js`. Depois vêm o slogan, duas portas grandes (Catálogo → `/catalogo/`, Ferramentas → `/ferramentas/`) e a faixa da loja física (endereço, WhatsApp, Instagram). Página livre (`data-livre`).
 - **Lista de ferramentas (`/ferramentas/`):** o destaque (hero), a busca (atalho de teclado "/") e os cards gerados a partir de `window.FilowMenu.CATS`. Cards com `conta:1` mostram a etiqueta "Com conta" para visitantes. A pasta `ferramentas/` também guarda os scripts Python (não aparecem no site).
 - **Catálogo (`/catalogo/`):** produtos na constante `P` (`[categoria, nome, descrição, preço]`; preço `null` mostra "Consulte o preço") e categorias em `CATS` (`id`, `cor`, `nome`, `curto`, `txt`). Filtro por categoria (também por âncora, ex. `/catalogo/#filamentos`), busca sem acento, botão "Pedir" que abre o WhatsApp (84 8648-9133) com o nome do produto. **Os produtos atuais são exemplos**: trocar pelos reais, com preço (exigência do Procon) e foto. Página livre (`data-livre`).
 - **Menu:** logo abaixo de "Início" ficam os links fixos "Catálogo" e "Ferramentas".
@@ -455,7 +455,7 @@ git push origin main:gh-pages
 - Mão de obra em horas **e** minutos. Energia, falhas e mão de obra têm botão de liga/desliga.
 - Barra de custos com cores sólidas. Pensado primeiro para o celular.
 - Logo só "filow" (sem ".lab"). Slogan "Colecione, Crie, Explore". Título da lista de ferramentas "Calcule. Imprima. Lucre.".
-- A página inicial é um portal com duas portas (Catálogo e Ferramentas); as ferramentas ficam em `/ferramentas/`, e cada ferramenta continua no seu endereço (`/calculadora/` etc.).
+- A página inicial é um portal com duas portas (Catálogo e Ferramentas) e **não mostra o menu lateral**; as ferramentas ficam em `/ferramentas/`, e cada ferramenta continua no seu endereço (`/calculadora/` etc.).
 - A versão pública **não leva** os dados pessoais do dono.
 
 ---

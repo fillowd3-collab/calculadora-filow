@@ -10,7 +10,6 @@
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/conta.css?v=11">
-<link rel="stylesheet" href="/assets/menu.css?v=14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -31,7 +30,28 @@ a{color:inherit}button{font:inherit}
 </style>
 </head>
 <body data-livre>
-<script src="/assets/menu.js?v=17"></script>
+<style>
+.top{border-bottom:1px solid var(--line);background:#0d0e10;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:8px 16px;min-height:68px;flex-wrap:wrap;padding-block:10px}
+.logo{line-height:0;margin-right:auto;color:#fff}.logo svg{height:34px;width:auto}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#a1a5aa;text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:#fff;background:#121316}
+.conta-top{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #2a2d31;background:#0d0e10;color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;max-width:260px}
+.conta-top:hover{border-color:#3a3e43;background:#121316}
+.conta-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conta-top[hidden]{display:none}
+@media(max-width:560px){.nav a{padding:0 8px}.conta-top{flex:1 1 100%;justify-content:center;max-width:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Filow — início"><svg viewBox="306 185 940 420" role="img" aria-label="Filow"><path fill="#ffffff" d="M1218.42,296.34l-45.5,14.27c15.95,25.96,20.58,54.36,13.78,84.05-6.33,27.52-22.82,63.61-47.29,58.34-18.71-4.02-22.62-33.99-18.59-56.33l16.99-93.87-49.55.11-14.61,75.52c-3.63,18.78-10.24,36.4-19.91,52.6-9.6,16.07-27.49,28.18-39.45,20.18-11.81-7.91-10.96-27.15-7.88-43.86l14.33-77.32c1.25-6.8-1.29-17.34-5.37-21.87-6.29-6.91-16-5.3-23.82-5.9-11-.83-16.7,2.08-23.49,9.85-13.97,16-30.13,29.22-51.7,36.92-10.41-23.42-29.18-40.18-54.1-46.52-36.67-9.3-78.17-.78-103.45,27.7-21.46,24.18-31.24,55.45-28.86,88.42-13.73,20.53-42.17,47.4-58.87,32.19-4.81-4.39-6.17-15.05-4.830-22.47l41.34-229.54h-49.73l-39.19,216.26c-13.53,19.58-39.68,48.33-58.59,37.94-5.74-3.15-8-12.39-6.78-19.19l19.47-108.77c2.45-13.71-10.18-22.52-21.85-22.52l-138.96.05c2.17-14.54,5.06-29.16,12.03-42.59,14.18-27.29,43.28-29,71.36-14.91l13.59-36.9c-15.63-10.87-33.14-13.02-51.49-13.41-37.29-.79-68.84,20.48-82.22,54.92-6.59,16.97-10.54,33.39-13.32,52.72l-38.62.14-7.35,42.22,38.04.56-28.37,153.78c-6.24,33.8-7.29,74.99,24.81,89.18,26.03,11.51,56.03,4.14,75.29-16.9,26.99-29.5,38.78-78.8,35.63-118.48-4.51-41.06-21.14-76.6-52.37-107.19l110.9-.41-16.02,88.97.39,23.38c4.05,18.75,16.95,33.87,36.19,37.51,32.6,6.18,57.25-5.37,80.81-28.62,6.13,12.49,14.84,21.94,27.26,26.33,27.88,9.85,57.39,1.74,79.1-17.71l15.1-15.63c15.7,24.95,42.34,36.46,70.52,37.5,66.1,2.4,108.97-47.66,109.58-111.29,16.4-5.92,28.81-13.09,42.84-22.31l-5.94,33.27c-8.07,33.76-4.7,78.52,25.96,93.74,23.4,11.59,52.26,7.24,71.66-9.44,9.89-8.49,16.74-17.57,24.21-29.14,6.71,30.41,30.25,46.69,59.86,45.11,81.41-4.33,120.31-134.73,77.02-200.65ZM401.26,540.45c-5.96,9.9-19.37,15.42-27.01,6.52-6.48-7.56-3.26-19.12-2.68-28.77l24.33-131.56c31.82,40.86,31.26,110.75,5.36,153.81ZM852.12,441.67c-17.39,17.64-45.21,17.81-60.84.51-20.67-22.85-13.74-75.38,18.06-95.15,18.29-11.37,50.87-7.12,59.4,19.88,8.02,25.39,2.82,55.06-16.62,74.76Z"/><polygon fill="#00e485" points="582.04 275.44 532.79 275.44 541.1 230.57 590.35 230.57 582.04 275.44"/></svg></a>
+    <nav class="nav" aria-label="Principal"><a href="/catalogo/">Catálogo</a><a href="/ferramentas/">Ferramentas</a><a href="#loja">A loja</a></nav>
+    <button class="conta-top" type="button" id="entrarBtn" data-entrar><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.300-1.9-6.200-4.500H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg><span>Entrar</span></button>
+    <a class="conta-top" id="euBtn" href="/ferramentas/" hidden><span id="euNome">Minha conta</span></a>
+  </div>
+</header>
+
 
 
 <style>
@@ -40,15 +60,12 @@ a{color:inherit}button{font:inherit}
 .intro h1{font-size:clamp(44px,7.4vw,92px);font-weight:800;letter-spacing:-.035em;margin:10px 0 18px}
 .intro h1 span{color:var(--g);text-shadow:0 0 24px #00e48540}
 .intro p{font-size:18px;color:#a1a5aa;max-width:52ch;margin:0}
-.entrar{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:22px;padding:0 18px;border-radius:12px;border:1px solid #2a2d31;background:#0d0e10;color:var(--ink);font-weight:700;cursor:pointer}
-.entrar:hover{border-color:#3a3e43;background:#121316}
-.entrar[hidden]{display:none}
+
 </style>
 <section class="intro wrap">
   <small>FILOW · Natal/RN</small>
   <h1>Colecione, Crie, <span>Explore.</span></h1>
   <p>A loja geek e maker do Partage Norte Shopping. Escolha por onde começar: produtos para comprar ou ferramentas gratuitas para quem imprime em 3D.</p>
-  <button class="entrar" type="button" id="entrarBtn" data-entrar><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.300-1.9-6.200-4.500H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Entrar ou criar conta</button>
 </section>
 
 <style>
@@ -120,11 +137,10 @@ a{color:inherit}button{font:inherit}
 <footer class="wrap rodape"><span>© FILOW — Colecione, Crie, Explore</span><a href="/privacidade.html">Privacidade</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="/assets/conta.js?v=12"></script>
-<script src="/assets/manutencao.js?v=3"></script>
 <script>
 {
-const b=document.getElementById('entrarBtn');
-if(window.FilowConta)FilowConta.onUser(u=>{b.hidden=!!u});
+const b=document.getElementById('entrarBtn'),eu=document.getElementById('euBtn'),nome=document.getElementById('euNome');
+if(window.FilowConta)FilowConta.onUser(u=>{b.hidden=!!u;eu.hidden=!u;if(u){const p=FilowConta.perfil(u);nome.textContent='Olá, '+(p&&p.nome?p.nome.split(' ')[0]:'')+' · Minhas ferramentas'}});
 }
 </script>
 </body>
