@@ -68,15 +68,19 @@ window.CATALOGO = [
   { id:'tcg', nome:'TCG', icone:'tcg', cor:'#ff6b9d',
     txt:'Cartas Pokémon por edição e acessórios.',
     grupos:[
-      { nome:'Reinado Delta', itens:[
-        { nome:'Blister Quádruplo Reinado Delta', img:'https://supertcg.com.br/wp-content/uploads/2026/09/blister-quadruplo-reinado-delta-pt-br-copag.webp' },
-        { nome:'Blister Triplo Reinado Delta', img:'https://supertcg.com.br/wp-content/uploads/2026/08/blister-triplo-reinado-delta-pt-br-copag-oficial.webp' }
-      ]},
       { nome:'Escuridão Absoluta', itens:[
-        { nome:'Box Display Escuridão Absoluta', desc:'Megaevolução 5.0', img:'https://supertcg.com.br/wp-content/uploads/2026/05/box-display-pokemon-tcg-escuridao-absoluta.webp' },
-        { nome:'Blister Triplo Escuridão Absoluta', img:'https://supertcg.com.br/wp-content/uploads/2026/05/blister-triplo-pokemon-tcg-escuridao-absoluta.webp' }
+        { nome:'Booster Individual Escuridão Absoluta', desc:'Pacote avulso.', img:'https://supertcg.com.br/wp-content/uploads/2026/04/blister-unitario-escuridao-absoluta-1.webp' },
+        { nome:'Blister Triplo Escuridão Absoluta', img:'https://supertcg.com.br/wp-content/uploads/2026/05/blister-triplo-pokemon-tcg-escuridao-absoluta.webp' },
+        { nome:'Blister Quádruplo Escuridão Absoluta', img:'https://supertcg.com.br/wp-content/uploads/2026/05/blister-quadruplo-pokemon-tcg-escuridao-absoluta.webp' }
+      ]},
+      { nome:'Reinado Delta', itens:[
+        { nome:'Booster Individual Reinado Delta', desc:'Pacote avulso.', img:'https://supertcg.com.br/wp-content/uploads/2026/08/booster-unitario-reinado-delta-pokemon-tcg-pt-br.webp' },
+        { nome:'Blister Triplo Reinado Delta', img:'https://supertcg.com.br/wp-content/uploads/2026/08/blister-triplo-reinado-delta-pt-br-copag-oficial.webp' },
+        { nome:'Blister Quádruplo Reinado Delta', img:'https://supertcg.com.br/wp-content/uploads/2026/09/blister-quadruplo-reinado-delta-pt-br-copag.webp' }
       ]},
       { nome:'Caos Ascendente', itens:[
+        { nome:'Booster Individual Caos Ascendente', desc:'Pacote avulso.', img:'https://supertcg.com.br/wp-content/uploads/2026/04/booster-box-display-expansao-caos-ascendente-megaevolucao-pokemon-tcg.webp' },
+        { nome:'Blister Triplo Caos Ascendente', desc:'Megaevolução', img:'https://supertcg.com.br/wp-content/uploads/2026/04/blister-triplo-caos-ascendente-megaevolucao-pokemon-tcg-pt-br.webp' },
         { nome:'Blister Quádruplo Caos Ascendente', desc:'Megaevolução', img:'https://supertcg.com.br/wp-content/uploads/2026/04/blister-quadruplo-caos-ascendente-toxel-pokemon-tcg.webp' }
       ]},
       { nome:'Celebração 30 Anos Pokémon', itens:[
