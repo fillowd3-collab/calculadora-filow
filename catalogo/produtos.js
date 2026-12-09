@@ -8,6 +8,8 @@
        preco: número em reais (ex.: 89.9) ou null para "Consulte o preço"
        disp:  true = disponível | false = esgotado / indisponível
               (se não escrever disp, conta como disponível)
+       img:   (opcional) caminho da foto, ex.: '/catalogo/img/bambu-a1.webp'
+              sem img aparece o ícone da categoria
        status (opcional, usado nas impressoras):
               'pronta'    = pronta entrega
               'reserva'   = consultar valor e reservar
@@ -101,7 +103,6 @@ window.CATALOGO = [
 
   { id:'impressoras', nome:'Impressoras', icone:'impressoras', cor:'#4da3ff',
     txt:'Separadas por marca e modelo.',
-    aviso:'No momento nenhuma impressora está a pronta entrega. Consulte o valor e faça a sua reserva.',
     grupos:[
       { nome:'Bambu Lab', itens:[
         { nome:'A1', status:'reserva' },
