@@ -5,6 +5,10 @@ O registro completo, linha a linha, está no histórico do Git (`git log`) do re
 
 ---
 
+## 10/12/2026
+
+- **Conversor mantém as configurações do projeto.** Problema: ao abrir o arquivo convertido, o fatiador trocava impressão e filamento pelo padrão da impressora nova. Causa: o projeto continuava dizendo que os perfis de impressão/filamento eram do sistema e compatíveis só com a impressora antiga (`inherits_group`, `print_compatible_printers`). Agora eles viram perfis do próprio projeto, com " (convertido)" no nome e compatíveis com a impressora de destino. Onde: `destravarPerfis` em `conversor/index.html`.
+
 ## 09/12/2026
 
 - **Catálogo reorganizado em duas abas.** **Geek & Nerd**: Estatuetas 3D, Animais 3D, Chaveiros (3D e normais), TCG (por edição, com esgotado) e Funko Pop & Blokees. **Impressão 3D**: Impressoras (por marca e modelo, disponível ou não), Filamentos (marca → tipo → cores) e Insumos (bicos, mesas, adesivos, ferramentas). Itens esgotados ganham selo e botão "Avise-me".

@@ -218,6 +218,8 @@
   - a função `maquina(k)` decide o que é configuração "de máquina": prefixos como `machine_`, `printer_`, `printable_`, `nozzle_` (exceto temperatura do bico), `retract`, `z_hop`, `bed_`, além de uma lista `EXATAS`;
   - o arquivo final tem as configurações do projeto **sem** as de máquina, mais as de máquina do destino;
   - `inherits_group` e `printer_settings_id` passam a apontar para o perfil de sistema do destino;
+  - **perfis de impressão e filamento ficam "do projeto"** (`destravarPerfis`, desde 10/12/2026): as posições de impressão e filamento em `inherits_group` e `different_settings_to_system` ficam vazias; `print_settings_id` e `filament_settings_id` ganham o sufixo " (convertido)" (sem o "@BBL P1S" etc.); `compatible_printers`, `compatible_prints` e as condições ficam vazias; `print_compatible_printers` passa a ter só a impressora de destino. Sem isso, o Bambu Studio / Orca viam o perfil como "só da impressora antiga" e trocavam tudo pelo padrão da nova;
+  - do perfil do catálogo não são copiados `version`, `_comment`, `name`, `from`, `setting_id`, `instantiation` e `inherits`;
   - listas por bico são ajustadas quando muda o número de bicos;
   - opcionalmente, centraliza as peças na mesa nova (pela matriz de transformação em `3D/3dmodel.model`) e ajusta a altura de camada ao bico.
 - **Avisos que o Conversor mostra:**

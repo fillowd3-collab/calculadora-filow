@@ -281,7 +281,7 @@ async function escolherCat(sl,nome){
  const i=INDICE[sl]||{};const ordem=ehBambu(O&&O.app)?['bs','orca']:['orca','bs'];const rep=ordem.find(r=>i[r]);if(!rep)return;
  $('erroCat').hidden=true;const btn=document.querySelector(`.mod[data-s="${sl}"]`);if(btn)btn.classList.add('carrega');
  try{const p=await fetch(`/assets/perfis/${rep}/${sl}.json?v=1`).then(r=>{if(!r.ok)throw 0;return r.json()});
-  const maq={};for(const [k,v] of Object.entries(p))if(k!=='inherits_sistema'&&!NAO(k))maq[k]=v;
+  const maq={};for(const [k,v] of Object.entries(p))if(!['inherits_sistema','_comment','version','name','from','setting_id','instantiation','inherits'].includes(k)&&!NAO(k))maq[k]=v;
   maq.__perfil_sistema=i[rep];
   catDest={id:'cat:'+sl,nome:nome||i[rep],app:rep==='bs'?'BambuStudio':'OrcaSlicer',bico:bico(p),extr:extr(p),mesa:mesa(p),altura:um(p.printable_height),maq,rep};
   catSlug=sl;escolhido=catDest.id;$('okMsg').textContent='';render();
@@ -338,6 +338,27 @@ $('salvas').addEventListener('keydown',e=>{const rm=e.target.closest('[data-rm]'
 
 /* ---- conversão ---- */
 function ajustaTamanho(v,n){if(!Array.isArray(v))return v;if(v.length===n)return v;if(v.length>n)return v.slice(0,n);return v.concat(Array(n-v.length).fill(v[v.length-1]))}
+/* Perfis de impressão e filamento viram perfis do próprio projeto (sem "pai" do sistema) e compatíveis
+   com qualquer impressora, para o Bambu Studio / OrcaSlicer não trocarem pelo padrão da impressora nova. */
+const SUF=' (convertido)';
+const renomeia=n=>{n=String(n||'').trim();if(!n||n.endsWith(SUF))return n;return (n.replace(/\s*@.*$/,'')||n)+SUF};
+function destravarPerfis(cfg,d){
+ const destNome=String(cfg.printer_settings_id||d.nome||'');
+ // listas e condições de compatibilidade: vazio = vale para todas as impressoras
+ for(const k of ['compatible_printers','compatible_prints'])if(k in cfg)cfg[k]=[];
+ for(const k of ['compatible_printers_condition','compatible_prints_condition'])if(k in cfg)cfg[k]='';
+ for(const k of ['compatible_printers_condition_cummulative','compatible_prints_condition_cummulative'])if(Array.isArray(cfg[k]))cfg[k]=cfg[k].map(()=> '');
+ if('print_compatible_printers' in cfg)cfg.print_compatible_printers=destNome?[destNome]:[];
+ // impressão e filamentos deixam de herdar do perfil do sistema da impressora antiga
+ const nf=[].concat(cfg.filament_settings_id||[]).length;
+ if(Array.isArray(cfg.inherits_group)){const g=cfg.inherits_group.slice(),fim=g.length-1;for(let i=0;i<fim;i++)g[i]='';cfg.inherits_group=g}
+ if(Array.isArray(cfg.different_settings_to_system)){const g=cfg.different_settings_to_system.slice(),fim=g.length-1;for(let i=0;i<fim;i++)g[i]='';cfg.different_settings_to_system=g}
+ if(cfg.print_settings_id)cfg.print_settings_id=renomeia(cfg.print_settings_id);
+ if(Array.isArray(cfg.filament_settings_id))cfg.filament_settings_id=cfg.filament_settings_id.map(renomeia);
+ else if(typeof cfg.filament_settings_id==='string'&&cfg.filament_settings_id)cfg.filament_settings_id=renomeia(cfg.filament_settings_id);
+ if('inherits' in cfg)cfg.inherits='';
+ return nf;
+}
 $('baixar').addEventListener('click',async()=>{
  const d=destAtual();if(!O||!d)return;
  const b=$('baixar');b.disabled=true;b.textContent='Convertendo…';$('okMsg').textContent='';
@@ -351,6 +372,9 @@ $('baixar').addEventListener('click',async()=>{
    cfg.printer_settings_id=d.maq.__perfil_sistema;}
   else if(Array.isArray(src.inherits_group)&&Array.isArray(d.maq.__inherits_group)){const g=src.inherits_group.slice();g[g.length-1]=d.maq.__inherits_group[d.maq.__inherits_group.length-1];cfg.inherits_group=g}
   if(Array.isArray(src.different_settings_to_system)&&Array.isArray(d.maq.__different_settings_to_system)){const g=src.different_settings_to_system.slice();g[g.length-1]=d.maq.__different_settings_to_system[d.maq.__different_settings_to_system.length-1];cfg.different_settings_to_system=g}
+  /* Mantém as configurações de impressão e de filamento do projeto. Sem isto, o fatiador vê que o perfil de
+     impressão/filamento era "compatível só com a impressora antiga" e troca tudo pelo padrão da nova. */
+  destravarPerfis(cfg,d);
   if(Array.isArray(cfg.flush_volumes_matrix)&&eo!==ed){const n=[].concat(src.filament_colour||[]).length||1,bloco=cfg.flush_volumes_matrix.slice(0,n*n);cfg.flush_volumes_matrix=Array.from({length:ed},()=>bloco).flat()}
   const ajustes=[];
   if($('camada').checked&&Math.abs(bico(src)-d.bico)>.001){
